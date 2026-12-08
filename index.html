@@ -1,0 +1,2046 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>La Révolution française (1789 – 1799) — Présentation Histoire</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <!-- Google Fonts: Playfair Display & Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --bg-canvas: #FAF8F5;
+      --navy: #1B2A4A;
+      --navy-light: #2B3F6B;
+      --crimson: #B8293D;
+      --crimson-soft: #FDF2F4;
+      --gold: #C59B27;
+      --gold-soft: #FBF7EC;
+      --ink: #1E2430;
+      --muted: #5A6475;
+    }
+
+    * {
+      box-sizing: border-box;
+      max-width: 100%;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100%;
+      background-color: #111622;
+      color: var(--ink);
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      overflow: hidden;
+      -webkit-text-size-adjust: 100%;
+    }
+
+    .font-serif-title {
+      font-family: 'Playfair Display', serif;
+    }
+
+    /* Fluid Typography & Adaptive Stage System */
+    #viewport-wrapper {
+      width: 100%;
+      height: calc(100dvh - 60px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      overflow: hidden;
+      padding: clamp(6px, 1.5vw, 16px);
+      transition: height 0.25s ease, padding 0.25s ease;
+    }
+
+    body.notes-open #viewport-wrapper {
+      height: calc(100dvh - clamp(190px, 34dvh, 240px));
+    }
+
+    body.fullscreen-mode #viewport-wrapper {
+      height: 100dvh;
+      padding: 0;
+    }
+
+    /* Slide Stage: Fluid 16:9 on Desktop/Large Screens, Full-Flow Scrollable Card on Mobile/Small Iframes */
+    #slide-stage {
+      width: 100%;
+      height: 100%;
+      max-width: 1440px;
+      max-height: 810px;
+      background-color: var(--bg-canvas);
+      position: relative;
+      overflow: hidden;
+      border-radius: clamp(10px, 1.4vw, 18px);
+      box-shadow: 0 25px 60px -15px rgba(0, 0, 0, 0.55);
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Enforce true 16:9 aspect ratio on roomy desktop viewports */
+    @media (min-width: 1024px) and (min-height: 620px) {
+      #slide-stage {
+        aspect-ratio: 16 / 9;
+        width: auto;
+        height: 100%;
+        max-width: calc((100dvh - 84px) * (16 / 9));
+      }
+      body.notes-open #slide-stage {
+        max-width: calc((100dvh - 235px) * (16 / 9));
+      }
+      body.fullscreen-mode #slide-stage {
+        max-width: calc(100dvh * (16 / 9));
+        border-radius: 0;
+      }
+    }
+
+    /* Subtle paper grain & tricolor top ribbon */
+    .tricolor-bar {
+      height: 5px;
+      min-height: 5px;
+      width: 100%;
+      flex-shrink: 0;
+      background: linear-gradient(90deg, #1B2A4A 0%, #1B2A4A 33.33%, #FFFFFF 33.33%, #FFFFFF 66.66%, #B8293D 66.66%, #B8293D 100%);
+    }
+
+    .slide {
+      display: none;
+      width: 100%;
+      height: 100%;
+      flex-direction: column;
+      justify-content: space-between;
+      position: relative;
+      overflow-y: auto;
+      overflow-x: hidden;
+      -webkit-overflow-scrolling: touch;
+      animation: fadeSlide 0.25s ease-out;
+    }
+
+    .slide.active {
+      display: flex;
+    }
+
+    .slide-body {
+      flex: 1 1 auto;
+      padding: clamp(14px, 2.2vw, 28px) clamp(16px, 3.2vw, 48px);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: clamp(10px, 1.5vh, 18px);
+    }
+
+    .slide-title-fluid {
+      font-size: clamp(1.25rem, 2.3vw, 1.95rem);
+      line-height: 1.18;
+    }
+
+    .cover-title-fluid {
+      font-size: clamp(1.9rem, 4.2vw, 3.65rem);
+      line-height: 1.08;
+    }
+
+    @keyframes fadeSlide {
+      from {
+        opacity: 0;
+        transform: translateY(5px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* Interactive Image Upload Frame */
+    .image-slot {
+      position: relative;
+      border: 2px dashed #B8C1D1;
+      background: linear-gradient(135deg, #F3EFE8 0%, #EAE4D8 100%);
+      border-radius: 14px;
+      cursor: pointer;
+      overflow: hidden;
+      min-height: 170px;
+      transition: all 0.2s ease;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+    }
+
+    .image-slot:hover {
+      border-color: var(--crimson);
+      background: linear-gradient(135deg, #F9F3F4 0%, #F2E7E9 100%);
+    }
+
+    .image-slot.has-image {
+      border-style: solid;
+      border-color: #D5CFC2;
+      background: #161B26;
+    }
+
+    .image-slot img.uploaded-img {
+      width: 100%;
+      height: 100%;
+      max-height: 100%;
+      object-fit: contain;
+      display: block;
+    }
+
+    .image-slot .slot-overlay {
+      position: absolute;
+      inset: 0;
+      background: rgba(27, 42, 74, 0.72);
+      color: #fff;
+      opacity: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: opacity 0.2s ease;
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    .image-slot.has-image:hover .slot-overlay {
+      opacity: 1;
+    }
+
+    .remove-img-btn {
+      position: absolute;
+      top: 8px;
+      right: 8px;
+      z-index: 20;
+      background: rgba(184, 41, 61, 0.92);
+      color: white;
+      border: none;
+      border-radius: 8px;
+      padding: 6px 10px;
+      font-size: 11px;
+      font-weight: 600;
+      cursor: pointer;
+      display: none;
+    }
+
+    .image-slot.has-image:hover .remove-img-btn,
+    .image-slot.has-image:focus-within .remove-img-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    @media (hover: none) {
+      .image-slot.has-image .remove-img-btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 4px;
+      }
+    }
+
+    /* Card styles */
+    .hist-card {
+      background: #FFFFFF;
+      border: 1px solid #E6E0D5;
+      border-radius: 14px;
+      box-shadow: 0 4px 14px rgba(27, 42, 74, 0.04);
+    }
+
+    /* Bottom Toolbar (Responsive & Safe-Area Ready) */
+    #control-bar {
+      min-height: 60px;
+      padding: 8px clamp(10px, 2vw, 24px) calc(8px + env(safe-area-inset-bottom, 0px));
+      background: #182032;
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+      color: #F8FAFC;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      z-index: 50;
+    }
+
+    #control-bar button {
+      min-height: 40px;
+      touch-action: manipulation;
+    }
+
+    body.fullscreen-mode #control-bar,
+    body.fullscreen-mode #speaker-drawer {
+      display: none !important;
+    }
+
+    /* Speaker Notes Drawer (Responsive Bottom Sheet) */
+    #speaker-drawer {
+      position: fixed;
+      bottom: 60px;
+      left: 0;
+      right: 0;
+      height: clamp(136px, 26dvh, 185px);
+      background: #1E283D;
+      border-top: 2px solid var(--gold);
+      color: #F1F5F9;
+      padding: 10px clamp(14px, 3vw, 28px);
+      display: none;
+      z-index: 45;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+      box-shadow: 0 -10px 25px rgba(0, 0, 0, 0.35);
+    }
+
+    body.notes-open #speaker-drawer {
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-start;
+    }
+
+    /* Slide Jump Modal */
+    #slide-menu {
+      position: fixed;
+      bottom: 68px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 680px;
+      max-width: 95vw;
+      background: #1B2438;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 16px;
+      padding: 14px;
+      display: none;
+      z-index: 60;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6);
+    }
+
+    #slide-menu.open {
+      display: block;
+    }
+
+    /* Custom clean scrollbar for small screens */
+    .slide::-webkit-scrollbar {
+      width: 5px;
+    }
+    .slide::-webkit-scrollbar-thumb {
+      background: rgba(27, 42, 74, 0.22);
+      border-radius: 99px;
+    }
+
+    /* Print / Export PDF Mode */
+    @media print {
+      @page {
+        size: 1280px 720px;
+        margin: 0;
+      }
+      html, body {
+        height: auto !important;
+        background: #FAF8F5 !important;
+        overflow: visible !important;
+      }
+      #control-bar,
+      #speaker-drawer,
+      #slide-menu,
+      .remove-img-btn,
+      .slot-overlay {
+        display: none !important;
+      }
+      #viewport-wrapper {
+        display: block !important;
+        height: auto !important;
+        padding: 0 !important;
+        overflow: visible !important;
+      }
+      #slide-stage {
+        width: 1280px !important;
+        max-width: 1280px !important;
+        height: auto !important;
+        max-height: none !important;
+        aspect-ratio: auto !important;
+        box-shadow: none !important;
+        border-radius: 0 !important;
+      }
+      .slide {
+        display: flex !important;
+        width: 1280px !important;
+        height: 720px !important;
+        overflow: hidden !important;
+        page-break-after: always;
+        break-after: page;
+        background-color: #FAF8F5 !important;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Hidden file input used by all interactive image placeholders -->
+  <input type="file" id="global-image-input" accept="image/*" class="hidden" />
+
+  <!-- Main Viewport Wrapper -->
+  <div id="viewport-wrapper">
+    <div id="slide-stage">
+
+      <!-- =========================================================
+           SLIDE 1 : TITRE (EXTRA 1)
+      ========================================================== -->
+      <section class="slide active" data-slide="1" data-speaker="Orateur 1" data-title="Titre : La Révolution française">
+        <div class="tricolor-bar"></div>
+        <div class="slide-body grid grid-cols-1 lg:grid-cols-12 gap-5 lg:gap-8 items-center">
+          <!-- Left Title Content -->
+          <div class="lg:col-span-7 flex flex-col justify-center space-y-4 sm:space-y-5">
+            <div class="inline-flex items-center gap-2 self-start px-3 py-1.5 rounded-full bg-[#1B2A4A] text-white text-[11px] sm:text-xs font-semibold tracking-wider uppercase">
+              <i data-lucide="landmark" class="w-4 h-4 text-[#C59B27] shrink-0"></i>
+              <span>Histoire • Parcours EsaBac</span>
+            </div>
+
+            <h1 class="font-serif-title cover-title-fluid font-extrabold text-[#1B2A4A]">
+              La Révolution française
+              <span class="block text-[#B8293D] mt-1">(1789 – 1799)</span>
+            </h1>
+
+            <p class="text-base sm:text-lg lg:text-xl text-[#4A5568] font-medium leading-relaxed max-w-xl">
+              De la crise de l’Ancien Régime à l’ascension de Napoléon Bonaparte
+            </p>
+
+            <!-- Emblematic Key Icons Row -->
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 sm:gap-3 pt-1 max-w-xl">
+              <div class="hist-card p-2.5 sm:p-3 flex flex-col items-center text-center gap-1.5">
+                <div class="w-8 h-8 sm:w-9 sm:h-9 rounded-lg bg-[#1B2A4A]/10 text-[#1B2A4A] flex items-center justify-center">
+                  <i data-lucide="crown" class="w-4 h-4 sm:w-5 sm:h-5"></i>
+                </div>
+                <span class="text-[11px] sm:text-xs font-bold text-[#1B2A4A]">Fin de l’Absolutisme</span>
+              </div>
+              <div class="hist-card p-2.5 sm:p-3 flex flex-col items-center text-center gap-1.5">
+                <div class="w-8 h-8 sm:w-9 sm:h-9 rounded-lg bg-[#B8293D]/10 text-[#B8293D] flex items-center justify-center">
+                  <i data-lucide="flame" class="w-4 h-4 sm:w-5 sm:h-5"></i>
+                </div>
+                <span class="text-[11px] sm:text-xs font-bold text-[#1B2A4A]">Mobilisation populaire</span>
+              </div>
+              <div class="hist-card p-2.5 sm:p-3 flex flex-col items-center text-center gap-1.5">
+                <div class="w-8 h-8 sm:w-9 sm:h-9 rounded-lg bg-[#C59B27]/15 text-[#9A7512] flex items-center justify-center">
+                  <i data-lucide="scale" class="w-4 h-4 sm:w-5 sm:h-5"></i>
+                </div>
+                <span class="text-[11px] sm:text-xs font-bold text-[#1B2A4A]">Droits &amp; Citoyenneté</span>
+              </div>
+              <div class="hist-card p-2.5 sm:p-3 flex flex-col items-center text-center gap-1.5">
+                <div class="w-8 h-8 sm:w-9 sm:h-9 rounded-lg bg-[#1B2A4A]/10 text-[#1B2A4A] flex items-center justify-center">
+                  <i data-lucide="shield" class="w-4 h-4 sm:w-5 sm:h-5"></i>
+                </div>
+                <span class="text-[11px] sm:text-xs font-bold text-[#1B2A4A]">République &amp; Armée</span>
+              </div>
+            </div>
+
+            <!-- Speaker Split Info -->
+            <div class="flex flex-wrap items-center gap-2.5 pt-1 text-[11px] sm:text-xs font-semibold text-[#5A6475]">
+              <span class="inline-flex items-center gap-1.5 bg-white px-3 py-1.5 rounded-lg border border-[#E6E0D5]">
+                <i data-lucide="mic" class="w-3.5 h-3.5 text-[#1B2A4A] shrink-0"></i>
+                Élève 1 : Diapos 1 à 6 (~4 min 30)
+              </span>
+              <span class="inline-flex items-center gap-1.5 bg-white px-3 py-1.5 rounded-lg border border-[#E6E0D5]">
+                <i data-lucide="mic" class="w-3.5 h-3.5 text-[#B8293D] shrink-0"></i>
+                Élève 2 : Diapos 7 à 12 (~4 min 30)
+              </span>
+            </div>
+          </div>
+
+          <!-- Right Cover Visual Card -->
+          <div class="lg:col-span-5 flex flex-col items-center justify-center">
+            <div class="w-full min-h-[300px] lg:h-[440px] rounded-2xl bg-gradient-to-br from-[#1B2A4A] via-[#22355C] to-[#141F38] p-5 sm:p-7 text-white shadow-xl flex flex-col justify-between gap-4 relative overflow-hidden border border-[#2F4573]">
+              <!-- Decorative subtle emblem -->
+              <div class="absolute -right-12 -bottom-12 opacity-10 pointer-events-none">
+                <i data-lucide="compass" class="w-56 h-56"></i>
+              </div>
+
+              <div class="flex items-center justify-between gap-2">
+                <span class="px-3 py-1 rounded-full bg-white/10 text-xs font-semibold tracking-wide text-[#F3D27A]">
+                  Repères chronologiques
+                </span>
+                <div class="flex gap-1.5 shrink-0">
+                  <span class="w-3 h-3 rounded-full bg-[#2563EB]"></span>
+                  <span class="w-3 h-3 rounded-full bg-white"></span>
+                  <span class="w-3 h-3 rounded-full bg-[#DC2626]"></span>
+                </div>
+              </div>
+
+              <div class="space-y-3 my-auto">
+                <div class="flex items-start gap-3">
+                  <div class="px-2.5 py-1 rounded bg-[#B8293D] text-xs font-bold shrink-0 mt-0.5">1789</div>
+                  <div>
+                    <p class="font-bold text-sm">Chute de l’Ancien Régime</p>
+                    <p class="text-xs text-slate-300">États généraux, Bastille, DDHC, Marche des femmes</p>
+                  </div>
+                </div>
+                <div class="flex items-start gap-3">
+                  <div class="px-2.5 py-1 rounded bg-[#C59B27] text-[#1B2A4A] text-xs font-bold shrink-0 mt-0.5">1792</div>
+                  <div>
+                    <p class="font-bold text-sm">Proclamation de la Ire République</p>
+                    <p class="text-xs text-slate-300">Guerre en Europe, chute du roi, victoire de Valmy</p>
+                  </div>
+                </div>
+                <div class="flex items-start gap-3">
+                  <div class="px-2.5 py-1 rounded bg-white/15 text-white text-xs font-bold shrink-0 mt-0.5">1793–94</div>
+                  <div>
+                    <p class="font-bold text-sm">Convention montagnarde &amp; Terreur</p>
+                    <p class="text-xs text-slate-300">Robespierre, Comité de salut public, 9 thermidor</p>
+                  </div>
+                </div>
+                <div class="flex items-start gap-3">
+                  <div class="px-2.5 py-1 rounded bg-[#B8293D] text-xs font-bold shrink-0 mt-0.5">1795–99</div>
+                  <div>
+                    <p class="font-bold text-sm">Directoire &amp; Coup d’État de Bonaparte</p>
+                    <p class="text-xs text-slate-300">Campagne d’Italie (Arcole) et 18 Brumaire</p>
+                  </div>
+                </div>
+              </div>
+
+              <div class="pt-2.5 border-t border-white/15 flex flex-wrap items-center justify-between gap-2 text-[11px] sm:text-xs text-slate-300">
+                <span>12 diapositives • Analyse de 2 documents</span>
+                <span class="text-[#F3D27A] font-semibold">Glissez ou cliquez sur Suivant →</span>
+              </div>
+            </div>
+          </div>
+        </div>
+        <footer class="px-4 sm:px-12 py-2.5 border-t border-[#E6E0D5] flex items-center justify-between gap-2 text-[11px] sm:text-xs text-[#5A6475] bg-white/70 shrink-0">
+          <span class="truncate">La Révolution française (1789–1799)</span>
+          <span class="font-bold text-[#1B2A4A] shrink-0">Diapositive 1 / 12</span>
+        </footer>
+      </section>
+
+      <!-- =========================================================
+           SLIDE 2 : LES RACINES DE LA CRISE (AVANT 1789)
+      ========================================================== -->
+      <section class="slide" data-slide="2" data-speaker="Orateur 1" data-title="Les racines de la crise (Avant 1789)">
+        <div class="tricolor-bar"></div>
+        <div class="slide-body">
+          <!-- Header -->
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <span class="text-[11px] sm:text-xs font-bold uppercase tracking-wider text-[#B8293D] flex items-center gap-1.5">
+                <i data-lucide="alert-triangle" class="w-4 h-4 shrink-0"></i> I. Origines et causes profondes
+              </span>
+              <h2 class="font-serif-title slide-title-fluid font-bold text-[#1B2A4A] mt-0.5">
+                Les racines de la crise : pourquoi la Révolution éclate ?
+              </h2>
+            </div>
+            <div class="px-3 py-1.5 rounded-xl bg-[#1B2A4A] text-white text-[11px] sm:text-xs font-bold shrink-0">
+              Avant 1789 • Ancien Régime
+            </div>
+          </div>
+
+          <!-- Content Grid: 4 Cards + 1 Visual Image Slot -->
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 my-auto">
+            <!-- 4 Causes Cards (8 cols) -->
+            <div class="lg:col-span-8 grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+              <!-- Card 1 -->
+              <div class="hist-card p-3.5 sm:p-4 border-l-4 border-l-[#1B2A4A] flex flex-col justify-between">
+                <div class="flex items-center gap-2.5 mb-2">
+                  <div class="w-8 h-8 rounded-lg bg-[#1B2A4A]/10 text-[#1B2A4A] flex items-center justify-center shrink-0">
+                    <i data-lucide="users" class="w-4 h-4"></i>
+                  </div>
+                  <h3 class="font-bold text-sm sm:text-base text-[#1B2A4A]">1. Société inégalitaire (3 ordres)</h3>
+                </div>
+                <ul class="text-xs text-[#334155] space-y-1.5 leading-relaxed">
+                  <li>• <strong>Clergé et Noblesse :</strong> ordres privilégiés (exemptés d’impôts directs).</li>
+                  <li>• <strong>Tiers État (98 %) :</strong> paysans, artisans, bourgeois paient seuls les impôts (<em>taille, gabelle, dîme, droits seigneuriaux</em>).</li>
+                </ul>
+              </div>
+
+              <!-- Card 2 -->
+              <div class="hist-card p-3.5 sm:p-4 border-l-4 border-l-[#B8293D] flex flex-col justify-between">
+                <div class="flex items-center gap-2.5 mb-2">
+                  <div class="w-8 h-8 rounded-lg bg-[#B8293D]/10 text-[#B8293D] flex items-center justify-center shrink-0">
+                    <i data-lucide="coins" class="w-4 h-4"></i>
+                  </div>
+                  <h3 class="font-bold text-sm sm:text-base text-[#1B2A4A]">2. Crise financière et politique</h3>
+                </div>
+                <ul class="text-xs text-[#334155] space-y-1.5 leading-relaxed">
+                  <li>• <strong>Déficit budgétaire énorme :</strong> dépenses de la cour et aide à la <strong>guerre d’Amérique</strong> (1776–1783).</li>
+                  <li>• <strong>Blocage :</strong> les nobles refusent les réformes fiscales ; faiblesse du roi <strong>Louis XVI</strong>.</li>
+                </ul>
+              </div>
+
+              <!-- Card 3 -->
+              <div class="hist-card p-3.5 sm:p-4 border-l-4 border-l-[#C59B27] flex flex-col justify-between">
+                <div class="flex items-center gap-2.5 mb-2">
+                  <div class="w-8 h-8 rounded-lg bg-[#C59B27]/15 text-[#9A7512] flex items-center justify-center shrink-0">
+                    <i data-lucide="wheat-off" class="w-4 h-4"></i>
+                  </div>
+                  <h3 class="font-bold text-sm sm:text-base text-[#1B2A4A]">3. Crise économique et famine</h3>
+                </div>
+                <ul class="text-xs text-[#334155] space-y-1.5 leading-relaxed">
+                  <li>• <strong>Mauvaises récoltes (1787–1788) :</strong> explosion du <strong>prix du pain</strong>, base de l’alimentation.</li>
+                  <li>• Chômage artisanal et multiplication des <strong>émeutes de la faim</strong>.</li>
+                </ul>
+              </div>
+
+              <!-- Card 4 -->
+              <div class="hist-card p-3.5 sm:p-4 border-l-4 border-l-[#2563EB] flex flex-col justify-between">
+                <div class="flex items-center gap-2.5 mb-2">
+                  <div class="w-8 h-8 rounded-lg bg-blue-50 text-blue-700 flex items-center justify-center shrink-0">
+                    <i data-lucide="book-open" class="w-4 h-4"></i>
+                  </div>
+                  <h3 class="font-bold text-sm sm:text-base text-[#1B2A4A]">4. Les idées des Lumières</h3>
+                </div>
+                <ul class="text-xs text-[#334155] space-y-1.5 leading-relaxed">
+                  <li>• Les philosophes critiquent l’<strong>absolutisme de droit divin</strong> et les privilèges de naissance.</li>
+                  <li>• Revendication de <strong>liberté</strong>, d’<strong>égalité</strong> et de séparation des pouvoirs.</li>
+                </ul>
+              </div>
+            </div>
+
+            <!-- Right Column: Interactive Image Slot (4 cols) -->
+            <div class="lg:col-span-4 flex flex-col gap-2.5">
+              <div class="image-slot flex-1 p-4" data-slot-id="slide2-causes">
+                <button class="remove-img-btn" type="button" title="Supprimer l'image">
+                  <i data-lucide="trash-2" class="w-3 h-3"></i> Retirer
+                </button>
+                <div class="placeholder-content flex flex-col items-center gap-2 text-[#5A6475]">
+                  <div class="w-10 h-10 rounded-full bg-white shadow-sm flex items-center justify-center text-[#1B2A4A]">
+                    <i data-lucide="image-plus" class="w-5 h-5"></i>
+                  </div>
+                  <p class="text-xs font-bold text-[#1B2A4A]">Ajouter une image (Optionnel)</p>
+                  <p class="text-[11px] leading-snug max-w-[210px]">
+                    Ex. : Doc. 1 (Budget 1788) ou Doc. 2 (Schéma des causes, p. 16–17)
+                  </p>
+                </div>
+                <div class="slot-overlay">
+                  <i data-lucide="refresh-cw" class="w-5 h-5"></i>
+                  <span>Changer l’image</span>
+                </div>
+              </div>
+              <div class="bg-[#1B2A4A] text-white px-3.5 py-2.5 rounded-xl text-xs flex items-center gap-2">
+                <i data-lucide="arrow-right-circle" class="w-4 h-4 text-[#C59B27] shrink-0"></i>
+                <span>Conséquence : <strong>convocation des États généraux</strong>.</span>
+              </div>
+            </div>
+          </div>
+        </div>
+        <footer class="px-4 sm:px-12 py-2.5 border-t border-[#E6E0D5] flex items-center justify-between gap-2 text-[11px] sm:text-xs text-[#5A6475] bg-white/70 shrink-0">
+          <span class="truncate">I. Les racines de la crise (Avant 1789)</span>
+          <span class="font-bold text-[#1B2A4A] shrink-0">Diapositive 2 / 12</span>
+        </footer>
+      </section>
+
+      <!-- =========================================================
+           SLIDE 3 : DES ÉTATS GÉNÉRAUX À L'ASSEMBLÉE NATIONALE (1788-1789)
+      ========================================================== -->
+      <section class="slide" data-slide="3" data-speaker="Orateur 1" data-title="États généraux et Assemblée nationale (1788–1789)">
+        <div class="tricolor-bar"></div>
+        <div class="slide-body">
+          <!-- Header -->
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <span class="text-[11px] sm:text-xs font-bold uppercase tracking-wider text-[#B8293D] flex items-center gap-1.5">
+                <i data-lucide="gavel" class="w-4 h-4 shrink-0"></i> II. La rupture politique
+              </span>
+              <h2 class="font-serif-title slide-title-fluid font-bold text-[#1B2A4A] mt-0.5">
+                Des États généraux à l’Assemblée nationale constituante
+              </h2>
+            </div>
+            <div class="px-3 py-1.5 rounded-xl bg-[#1B2A4A] text-white text-[11px] sm:text-xs font-bold shrink-0">
+              Août 1788 – Juillet 1789
+            </div>
+          </div>
+
+          <!-- Responsive Timeline Bar -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 my-1">
+            <div class="hist-card p-3.5 border-t-4 border-t-[#1B2A4A]">
+              <span class="inline-block px-2 py-0.5 rounded bg-[#1B2A4A]/10 text-[#1B2A4A] text-[11px] font-bold mb-1.5">8 août 1788</span>
+              <h3 class="font-bold text-sm text-[#1B2A4A] flex items-center gap-1.5">
+                <i data-lucide="megaphone" class="w-4 h-4 text-[#B8293D] shrink-0"></i> Convocation
+              </h3>
+              <p class="text-xs text-[#475569] mt-1 leading-relaxed">
+                Face à la faillite, Louis XVI convoque les <strong>États généraux</strong> (réunis pour la 1re fois depuis 1614).
+              </p>
+            </div>
+
+            <div class="hist-card p-3.5 border-t-4 border-t-[#C59B27]">
+              <span class="inline-block px-2 py-0.5 rounded bg-[#C59B27]/15 text-[#9A7512] text-[11px] font-bold mb-1.5">Hiver 1788–1789</span>
+              <h3 class="font-bold text-sm text-[#1B2A4A] flex items-center gap-1.5">
+                <i data-lucide="scroll-text" class="w-4 h-4 text-[#C59B27] shrink-0"></i> Cahiers de doléances
+              </h3>
+              <p class="text-xs text-[#475569] mt-1 leading-relaxed">
+                Les Français écrivent leurs plaintes : <strong>abolition des privilèges</strong>, égalité fiscale et libertés.
+              </p>
+            </div>
+
+            <div class="hist-card p-3.5 border-t-4 border-t-[#B8293D]">
+              <span class="inline-block px-2 py-0.5 rounded bg-[#B8293D]/10 text-[#B8293D] text-[11px] font-bold mb-1.5">5 mai 1789</span>
+              <h3 class="font-bold text-sm text-[#1B2A4A] flex items-center gap-1.5">
+                <i data-lucide="vote" class="w-4 h-4 text-[#B8293D] shrink-0"></i> Conflit sur le vote
+              </h3>
+              <p class="text-xs text-[#475569] mt-1 leading-relaxed">
+                À Versailles, le Tiers État exige le <strong>vote par tête</strong> contre le vote par ordre (2 voix contre 1).
+              </p>
+            </div>
+
+            <div class="hist-card p-3.5 border-t-4 border-t-[#1B2A4A]">
+              <span class="inline-block px-2 py-0.5 rounded bg-[#1B2A4A] text-white text-[11px] font-bold mb-1.5">17 juin – 9 juillet</span>
+              <h3 class="font-bold text-sm text-[#1B2A4A] flex items-center gap-1.5">
+                <i data-lucide="hand" class="w-4 h-4 text-[#1B2A4A] shrink-0"></i> Serment du Jeu de paume
+              </h3>
+              <p class="text-xs text-[#475569] mt-1 leading-relaxed">
+                Proclamation de l’<strong>Assemblée nationale</strong> (17 juin), serment d’écrire une <strong>Constitution</strong> (20 juin).
+              </p>
+            </div>
+          </div>
+
+          <!-- Bottom Highlight + Image Slot -->
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-stretch lg:min-h-[215px]">
+            <div class="lg:col-span-7 hist-card p-4 sm:p-5 flex flex-col justify-center bg-gradient-to-r from-white to-[#FBF9F5]">
+              <div class="flex items-center gap-2 text-[#B8293D] font-bold text-xs uppercase tracking-wide mb-1.5">
+                <i data-lucide="check-circle-2" class="w-4 h-4 shrink-0"></i> Tournant décisif : 9 juillet 1789
+              </div>
+              <h4 class="font-serif-title text-lg sm:text-xl font-bold text-[#1B2A4A] mb-2">
+                La fin de la monarchie absolue
+              </h4>
+              <p class="text-xs sm:text-sm text-[#334155] leading-relaxed mb-3">
+                Le roi demande au clergé et à la noblesse de rejoindre le Tiers État : l’Assemblée devient <strong>Assemblée nationale constituante</strong> pour instaurer une <strong>monarchie parlementaire</strong>.
+              </p>
+              <div class="flex gap-2 flex-wrap">
+                <span class="px-2.5 py-1 rounded-md bg-[#1B2A4A]/10 text-[#1B2A4A] text-xs font-semibold">Souveraineté nationale</span>
+                <span class="px-2.5 py-1 rounded-md bg-[#B8293D]/10 text-[#B8293D] text-xs font-semibold">Projet de Constitution</span>
+              </div>
+            </div>
+
+            <div class="lg:col-span-5 image-slot p-3" data-slot-id="slide3-etats">
+              <button class="remove-img-btn" type="button">
+                <i data-lucide="trash-2" class="w-3 h-3"></i> Retirer
+              </button>
+              <div class="placeholder-content flex flex-col items-center gap-1.5 text-[#5A6475]">
+                <i data-lucide="image-plus" class="w-6 h-6 text-[#1B2A4A]"></i>
+                <p class="text-xs font-bold text-[#1B2A4A]">Image : Serment du Jeu de paume</p>
+                <p class="text-[11px]">Cliquez pour importer une illustration</p>
+              </div>
+              <div class="slot-overlay">
+                <i data-lucide="refresh-cw" class="w-5 h-5"></i>
+                <span>Changer l’image</span>
+              </div>
+            </div>
+          </div>
+        </div>
+        <footer class="px-4 sm:px-12 py-2.5 border-t border-[#E6E0D5] flex items-center justify-between gap-2 text-[11px] sm:text-xs text-[#5A6475] bg-white/70 shrink-0">
+          <span class="truncate">II. Des États généraux à l’Assemblée nationale (1788–1789)</span>
+          <span class="font-bold text-[#1B2A4A] shrink-0">Diapositive 3 / 12</span>
+        </footer>
+      </section>
+
+      <!-- =========================================================
+           SLIDE 4 : L'ÉTÉ 1789 : RÉVOLUTION POPULAIRE ET FIN DE L'ANCIEN RÉGIME
+      ========================================================== -->
+      <section class="slide" data-slide="4" data-speaker="Orateur 1" data-title="L'été 1789 : Bastille, Grande Peur et DDHC">
+        <div class="tricolor-bar"></div>
+        <div class="slide-body">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <span class="text-[11px] sm:text-xs font-bold uppercase tracking-wider text-[#B8293D] flex items-center gap-1.5">
+                <i data-lucide="flame" class="w-4 h-4 shrink-0"></i> III. L’explosion révolutionnaire
+              </span>
+              <h2 class="font-serif-title slide-title-fluid font-bold text-[#1B2A4A] mt-0.5">
+                L’été 1789 : Révolution populaire et fin de l’Ancien Régime
+              </h2>
+            </div>
+            <div class="px-3 py-1.5 rounded-xl bg-[#B8293D] text-white text-[11px] sm:text-xs font-bold shrink-0">
+              Juillet – Août 1789
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 my-auto">
+            <!-- Left 7 Cols: 4 Chronological Events -->
+            <div class="lg:col-span-7 flex flex-col gap-2.5 sm:gap-3">
+              <!-- Event 1 -->
+              <div class="hist-card p-3 sm:p-3.5 flex flex-col sm:flex-row items-start gap-2.5 sm:gap-3.5">
+                <div class="px-2.5 py-1 rounded-lg bg-[#B8293D] text-white text-xs font-bold shrink-0 text-center sm:w-28">
+                  14 juillet 1789
+                </div>
+                <div>
+                  <h3 class="font-bold text-sm text-[#1B2A4A] flex items-center gap-1.5">
+                    <i data-lucide="castle" class="w-4 h-4 text-[#B8293D] shrink-0"></i> La prise de la Bastille
+                  </h3>
+                  <p class="text-xs text-[#334155] mt-0.5 leading-relaxed">
+                    Menacé par les troupes royales autour de Paris, le peuple prend d’assaut la forteresse royale. Symbole de la fin de l’absolutisme ; création de la <strong>Garde nationale</strong> (La Fayette).
+                  </p>
+                </div>
+              </div>
+
+              <!-- Event 2 -->
+              <div class="hist-card p-3 sm:p-3.5 flex flex-col sm:flex-row items-start gap-2.5 sm:gap-3.5">
+                <div class="px-2.5 py-1 rounded-lg bg-[#C59B27] text-[#1B2A4A] text-xs font-bold shrink-0 text-center sm:w-28">
+                  Fin juillet 1789
+                </div>
+                <div>
+                  <h3 class="font-bold text-sm text-[#1B2A4A] flex items-center gap-1.5">
+                    <i data-lucide="alert-circle" class="w-4 h-4 text-[#9A7512] shrink-0"></i> La Grande Peur dans les campagnes
+                  </h3>
+                  <p class="text-xs text-[#334155] mt-0.5 leading-relaxed">
+                    Craignant un complot noble, les paysans se révoltent, attaquent les châteaux et brûlent les <strong>titres de propriété</strong> seigneuriaux.
+                  </p>
+                </div>
+              </div>
+
+              <!-- Event 3 -->
+              <div class="hist-card p-3 sm:p-3.5 flex flex-col sm:flex-row items-start gap-2.5 sm:gap-3.5">
+                <div class="px-2.5 py-1 rounded-lg bg-[#1B2A4A] text-white text-xs font-bold shrink-0 text-center sm:w-28">
+                  Nuit du 4 août
+                </div>
+                <div>
+                  <h3 class="font-bold text-sm text-[#1B2A4A] flex items-center gap-1.5">
+                    <i data-lucide="scissors" class="w-4 h-4 text-[#1B2A4A] shrink-0"></i> L’abolition des privilèges
+                  </h3>
+                  <p class="text-xs text-[#334155] mt-0.5 leading-relaxed">
+                    Pour calmer le pays, l’Assemblée abolit les <strong>privilèges fiscaux</strong> et les <strong>droits seigneuriaux</strong> : c’est la fin juridique de l’Ancien Régime.
+                  </p>
+                </div>
+              </div>
+
+              <!-- Event 4 -->
+              <div class="hist-card p-3 sm:p-3.5 flex flex-col sm:flex-row items-start gap-2.5 sm:gap-3.5 border-2 border-[#1B2A4A]/20 bg-[#F8FAFC]">
+                <div class="px-2.5 py-1 rounded-lg bg-[#1B2A4A] text-[#F3D27A] text-xs font-bold shrink-0 text-center sm:w-28">
+                  26 août 1789
+                </div>
+                <div>
+                  <h3 class="font-bold text-sm text-[#1B2A4A] flex items-center gap-1.5">
+                    <i data-lucide="file-check-2" class="w-4 h-4 text-[#B8293D] shrink-0"></i> Déclaration des droits de l’Homme et du Citoyen
+                  </h3>
+                  <p class="text-xs text-[#334155] mt-0.5 leading-relaxed">
+                    Texte fondateur : <strong>liberté</strong>, <strong>égalité devant la loi</strong>, <strong>souveraineté de la Nation</strong>, liberté d’opinion et séparation des pouvoirs.
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Right 5 Cols: Image Slot + Key Quote -->
+            <div class="lg:col-span-5 flex flex-col gap-3">
+              <div class="image-slot flex-1 p-4" data-slot-id="slide4-ete1789">
+                <button class="remove-img-btn" type="button">
+                  <i data-lucide="trash-2" class="w-3 h-3"></i> Retirer
+                </button>
+                <div class="placeholder-content flex flex-col items-center gap-2 text-[#5A6475]">
+                  <div class="w-10 h-10 rounded-full bg-white shadow-sm flex items-center justify-center text-[#B8293D]">
+                    <i data-lucide="image-plus" class="w-5 h-5"></i>
+                  </div>
+                  <p class="text-xs font-bold text-[#1B2A4A]">Ajouter une image (Bastille / DDHC)</p>
+                  <p class="text-[11px] max-w-[220px]">Ex. : Prise de la Bastille, Carte de la Grande Peur (p. 18) ou DDHC</p>
+                </div>
+                <div class="slot-overlay">
+                  <i data-lucide="refresh-cw" class="w-5 h-5"></i>
+                  <span>Changer l’image</span>
+                </div>
+              </div>
+
+              <div class="hist-card p-3.5 bg-[#1B2A4A] text-white">
+                <p class="font-serif-title italic text-sm text-[#F3D27A]">
+                  « Les hommes naissent et demeurent libres et égaux en droits. »
+                </p>
+                <p class="text-[11px] text-slate-300 mt-1">— Article 1er de la DDHC (26 août 1789)</p>
+              </div>
+            </div>
+          </div>
+        </div>
+        <footer class="px-4 sm:px-12 py-2.5 border-t border-[#E6E0D5] flex items-center justify-between gap-2 text-[11px] sm:text-xs text-[#5A6475] bg-white/70 shrink-0">
+          <span class="truncate">III. L’été 1789 : Révolution populaire et fin de l’Ancien Régime</span>
+          <span class="font-bold text-[#1B2A4A] shrink-0">Diapositive 4 / 12</span>
+        </footer>
+      </section>
+
+      <!-- =========================================================
+           SLIDE 5 : DOCUMENT 1 (DOC. 5) — LA MARCHE DES FEMMES À VERSAILLES
+      ========================================================== -->
+      <section class="slide" data-slide="5" data-speaker="Orateur 1" data-title="Document 1 : La marche des femmes à Versailles (Doc. 5)">
+        <div class="tricolor-bar"></div>
+        <div class="slide-body">
+          <!-- Header -->
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <span class="text-[11px] sm:text-xs font-bold uppercase tracking-wider text-[#B8293D] flex items-center gap-1.5">
+                <i data-lucide="search" class="w-4 h-4 shrink-0"></i> Analyse de Document 1 • Doc. 5 (page 19)
+              </span>
+              <h2 class="font-serif-title slide-title-fluid font-bold text-[#1B2A4A] mt-0.5">
+                La marche des femmes à Versailles (5 octobre 1789)
+              </h2>
+            </div>
+            <span class="px-3 py-1.5 rounded-xl bg-[#FDF2F4] border border-[#B8293D]/30 text-[#B8293D] text-[11px] sm:text-xs font-bold">
+              Gravure en couleurs, XVIIIe s. • Musée Carnavalet
+            </span>
+          </div>
+
+          <!-- Two-Column Document Study -->
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 my-auto items-stretch">
+            <!-- LEFT: Prominent Upload Frame for Doc. 5 -->
+            <div class="lg:col-span-6 flex flex-col gap-2">
+              <div class="image-slot flex-1 min-h-[220px] lg:min-h-[380px] p-4 sm:p-5 border-2 border-[#B8293D]/50" data-slot-id="doc5-marche-femmes">
+                <button class="remove-img-btn" type="button">
+                  <i data-lucide="trash-2" class="w-3 h-3"></i> Retirer
+                </button>
+                <div class="placeholder-content flex flex-col items-center gap-2.5 text-[#5A6475]">
+                  <div class="w-12 h-12 rounded-2xl bg-[#B8293D]/10 text-[#B8293D] flex items-center justify-center">
+                    <i data-lucide="upload-cloud" class="w-6 h-6"></i>
+                  </div>
+                  <div class="space-y-1">
+                    <span class="inline-block px-2.5 py-0.5 rounded bg-[#B8293D] text-white text-[11px] font-bold">
+                      INSÉRER ICI : DOC. 5 DU LIVRE
+                    </span>
+                    <p class="text-sm font-bold text-[#1B2A4A] pt-1">
+                      La marche des femmes à Versailles (5 octobre 1789)
+                    </p>
+                    <p class="text-xs text-[#5A6475] max-w-xs mx-auto">
+                      Cliquez ou glissez-déposez la photo de la gravure (sauvegardée automatiquement).
+                    </p>
+                  </div>
+                </div>
+                <div class="slot-overlay">
+                  <i data-lucide="refresh-cw" class="w-6 h-6"></i>
+                  <span>Remplacer la photo du Doc. 5</span>
+                </div>
+              </div>
+              <div class="text-[11px] text-[#5A6475] flex flex-wrap items-center justify-between gap-2 px-1">
+                <span><strong>Nature :</strong> Gravure populaire anonyme en couleurs</span>
+                <span><strong>Lieu :</strong> De Paris vers Versailles</span>
+              </div>
+            </div>
+
+            <!-- RIGHT: Structured Analysis -->
+            <div class="lg:col-span-6 flex flex-col justify-between gap-3">
+              <!-- 1. Contexte & Causes -->
+              <div class="hist-card p-3.5 sm:p-4 border-l-4 border-l-[#C59B27]">
+                <h3 class="font-bold text-sm text-[#1B2A4A] flex items-center gap-2 mb-1.5">
+                  <i data-lucide="utensils" class="w-4 h-4 text-[#C59B27] shrink-0"></i>
+                  1. Pourquoi cette marche ? (Causes économiques et politiques)
+                </h3>
+                <ul class="text-xs text-[#334155] space-y-1 leading-relaxed">
+                  <li>• <strong>La faim à Paris :</strong> pénurie et prix très élevé du <strong>pain</strong> (on attribue à Marie-Antoinette la phrase : <em>« Qu’ils mangent de la brioche »</em>).</li>
+                  <li>• <strong>Blocage politique :</strong> Louis XVI refuse encore de signer les décrets du 4 août et la <strong>DDHC</strong>.</li>
+                </ul>
+              </div>
+
+              <!-- 2. Description de l'image -->
+              <div class="hist-card p-3.5 sm:p-4 border-l-4 border-l-[#B8293D]">
+                <h3 class="font-bold text-sm text-[#1B2A4A] flex items-center gap-2 mb-1.5">
+                  <i data-lucide="eye" class="w-4 h-4 text-[#B8293D] shrink-0"></i>
+                  2. Que montre la gravure ? (Description)
+                </h3>
+                <ul class="text-xs text-[#334155] space-y-1 leading-relaxed">
+                  <li>• Des milliers de <strong>femmes du petit peuple parisien</strong> avancent ensemble vers Versailles.</li>
+                  <li>• Elles sont armées (<strong>piques, haches, sabres</strong>) et traînent un <strong>canon</strong> : engagement politique actif des femmes dans la Révolution.</li>
+                </ul>
+              </div>
+
+              <!-- 3. Conséquences -->
+              <div class="hist-card p-3.5 sm:p-4 border-l-4 border-l-[#1B2A4A] bg-[#1B2A4A] text-white">
+                <h3 class="font-bold text-sm text-[#F3D27A] flex items-center gap-2 mb-1.5">
+                  <i data-lucide="landmark" class="w-4 h-4 text-[#F3D27A] shrink-0"></i>
+                  3. Conséquences pour la Révolution
+                </h3>
+                <ul class="text-xs text-slate-200 space-y-1 leading-relaxed">
+                  <li>• Le 6 octobre, la famille royale est ramenée de force à <strong>Paris (palais des Tuileries)</strong> sous le contrôle du peuple.</li>
+                  <li>• Louis XVI est contraint d’accepter et de <strong>signer la DDHC</strong> et l’abolition des privilèges.</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+        <footer class="px-4 sm:px-12 py-2.5 border-t border-[#E6E0D5] flex items-center justify-between gap-2 text-[11px] sm:text-xs text-[#5A6475] bg-white/70 shrink-0">
+          <span class="truncate">Analyse de Document 1 • Doc. 5 : La marche des femmes à Versailles</span>
+          <span class="font-bold text-[#1B2A4A] shrink-0">Diapositive 5 / 12</span>
+        </footer>
+      </section>
+
+      <!-- =========================================================
+           SLIDE 6 : UNE NOUVELLE FRANCE ET LES PREMIÈRES FRACTURES (1789-1791)
+      ========================================================== -->
+      <section class="slide" data-slide="6" data-speaker="Orateur 1" data-title="Une nouvelle France et les premières fractures (1789–1791)">
+        <div class="tricolor-bar"></div>
+        <div class="slide-body">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <span class="text-[11px] sm:text-xs font-bold uppercase tracking-wider text-[#B8293D] flex items-center gap-1.5">
+                <i data-lucide="split" class="w-4 h-4 shrink-0"></i> IV. De l’unité aux divisions
+              </span>
+              <h2 class="font-serif-title slide-title-fluid font-bold text-[#1B2A4A] mt-0.5">
+                Une nouvelle France et l’échec de la monarchie constitutionnelle
+              </h2>
+            </div>
+            <div class="px-3 py-1.5 rounded-xl bg-[#1B2A4A] text-white text-[11px] sm:text-xs font-bold shrink-0">
+              1789 – Septembre 1791
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-4 my-auto">
+            <!-- Left Column: Unité apparente -->
+            <div class="lg:col-span-4 hist-card p-4 flex flex-col justify-between border-t-4 border-t-emerald-600">
+              <div>
+                <div class="flex items-center gap-2 text-emerald-700 font-bold text-xs uppercase mb-2">
+                  <i data-lucide="sparkles" class="w-4 h-4 shrink-0"></i> 1. Réformes et unité apparente
+                </div>
+                <ul class="text-xs text-[#334155] space-y-2 leading-relaxed">
+                  <li class="flex items-start gap-2">
+                    <i data-lucide="map" class="w-4 h-4 text-[#1B2A4A] shrink-0 mt-0.5"></i>
+                    <span><strong>22 déc. 1789 :</strong> création des <strong>83 départements</strong> pour unifier l’administration.</span>
+                  </li>
+                  <li class="flex items-start gap-2">
+                    <i data-lucide="flag" class="w-4 h-4 text-[#B8293D] shrink-0 mt-0.5"></i>
+                    <span><strong>14 juillet 1790 — Fête de la Fédération :</strong> au Champ-de-Mars, le roi, La Fayette et 100 000 citoyens jurent fidélité à la Nation (<strong>cocarde tricolore</strong>).</span>
+                  </li>
+                  <li class="flex items-start gap-2">
+                    <i data-lucide="briefcase" class="w-4 h-4 text-[#C59B27] shrink-0 mt-0.5"></i>
+                    <span><strong>Libéralisme économique :</strong> suppression des corporations (loi Le Chapelier, 1791).</span>
+                  </li>
+                </ul>
+              </div>
+              <div class="mt-3 p-2.5 rounded-lg bg-emerald-50 text-emerald-900 text-[11px] font-semibold">
+                Réconciliation nationale seulement en apparence !
+              </div>
+            </div>
+
+            <!-- Middle Column: Fractures -->
+            <div class="lg:col-span-4 hist-card p-4 flex flex-col justify-between border-t-4 border-t-[#B8293D]">
+              <div>
+                <div class="flex items-center gap-2 text-[#B8293D] font-bold text-xs uppercase mb-2">
+                  <i data-lucide="zap-off" class="w-4 h-4 shrink-0"></i> 2. Trois grandes fractures
+                </div>
+                <ul class="text-xs text-[#334155] space-y-2 leading-relaxed">
+                  <li>
+                    <strong>Crise religieuse (1790) :</strong> vente des <em>biens nationaux</em> (<strong>assignats</strong>) et <em>Constitution civile du clergé</em> → <strong>prêtres réfractaires</strong> et contre-révolution.
+                  </li>
+                  <li>
+                    <strong>Naissance des clubs politiques :</strong>
+                    <span class="block mt-1 text-[11px] bg-slate-100 px-2 py-1 rounded">
+                      <strong>Modérés :</strong> Girondins, Feuillants<br/>
+                      <strong>Radicaux :</strong> Jacobins, Montagnards, Cordeliers, <strong>sans-culottes</strong>
+                    </span>
+                  </li>
+                  <li>
+                    <strong>21 juin 1791 — Fuite à Varennes :</strong> le roi tente de fuir à l’étranger ; rupture définitive de confiance avec le peuple.
+                  </li>
+                </ul>
+              </div>
+              <div class="mt-3 p-2.5 rounded-lg bg-[#FDF2F4] text-[#B8293D] text-[11px] font-semibold">
+                Sept. 1791 : Constitution (monarchie constitutionnelle, suffrage censitaire).
+              </div>
+            </div>
+
+            <!-- Right Column: Image Slot -->
+            <div class="md:col-span-2 lg:col-span-4 flex flex-col gap-3">
+              <div class="image-slot flex-1 p-4" data-slot-id="slide6-federation">
+                <button class="remove-img-btn" type="button">
+                  <i data-lucide="trash-2" class="w-3 h-3"></i> Retirer
+                </button>
+                <div class="placeholder-content flex flex-col items-center gap-2 text-[#5A6475]">
+                  <i data-lucide="image-plus" class="w-6 h-6 text-[#1B2A4A]"></i>
+                  <p class="text-xs font-bold text-[#1B2A4A]">Image : Fête de la Fédération / Sans-culotte</p>
+                  <p class="text-[11px] max-w-[200px]">Ex. : Doc. 6 (Fête du 14 juillet 1790, p. 20) ou Doc. 8 (Sans-culotte, p. 21)</p>
+                </div>
+                <div class="slot-overlay">
+                  <i data-lucide="refresh-cw" class="w-5 h-5"></i>
+                  <span>Changer l’image</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <footer class="px-4 sm:px-12 py-2.5 border-t border-[#E6E0D5] flex items-center justify-between gap-2 text-[11px] sm:text-xs text-[#5A6475] bg-white/70 shrink-0">
+          <span class="truncate">IV. Une nouvelle France et les premières fractures (1789–1791)</span>
+          <span class="font-bold text-[#1B2A4A] shrink-0">Diapositive 6 / 12</span>
+        </footer>
+      </section>
+
+      <!-- =========================================================
+           SLIDE 7 : DE LA GUERRE À LA PROCLAMATION DE LA IRe RÉPUBLIQUE (1792)
+      ========================================================== -->
+      <section class="slide" data-slide="7" data-speaker="Orateur 2" data-title="De la guerre à la Première République (1792)">
+        <div class="tricolor-bar"></div>
+        <div class="slide-body">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <span class="text-[11px] sm:text-xs font-bold uppercase tracking-wider text-[#B8293D] flex items-center gap-1.5">
+                <i data-lucide="swords" class="w-4 h-4 shrink-0"></i> V. Radicalisation et chute du trône
+              </span>
+              <h2 class="font-serif-title slide-title-fluid font-bold text-[#1B2A4A] mt-0.5">
+                De la guerre à la proclamation de la Première République
+              </h2>
+            </div>
+            <div class="px-3 py-1.5 rounded-xl bg-[#B8293D] text-white text-[11px] sm:text-xs font-bold shrink-0">
+              Avril – Septembre 1792
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 my-auto">
+            <!-- Left 7 Cols: Causal Chain -->
+            <div class="lg:col-span-7 flex flex-col justify-between gap-2.5">
+              <div class="hist-card p-3 sm:p-3.5 flex items-start sm:items-center gap-3">
+                <div class="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-[#1B2A4A] text-white flex items-center justify-center shrink-0">
+                  <i data-lucide="shield-alert" class="w-5 h-5"></i>
+                </div>
+                <div>
+                  <div class="flex flex-wrap items-center gap-2">
+                    <span class="text-xs font-bold text-[#B8293D]">20 avril 1792</span>
+                    <h3 class="font-bold text-sm text-[#1B2A4A]">Déclaration de guerre à l’Autriche et à la Prusse</h3>
+                  </div>
+                  <p class="text-xs text-[#334155] mt-0.5">
+                    Les monarchies européennes craignent la contagion révolutionnaire. Défaites initiales françaises ; le roi espère en secret une victoire étrangère.
+                  </p>
+                </div>
+              </div>
+
+              <div class="hist-card p-3 sm:p-3.5 flex items-start sm:items-center gap-3">
+                <div class="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-[#C59B27]/20 text-[#9A7512] flex items-center justify-center shrink-0">
+                  <i data-lucide="music" class="w-5 h-5"></i>
+                </div>
+                <div>
+                  <div class="flex flex-wrap items-center gap-2">
+                    <span class="text-xs font-bold text-[#9A7512]">Été 1792</span>
+                    <h3 class="font-bold text-sm text-[#1B2A4A]">« La patrie en danger » et La Marseillaise</h3>
+                  </div>
+                  <p class="text-xs text-[#334155] mt-0.5">
+                    Décret de la <strong>levée en masse</strong> des volontaires ; chant de guerre composé par Rouget de Lisle (<em>La Marseillaise</em>).
+                  </p>
+                </div>
+              </div>
+
+              <div class="hist-card p-3 sm:p-3.5 flex items-start sm:items-center gap-3">
+                <div class="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-[#B8293D] text-white flex items-center justify-center shrink-0">
+                  <i data-lucide="flame" class="w-5 h-5"></i>
+                </div>
+                <div>
+                  <div class="flex flex-wrap items-center gap-2">
+                    <span class="text-xs font-bold text-[#B8293D]">10 août 1792</span>
+                    <h3 class="font-bold text-sm text-[#1B2A4A]">Insurrection des sans-culottes et chute du roi</h3>
+                  </div>
+                  <p class="text-xs text-[#334155] mt-0.5">
+                    Après le manifeste menaçant du duc de Brunswick, les sans-culottes prennent le <strong>palais des Tuileries</strong> et emprisonnent Louis XVI.
+                  </p>
+                </div>
+              </div>
+
+              <div class="hist-card p-3 sm:p-3.5 flex items-start sm:items-center gap-3 bg-[#1B2A4A] text-white">
+                <div class="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-[#C59B27] text-[#1B2A4A] flex items-center justify-center shrink-0">
+                  <i data-lucide="award" class="w-5 h-5"></i>
+                </div>
+                <div>
+                  <div class="flex flex-wrap items-center gap-2">
+                    <span class="text-xs font-bold text-[#F3D27A]">20 – 21 septembre 1792</span>
+                    <h3 class="font-bold text-sm text-white">Victoire de Valmy &amp; Proclamation de la Ire République</h3>
+                  </div>
+                  <p class="text-xs text-slate-200 mt-0.5">
+                    Au lendemain de <strong>Valmy</strong>, la nouvelle assemblée (la <strong>Convention</strong>, élue au <strong>suffrage universel masculin</strong>) abolit la monarchie et proclame la <strong>République</strong> (An I du calendrier républicain).
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Right 5 Cols: Image Slot -->
+            <div class="lg:col-span-5 flex flex-col gap-3">
+              <div class="image-slot flex-1 p-4" data-slot-id="slide7-republique">
+                <button class="remove-img-btn" type="button">
+                  <i data-lucide="trash-2" class="w-3 h-3"></i> Retirer
+                </button>
+                <div class="placeholder-content flex flex-col items-center gap-2 text-[#5A6475]">
+                  <i data-lucide="image-plus" class="w-6 h-6 text-[#1B2A4A]"></i>
+                  <p class="text-xs font-bold text-[#1B2A4A]">Image : Proclamation de la République</p>
+                  <p class="text-[11px] max-w-[210px]">Ex. : Doc. 11 (Affiche « Unité et indivisibilité de la République », p. 23)</p>
+                </div>
+                <div class="slot-overlay">
+                  <i data-lucide="refresh-cw" class="w-5 h-5"></i>
+                  <span>Changer l’image</span>
+                </div>
+              </div>
+              <div class="hist-card p-3 text-center bg-[#FDF2F4] border-[#B8293D]/20">
+                <span class="text-xs font-extrabold tracking-wide text-[#B8293D] uppercase">
+                  « Liberté, Égalité, Fraternité ou la Mort »
+                </span>
+              </div>
+            </div>
+          </div>
+        </div>
+        <footer class="px-4 sm:px-12 py-2.5 border-t border-[#E6E0D5] flex items-center justify-between gap-2 text-[11px] sm:text-xs text-[#5A6475] bg-white/70 shrink-0">
+          <span class="truncate">V. De la guerre à la proclamation de la Première République (1792)</span>
+          <span class="font-bold text-[#1B2A4A] shrink-0">Diapositive 7 / 12</span>
+        </footer>
+      </section>
+
+      <!-- =========================================================
+           SLIDE 8 : LA CONVENTION MONTAGNARDE ET LA TERREUR (1793-1794)
+      ========================================================== -->
+      <section class="slide" data-slide="8" data-speaker="Orateur 2" data-title="La Convention montagnarde et la Terreur (1793–1794)">
+        <div class="tricolor-bar"></div>
+        <div class="slide-body">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <span class="text-[11px] sm:text-xs font-bold uppercase tracking-wider text-[#B8293D] flex items-center gap-1.5">
+                <i data-lucide="skull" class="w-4 h-4 shrink-0"></i> VI. La République en danger
+              </span>
+              <h2 class="font-serif-title slide-title-fluid font-bold text-[#1B2A4A] mt-0.5">
+                La Convention montagnarde et la Terreur (1793–1794)
+              </h2>
+            </div>
+            <div class="px-3 py-1.5 rounded-xl bg-[#1B2A4A] text-white text-[11px] sm:text-xs font-bold shrink-0">
+              Janvier 1793 – Juillet 1794
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 my-auto">
+            <!-- Left 8 Cols: 2x2 Grid -->
+            <div class="lg:col-span-8 grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+              <div class="hist-card p-3.5 sm:p-4 border-t-4 border-t-[#B8293D]">
+                <h3 class="font-bold text-sm text-[#1B2A4A] flex items-center gap-2 mb-1.5">
+                  <i data-lucide="crown" class="w-4 h-4 text-[#B8293D] shrink-0"></i> 1. Mort du roi et périls multiples
+                </h3>
+                <ul class="text-xs text-[#334155] space-y-1.5 leading-relaxed">
+                  <li>• <strong>21 janvier 1793 :</strong> <strong>Louis XVI guillotiné</strong> pour trahison.</li>
+                  <li>• <strong>Coalition européenne</strong> aux frontières + guerre civile à l’intérieur : insurrection royaliste en <strong>Vendée</strong> (<em>chouannerie</em>) et révoltes fédéralistes.</li>
+                </ul>
+              </div>
+
+              <div class="hist-card p-3.5 sm:p-4 border-t-4 border-t-[#1B2A4A]">
+                <h3 class="font-bold text-sm text-[#1B2A4A] flex items-center gap-2 mb-1.5">
+                  <i data-lucide="shield" class="w-4 h-4 text-[#1B2A4A] shrink-0"></i> 2. Gouvernement d’exception
+                </h3>
+                <ul class="text-xs text-[#334155] space-y-1.5 leading-relaxed">
+                  <li>• <strong>Juin 1793 :</strong> arrestation des Girondins ; pouvoir aux <strong>Montagnards</strong> (Robespierre, Danton, Marat).</li>
+                  <li>• Concentration du pouvoir dans le <strong>Comité de salut public</strong> dirigé par <strong>Robespierre</strong>.</li>
+                </ul>
+              </div>
+
+              <div class="hist-card p-3.5 sm:p-4 border-t-4 border-t-[#C59B27]">
+                <h3 class="font-bold text-sm text-[#1B2A4A] flex items-center gap-2 mb-1.5">
+                  <i data-lucide="scale" class="w-4 h-4 text-[#9A7512] shrink-0"></i> 3. La Terreur politique et sociale
+                </h3>
+                <ul class="text-xs text-[#334155] space-y-1.5 leading-relaxed">
+                  <li>• <strong>Loi des suspects (sept. 1793)</strong> et Tribunal révolutionnaire : ~16 000 guillotinés (+ guerre de Vendée).</li>
+                  <li>• Mesures sociales : <strong>loi du maximum</strong> (blocage du prix du pain), abolition de l’esclavage (fév. 1794).</li>
+                </ul>
+              </div>
+
+              <div class="hist-card p-3.5 sm:p-4 border-t-4 border-t-slate-700 bg-slate-50">
+                <h3 class="font-bold text-sm text-[#1B2A4A] flex items-center gap-2 mb-1.5">
+                  <i data-lucide="trending-down" class="w-4 h-4 text-slate-700 shrink-0"></i> 4. La chute de Robespierre
+                </h3>
+                <ul class="text-xs text-[#334155] space-y-1.5 leading-relaxed">
+                  <li>• Après les victoires militaires (<strong>Fleurus</strong>, juin 1794), la Terreur n’est plus jugée nécessaire.</li>
+                  <li>• <strong>9 thermidor An II (27 juillet 1794) :</strong> la Convention renverse et guillotine Robespierre.</li>
+                </ul>
+              </div>
+            </div>
+
+            <!-- Right 4 Cols: Image Slot -->
+            <div class="lg:col-span-4 flex flex-col gap-3">
+              <div class="image-slot flex-1 p-4" data-slot-id="slide8-terreur">
+                <button class="remove-img-btn" type="button">
+                  <i data-lucide="trash-2" class="w-3 h-3"></i> Retirer
+                </button>
+                <div class="placeholder-content flex flex-col items-center gap-2 text-[#5A6475]">
+                  <i data-lucide="image-plus" class="w-6 h-6 text-[#B8293D]"></i>
+                  <p class="text-xs font-bold text-[#1B2A4A]">Image : La Convention / France en 1793</p>
+                  <p class="text-[11px] max-w-[200px]">Ex. : Doc. 12 (Hémicycle) ou Doc. 13 (Carte des périls intérieurs et extérieurs, p. 24–25)</p>
+                </div>
+                <div class="slot-overlay">
+                  <i data-lucide="refresh-cw" class="w-5 h-5"></i>
+                  <span>Changer l’image</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <footer class="px-4 sm:px-12 py-2.5 border-t border-[#E6E0D5] flex items-center justify-between gap-2 text-[11px] sm:text-xs text-[#5A6475] bg-white/70 shrink-0">
+          <span class="truncate">VI. La Convention montagnarde et la Terreur (1793–1794)</span>
+          <span class="font-bold text-[#1B2A4A] shrink-0">Diapositive 8 / 12</span>
+        </footer>
+      </section>
+
+      <!-- =========================================================
+           SLIDE 9 : LA RÉPUBLIQUE CONSERVATRICE ET LE DIRECTOIRE (1795-1799)
+      ========================================================== -->
+      <section class="slide" data-slide="9" data-speaker="Orateur 2" data-title="La République conservatrice et le Directoire (1795–1799)">
+        <div class="tricolor-bar"></div>
+        <div class="slide-body">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <span class="text-[11px] sm:text-xs font-bold uppercase tracking-wider text-[#B8293D] flex items-center gap-1.5">
+                <i data-lucide="building-2" class="w-4 h-4 shrink-0"></i> VII. À la recherche de la stabilité
+              </span>
+              <h2 class="font-serif-title slide-title-fluid font-bold text-[#1B2A4A] mt-0.5">
+                La République conservatrice et le Directoire (1795–1799)
+              </h2>
+            </div>
+            <div class="px-3 py-1.5 rounded-xl bg-[#1B2A4A] text-white text-[11px] sm:text-xs font-bold shrink-0">
+              1795 – 1799
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 my-auto">
+            <!-- 3 Pillars (8 Cols) -->
+            <div class="lg:col-span-8 flex flex-col justify-between gap-3">
+              <div class="hist-card p-3.5 sm:p-4 border-l-4 border-l-[#1B2A4A]">
+                <h3 class="font-bold text-sm text-[#1B2A4A] flex items-center gap-2 mb-1">
+                  <i data-lucide="rotate-ccw" class="w-4 h-4 text-[#1B2A4A] shrink-0"></i>
+                  1. La réaction thermidorienne (1794–1795)
+                </h3>
+                <p class="text-xs text-[#334155] leading-relaxed">
+                  Les députés modérés ferment le club des Jacobins, abolissent la loi du maximum et rendent le pouvoir aux <strong>propriétaires bourgeois</strong> (« gouvernement par les meilleurs »).
+                </p>
+              </div>
+
+              <div class="hist-card p-3.5 sm:p-4 border-l-4 border-l-[#C59B27]">
+                <h3 class="font-bold text-sm text-[#1B2A4A] flex items-center gap-2 mb-1">
+                  <i data-lucide="columns-3" class="w-4 h-4 text-[#9A7512] shrink-0"></i>
+                  2. La Constitution de l’An III et le Directoire (août 1795)
+                </h3>
+                <ul class="text-xs text-[#334155] space-y-1 leading-relaxed">
+                  <li>• Rétablissement du <strong>suffrage censitaire</strong> pour écarter les sans-culottes et les royalistes.</li>
+                  <li>• Séparation stricte des pouvoirs : exécutif confié à <strong>5 Directeurs</strong> ; législatif divisé en deux conseils (<em>Cinq-Cents</em> et <em>Anciens</em>).</li>
+                </ul>
+              </div>
+
+              <div class="hist-card p-3.5 sm:p-4 border-l-4 border-l-[#B8293D] bg-[#FDF2F4]/60">
+                <h3 class="font-bold text-sm text-[#B8293D] flex items-center gap-2 mb-1">
+                  <i data-lucide="alert-octagon" class="w-4 h-4 text-[#B8293D] shrink-0"></i>
+                  3. Un régime fragile sauvé par l’armée
+                </h3>
+                <ul class="text-xs text-[#334155] space-y-1 leading-relaxed">
+                  <li>• <strong>Crise économique :</strong> effondrement de la valeur des <strong>assignats</strong>, misère populaire (<em>la soupe populaire</em>).</li>
+                  <li>• <strong>Double opposition :</strong> complots royalistes (<em>Terreur blanche</em>) et extrémistes (<em>Gracchus Babeuf</em>).</li>
+                  <li>• Le Directoire dépend désormais des <strong>victoires de l’armée</strong> (campagnes d’Italie et d’Égypte).</li>
+                </ul>
+              </div>
+            </div>
+
+            <!-- Right Image Slot (4 Cols) -->
+            <div class="lg:col-span-4 flex flex-col gap-3">
+              <div class="image-slot flex-1 p-4" data-slot-id="slide9-directoire">
+                <button class="remove-img-btn" type="button">
+                  <i data-lucide="trash-2" class="w-3 h-3"></i> Retirer
+                </button>
+                <div class="placeholder-content flex flex-col items-center gap-2 text-[#5A6475]">
+                  <i data-lucide="image-plus" class="w-6 h-6 text-[#1B2A4A]"></i>
+                  <p class="text-xs font-bold text-[#1B2A4A]">Image : Crise du Directoire</p>
+                  <p class="text-[11px] max-w-[200px]">Ex. : Doc. 17 (Chute de l’assignat, p. 27) ou Doc. 18 (La soupe populaire, p. 28)</p>
+                </div>
+                <div class="slot-overlay">
+                  <i data-lucide="refresh-cw" class="w-5 h-5"></i>
+                  <span>Changer l’image</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <footer class="px-4 sm:px-12 py-2.5 border-t border-[#E6E0D5] flex items-center justify-between gap-2 text-[11px] sm:text-xs text-[#5A6475] bg-white/70 shrink-0">
+          <span class="truncate">VII. La République conservatrice et le Directoire (1795–1799)</span>
+          <span class="font-bold text-[#1B2A4A] shrink-0">Diapositive 9 / 12</span>
+        </footer>
+      </section>
+
+      <!-- =========================================================
+           SLIDE 10 : DOCUMENT 2 (DOC. 19) — NAPOLÉON AU PONT D'ARCOLE
+      ========================================================== -->
+      <section class="slide" data-slide="10" data-speaker="Orateur 2" data-title="Document 2 : Napoléon au pont d'Arcole (Doc. 19)">
+        <div class="tricolor-bar"></div>
+        <div class="slide-body">
+          <!-- Header -->
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <span class="text-[11px] sm:text-xs font-bold uppercase tracking-wider text-[#B8293D] flex items-center gap-1.5">
+                <i data-lucide="search" class="w-4 h-4 shrink-0"></i> Analyse de Document 2 • Doc. 19 (page 28)
+              </span>
+              <h2 class="font-serif-title slide-title-fluid font-bold text-[#1B2A4A] mt-0.5">
+                Napoléon victorieux au pont d’Arcole (17 novembre 1796)
+              </h2>
+            </div>
+            <span class="px-3 py-1.5 rounded-xl bg-[#1B2A4A] text-[#F3D27A] text-[11px] sm:text-xs font-bold">
+              Antoine-Jean Gros • Huile sur toile, 1796
+            </span>
+          </div>
+
+          <!-- Two-Column Document Study -->
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 my-auto items-stretch">
+            <!-- LEFT: Prominent Upload Frame for Doc. 19 -->
+            <div class="lg:col-span-5 flex flex-col gap-2">
+              <div class="image-slot flex-1 min-h-[220px] lg:min-h-[380px] p-4 sm:p-5 border-2 border-[#1B2A4A]/50" data-slot-id="doc19-napoleon-arcole">
+                <button class="remove-img-btn" type="button">
+                  <i data-lucide="trash-2" class="w-3 h-3"></i> Retirer
+                </button>
+                <div class="placeholder-content flex flex-col items-center gap-2.5 text-[#5A6475]">
+                  <div class="w-12 h-12 rounded-2xl bg-[#1B2A4A]/10 text-[#1B2A4A] flex items-center justify-center">
+                    <i data-lucide="upload-cloud" class="w-6 h-6"></i>
+                  </div>
+                  <div class="space-y-1">
+                    <span class="inline-block px-2.5 py-0.5 rounded bg-[#1B2A4A] text-white text-[11px] font-bold">
+                      INSÉRER ICI : DOC. 19 DU LIVRE
+                    </span>
+                    <p class="text-sm font-bold text-[#1B2A4A] pt-1">
+                      Napoléon victorieux au pont d’Arcole (1796)
+                    </p>
+                    <p class="text-xs text-[#5A6475] max-w-[230px] mx-auto">
+                      Cliquez ou glissez-déposez la photo du tableau d’Antoine-Jean Gros.
+                    </p>
+                  </div>
+                </div>
+                <div class="slot-overlay">
+                  <i data-lucide="refresh-cw" class="w-6 h-6"></i>
+                  <span>Remplacer la photo du Doc. 19</span>
+                </div>
+              </div>
+              <div class="text-[11px] text-[#5A6475] flex flex-wrap items-center justify-between gap-2 px-1">
+                <span><strong>Peintre :</strong> Antoine-Jean Gros (1796)</span>
+                <span><strong>Contexte :</strong> Campagne d’Italie</span>
+              </div>
+            </div>
+
+            <!-- RIGHT: Complete Analysis -->
+            <div class="lg:col-span-7 flex flex-col justify-between gap-3">
+              <!-- 1. Description de la scène -->
+              <div class="hist-card p-3.5 sm:p-4 border-l-4 border-l-[#1B2A4A]">
+                <h3 class="font-bold text-sm text-[#1B2A4A] flex items-center gap-2 mb-1.5">
+                  <i data-lucide="palette" class="w-4 h-4 text-[#1B2A4A] shrink-0"></i>
+                  1. Description du tableau et attitude du héros
+                </h3>
+                <ul class="text-xs text-[#334155] space-y-1 leading-relaxed">
+                  <li>• <strong>Au centre :</strong> le jeune général <strong>Napoléon Bonaparte</strong> avance sur le pont d’Arcole au milieu de la fumée des combats.</li>
+                  <li>• <strong>Attributs :</strong> il tient son <strong>épée</strong> (main droite) et le <strong>drapeau tricolore</strong> (main gauche, symbole de la République) et tourne la tête pour encourager ses soldats.</li>
+                </ul>
+              </div>
+
+              <!-- 2. Idéalisation et propagande -->
+              <div class="hist-card p-3.5 sm:p-4 border-l-4 border-l-[#C59B27]">
+                <h3 class="font-bold text-sm text-[#1B2A4A] flex items-center gap-2 mb-1.5">
+                  <i data-lucide="sun" class="w-4 h-4 text-[#C59B27] shrink-0"></i>
+                  2. Un portrait idéalisé (propagande politique)
+                </h3>
+                <ul class="text-xs text-[#334155] space-y-1 leading-relaxed">
+                  <li>• Visage calme, déterminé et éclairé malgré le danger : il incarne le <strong>courage</strong>, l’<strong>héroïsme</strong> et le <strong>patriotisme</strong>.</li>
+                  <li>• <strong>But du peintre :</strong> glorifier Bonaparte et forger sa légende de chef invincible.</li>
+                </ul>
+              </div>
+
+              <!-- 3. Lien avec la fin de la Révolution -->
+              <div class="hist-card p-3.5 sm:p-4 border-l-4 border-l-[#B8293D] bg-[#1B2A4A] text-white">
+                <h3 class="font-bold text-sm text-[#F3D27A] flex items-center gap-2 mb-1.5">
+                  <i data-lucide="chevrons-right" class="w-4 h-4 text-[#F3D27A] shrink-0"></i>
+                  3. Lien historique : du général populaire au coup d’État (1799)
+                </h3>
+                <ul class="text-xs text-slate-200 space-y-1 leading-relaxed">
+                  <li>• Grâce à ses victoires en Italie et en Égypte, Bonaparte devient l’homme fort indispensable face à la faiblesse du Directoire.</li>
+                  <li>• <strong>9 novembre 1799 (18 Brumaire An VIII) :</strong> Bonaparte prend le pouvoir par un <strong>coup d’État</strong> (Consulat) → <strong>fin de la Révolution française</strong>.</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+        <footer class="px-4 sm:px-12 py-2.5 border-t border-[#E6E0D5] flex items-center justify-between gap-2 text-[11px] sm:text-xs text-[#5A6475] bg-white/70 shrink-0">
+          <span class="truncate">Analyse de Document 2 • Doc. 19 : Napoléon au pont d’Arcole &amp; 18 Brumaire</span>
+          <span class="font-bold text-[#1B2A4A] shrink-0">Diapositive 10 / 12</span>
+        </footer>
+      </section>
+
+      <!-- =========================================================
+           SLIDE 11 : BILAN — RUPTURES ET HÉRITAGE DE LA RÉVOLUTION
+      ========================================================== -->
+      <section class="slide" data-slide="11" data-speaker="Orateur 2" data-title="Bilan : Ruptures et héritage de la Révolution">
+        <div class="tricolor-bar"></div>
+        <div class="slide-body">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <span class="text-[11px] sm:text-xs font-bold uppercase tracking-wider text-[#B8293D] flex items-center gap-1.5">
+                <i data-lucide="compass" class="w-4 h-4 shrink-0"></i> Conclusion historique
+              </span>
+              <h2 class="font-serif-title slide-title-fluid font-bold text-[#1B2A4A] mt-0.5">
+                Bilan : Comment la Révolution a-t-elle transformé la France ?
+              </h2>
+            </div>
+            <div class="px-3 py-1.5 rounded-xl bg-[#1B2A4A] text-white text-[11px] sm:text-xs font-bold shrink-0">
+              1789 → 1799 : Une rupture majeure
+            </div>
+          </div>
+
+          <!-- Before vs After Table -->
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-5 my-auto">
+            <!-- Avant 1789 -->
+            <div class="hist-card p-4 sm:p-5 border-t-4 border-t-slate-500 bg-slate-50/70">
+              <div class="flex items-center justify-between gap-2 mb-3">
+                <span class="px-3 py-1 rounded-full bg-slate-200 text-slate-800 text-[11px] sm:text-xs font-bold uppercase">
+                  Avant 1789 • Ancien Régime
+                </span>
+                <i data-lucide="lock" class="w-5 h-5 text-slate-500 shrink-0"></i>
+              </div>
+              <ul class="space-y-2.5 text-xs sm:text-sm text-[#334155]">
+                <li class="flex items-start gap-2.5">
+                  <i data-lucide="x-circle" class="w-4 h-4 text-[#B8293D] shrink-0 mt-0.5"></i>
+                  <span><strong>Monarchie absolue de droit divin :</strong> le roi concentre tous les pouvoirs ; les Français sont des <em>sujets</em>.</span>
+                </li>
+                <li class="flex items-start gap-2.5">
+                  <i data-lucide="x-circle" class="w-4 h-4 text-[#B8293D] shrink-0 mt-0.5"></i>
+                  <span><strong>Société d’ordres :</strong> privilèges fiscaux et juridiques selon la naissance.</span>
+                </li>
+                <li class="flex items-start gap-2.5">
+                  <i data-lucide="x-circle" class="w-4 h-4 text-[#B8293D] shrink-0 mt-0.5"></i>
+                  <span><strong>Inégalités territoriales et religieuses :</strong> provinces morcelées, pas de liberté de culte ni de presse.</span>
+                </li>
+              </ul>
+            </div>
+
+            <!-- Après 1789 -->
+            <div class="hist-card p-4 sm:p-5 border-t-4 border-t-[#1B2A4A] bg-white">
+              <div class="flex items-center justify-between gap-2 mb-3">
+                <span class="px-3 py-1 rounded-full bg-[#1B2A4A] text-[#F3D27A] text-[11px] sm:text-xs font-bold uppercase">
+                  Héritage de 1789 • France moderne
+                </span>
+                <i data-lucide="unlock" class="w-5 h-5 text-[#1B2A4A] shrink-0"></i>
+              </div>
+              <ul class="space-y-2.5 text-xs sm:text-sm text-[#1E2430]">
+                <li class="flex items-start gap-2.5">
+                  <i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-600 shrink-0 mt-0.5"></i>
+                  <span><strong>Souveraineté de la Nation :</strong> séparation des pouvoirs, Constitution et naissance des <strong>citoyens</strong>.</span>
+                </li>
+                <li class="flex items-start gap-2.5">
+                  <i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-600 shrink-0 mt-0.5"></i>
+                  <span><strong>Égalité civique devant la loi :</strong> abolition définitive des privilèges et des droits féodaux (<strong>DDHC</strong>).</span>
+                </li>
+                <li class="flex items-start gap-2.5">
+                  <i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-600 shrink-0 mt-0.5"></i>
+                  <span><strong>Modernisation durable :</strong> <strong>départements</strong>, drapeau tricolore, <em>La Marseillaise</em>, laïcisation de l’État et diffusion des idées en Europe.</span>
+                </li>
+              </ul>
+            </div>
+          </div>
+
+          <!-- Bottom Synthesis Banner -->
+          <div class="hist-card p-3.5 sm:p-4 bg-gradient-to-r from-[#1B2A4A] to-[#2B3F6B] text-white flex items-center justify-between">
+            <div class="flex items-center gap-3">
+              <div class="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-[#C59B27] text-[#1B2A4A] flex items-center justify-center shrink-0">
+                <i data-lucide="sparkles" class="w-5 h-5"></i>
+              </div>
+              <div>
+                <p class="text-[11px] uppercase tracking-wider text-[#F3D27A] font-bold">Idée clé à retenir</p>
+                <p class="text-xs sm:text-sm font-medium">
+                  Malgré le retour d’un pouvoir fort avec Napoléon en 1799, les <strong>acquis sociaux et juridiques de 1789</strong> restent irréversibles.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+        <footer class="px-4 sm:px-12 py-2.5 border-t border-[#E6E0D5] flex items-center justify-between gap-2 text-[11px] sm:text-xs text-[#5A6475] bg-white/70 shrink-0">
+          <span class="truncate">Conclusion : Ruptures et héritage de la Révolution française</span>
+          <span class="font-bold text-[#1B2A4A] shrink-0">Diapositive 11 / 12</span>
+        </footer>
+      </section>
+
+      <!-- =========================================================
+           SLIDE 12 : SOURCES & CRÉDITS (EXTRA 2)
+      ========================================================== -->
+      <section class="slide" data-slide="12" data-speaker="Orateur 2" data-title="Sources et Crédits">
+        <div class="tricolor-bar"></div>
+        <div class="slide-body">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <span class="text-[11px] sm:text-xs font-bold uppercase tracking-wider text-[#B8293D] flex items-center gap-1.5">
+                <i data-lucide="library" class="w-4 h-4 shrink-0"></i> Bibliographie &amp; Mentions
+              </span>
+              <h2 class="font-serif-title slide-title-fluid font-bold text-[#1B2A4A] mt-0.5">
+                Sources documentaires et crédits
+              </h2>
+            </div>
+            <div class="px-3 py-1.5 rounded-xl bg-[#1B2A4A] text-white text-[11px] sm:text-xs font-bold shrink-0">
+              Merci pour votre attention !
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 sm:gap-5 my-auto">
+            <!-- Sources (7 cols) -->
+            <div class="lg:col-span-7 hist-card p-4 sm:p-5 flex flex-col justify-between space-y-3">
+              <h3 class="font-serif-title text-lg sm:text-xl font-bold text-[#1B2A4A] flex items-center gap-2 border-b border-[#E6E0D5] pb-2">
+                <i data-lucide="book-marked" class="w-5 h-5 text-[#B8293D] shrink-0"></i> Sources historiques et pédagogiques
+              </h3>
+
+              <div class="space-y-3 text-xs sm:text-sm text-[#334155]">
+                <div class="flex items-start gap-2.5">
+                  <span class="px-2 py-0.5 rounded bg-[#1B2A4A]/10 text-[#1B2A4A] text-[11px] font-bold shrink-0 mt-0.5">Manuel</span>
+                  <div>
+                    <p class="font-bold text-[#1B2A4A]">Savoir 1 — « La France de 1789 à 1814 » (pp. 16–28 &amp; p. 63)</p>
+                    <p class="text-xs text-[#5A6475]">Chapitres 1 à 7 : De la crise de l’Ancien Régime au coup d’État du 18 Brumaire ; Glossyclopédie et fiches de révision.</p>
+                  </div>
+                </div>
+
+                <div class="flex items-start gap-2.5">
+                  <span class="px-2 py-0.5 rounded bg-[#B8293D]/10 text-[#B8293D] text-[11px] font-bold shrink-0 mt-0.5">Doc. 5</span>
+                  <div>
+                    <p class="font-bold text-[#1B2A4A]"><em>La marche des femmes à Versailles (5 octobre 1789)</em></p>
+                    <p class="text-xs text-[#5A6475]">Gravure en couleurs anonyme, XVIIIe siècle, Paris, Musée Carnavalet (p. 19).</p>
+                  </div>
+                </div>
+
+                <div class="flex items-start gap-2.5">
+                  <span class="px-2 py-0.5 rounded bg-[#C59B27]/20 text-[#9A7512] text-[11px] font-bold shrink-0 mt-0.5">Doc. 19</span>
+                  <div>
+                    <p class="font-bold text-[#1B2A4A]"><em>Napoléon victorieux au pont d’Arcole le 17 novembre 1796</em></p>
+                    <p class="text-xs text-[#5A6475]">Antoine-Jean Gros, huile sur toile, 1796 (p. 28).</p>
+                  </div>
+                </div>
+
+                <div class="flex items-start gap-2.5">
+                  <span class="px-2 py-0.5 rounded bg-slate-200 text-slate-700 text-[11px] font-bold shrink-0 mt-0.5">Texte</span>
+                  <div>
+                    <p class="font-bold text-[#1B2A4A]"><em>Déclaration des droits de l’Homme et du Citoyen</em> (26 août 1789)</p>
+                    <p class="text-xs text-[#5A6475]">Assemblée nationale constituante, articles 1 à 17 (p. 63).</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Credits & Gemini Logo Card (5 cols) -->
+            <div class="lg:col-span-5 flex flex-col justify-between gap-3.5">
+              <div class="hist-card p-4 space-y-2.5">
+                <h3 class="font-serif-title text-base sm:text-lg font-bold text-[#1B2A4A] flex items-center gap-2">
+                  <i data-lucide="users" class="w-5 h-5 text-[#1B2A4A] shrink-0"></i> Présentation réalisée par
+                </h3>
+                <div class="space-y-2 text-xs text-[#334155]">
+                  <div class="p-2.5 rounded-xl bg-[#FAF8F5] border border-[#E6E0D5] flex flex-wrap items-center justify-between gap-1">
+                    <span class="font-bold text-[#1B2A4A]">Élève 1 — Partie I (1789–1791)</span>
+                    <span class="text-[#5A6475]">Diapos 1 à 6 + Doc. 5</span>
+                  </div>
+                  <div class="p-2.5 rounded-xl bg-[#FAF8F5] border border-[#E6E0D5] flex flex-wrap items-center justify-between gap-1">
+                    <span class="font-bold text-[#1B2A4A]">Élève 2 — Partie II (1792–1799)</span>
+                    <span class="text-[#5A6475]">Diapos 7 à 12 + Doc. 19</span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- AI Assistance & Official-Style 4-Point Sparkle Gemini SVG Logo -->
+              <div class="rounded-2xl bg-gradient-to-br from-[#1B2A4A] via-[#22355C] to-[#141F38] p-4 sm:p-5 text-white border border-[#2F4573] shadow-lg flex flex-col justify-between flex-1">
+                <div class="flex items-center gap-3">
+                  <!-- Gemini 4-point sparkle SVG Logo -->
+                  <div class="w-11 h-11 rounded-2xl bg-white/10 backdrop-blur-sm flex items-center justify-center shrink-0 border border-white/15">
+                    <svg width="28" height="28" viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Logo Gemini">
+                      <defs>
+                        <linearGradient id="geminiGrad" x1="2" y1="2" x2="26" y2="26" gradientUnits="userSpaceOnUse">
+                          <stop offset="0%" stop-color="#4285F4" />
+                          <stop offset="50%" stop-color="#9B72CB" />
+                          <stop offset="100%" stop-color="#D96570" />
+                        </linearGradient>
+                      </defs>
+                      <path d="M14 2C14 9.2 18.8 14 26 14C18.8 14 14 18.8 14 26C14 18.8 9.2 14 2 14C9.2 14 14 9.2 14 2Z" fill="url(#geminiGrad)" />
+                    </svg>
+                  </div>
+                  <div>
+                    <span class="text-[10px] uppercase tracking-widest text-[#F3D27A] font-bold">Outils &amp; Conception</span>
+                    <h4 class="text-sm sm:text-base font-bold text-white leading-tight">Conçu avec Gemini (Google AI)</h4>
+                  </div>
+                </div>
+
+                <p class="text-xs text-slate-300 leading-relaxed mt-2.5">
+                  Structuration pédagogique, synthèse historique A2/B1, mise en page adaptative et iconographie (Lucide Icons).
+                </p>
+
+                <div class="mt-2.5 pt-2 border-t border-white/15 flex items-center justify-between text-[11px] text-slate-300">
+                  <span>Histoire • EsaBac</span>
+                  <span class="text-[#F3D27A] font-semibold">1789 – 1799</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <footer class="px-4 sm:px-12 py-2.5 border-t border-[#E6E0D5] flex items-center justify-between gap-2 text-[11px] sm:text-xs text-[#5A6475] bg-white/70 shrink-0">
+          <span class="truncate">Sources &amp; Crédits • La Révolution française</span>
+          <span class="font-bold text-[#1B2A4A] shrink-0">Diapositive 12 / 12</span>
+        </footer>
+      </section>
+
+    </div>
+  </div>
+
+  <!-- =========================================================
+       SPEAKER NOTES DRAWER (TOGGLEABLE)
+  ========================================================== -->
+  <div id="speaker-drawer">
+    <div class="max-w-5xl mx-auto w-full flex flex-col gap-1.5">
+      <div class="flex items-center justify-between">
+        <div class="flex items-center gap-2.5">
+          <span id="note-speaker-badge" class="px-2.5 py-0.5 rounded-full bg-[#C59B27] text-[#1B2A4A] text-xs font-extrabold">
+            Élève 1
+          </span>
+          <span id="note-timing-badge" class="text-xs text-slate-300 font-semibold">
+            Temps conseillé : ~40 sec
+          </span>
+        </div>
+        <button id="close-notes-btn" type="button" class="text-xs text-slate-300 hover:text-white flex items-center gap-1">
+          <i data-lucide="x" class="w-4 h-4"></i> Fermer
+        </button>
+      </div>
+      <p id="speaker-note-text" class="text-sm text-white leading-relaxed font-medium">
+        <!-- Populated dynamically via JS -->
+      </p>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       SLIDE OVERVIEW GRID MODAL
+  ========================================================== -->
+  <div id="slide-menu">
+    <div class="flex items-center justify-between mb-3 pb-2 border-b border-white/10">
+      <span class="text-sm font-bold text-white flex items-center gap-2">
+        <i data-lucide="layout-grid" class="w-4 h-4 text-[#C59B27]"></i> Plan de la présentation (12 diapositives)
+      </span>
+      <button id="close-menu-btn" type="button" class="text-slate-400 hover:text-white">
+        <i data-lucide="x" class="w-4 h-4"></i>
+      </button>
+    </div>
+    <div id="slide-menu-grid" class="grid grid-cols-2 sm:grid-cols-3 gap-2 max-h-72 overflow-y-auto pr-1">
+      <!-- Populated dynamically via JS -->
+    </div>
+  </div>
+
+  <!-- =========================================================
+       BOTTOM CONTROL TOOLBAR
+  ========================================================== -->
+  <nav id="control-bar" aria-label="Contrôles de la présentation">
+    <div class="flex items-center gap-1.5 sm:gap-2">
+      <button id="prev-btn" type="button" class="px-2.5 sm:px-3 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-white text-xs font-semibold flex items-center gap-1.5 transition" aria-label="Diapositive précédente">
+        <i data-lucide="chevron-left" class="w-4 h-4 shrink-0"></i>
+        <span class="hidden sm:inline">Précédent</span>
+      </button>
+
+      <button id="overview-btn" type="button" class="px-3 sm:px-3.5 py-2 rounded-xl bg-[#27344F] hover:bg-[#334466] text-white text-xs font-bold flex items-center gap-1.5 sm:gap-2 border border-white/10 transition" aria-label="Plan des diapositives">
+        <i data-lucide="layout-grid" class="w-4 h-4 text-[#C59B27] shrink-0"></i>
+        <span id="slide-counter">1 / 12</span>
+      </button>
+
+      <button id="next-btn" type="button" class="px-2.5 sm:px-3 py-2 rounded-xl bg-[#B8293D] hover:bg-[#9E2133] text-white text-xs font-semibold flex items-center gap-1.5 transition" aria-label="Diapositive suivante">
+        <span class="hidden sm:inline">Suivant</span>
+        <i data-lucide="chevron-right" class="w-4 h-4 shrink-0"></i>
+      </button>
+    </div>
+
+    <div class="flex items-center gap-1.5 sm:gap-2">
+      <button id="notes-toggle-btn" type="button" class="px-2.5 sm:px-3.5 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-white text-xs font-semibold flex items-center gap-1.5 transition" aria-label="Notes orales">
+        <i data-lucide="mic" class="w-4 h-4 text-[#F3D27A] shrink-0"></i>
+        <span class="hidden xs:inline sm:inline">Notes</span>
+        <span class="hidden md:inline">orales (2 élèves)</span>
+      </button>
+
+      <button id="print-btn" type="button" class="px-2.5 sm:px-3 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-white text-xs font-semibold flex items-center gap-1.5 transition" title="Exporter en PDF / Imprimer" aria-label="Exporter en PDF">
+        <i data-lucide="printer" class="w-4 h-4 shrink-0"></i>
+        <span class="hidden md:inline">PDF</span>
+      </button>
+
+      <button id="fullscreen-btn" type="button" class="px-2.5 sm:px-3 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-white text-xs font-semibold flex items-center gap-1.5 transition" title="Plein écran" aria-label="Plein écran">
+        <i data-lucide="maximize-2" class="w-4 h-4 shrink-0"></i>
+        <span class="hidden md:inline">Plein écran</span>
+      </button>
+    </div>
+  </nav>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      // Initialize Lucide icons
+      if (window.lucide) {
+        lucide.createIcons();
+      }
+
+      const slides = Array.from(document.querySelectorAll('.slide'));
+      const totalSlides = slides.length;
+      let currentSlideIndex = 0;
+
+      // Oral script calibrated for 2 students (~4m30 each = ~9-10 min total)
+      const speakerNotes = [
+        {
+          speaker: 'Élève 1 (Intro)',
+          time: '~25 sec',
+          text: "Bonjour à tous. Aujourd’hui, nous allons présenter la Révolution française, de 1789 à 1799 : comment la France est passée de la monarchie absolue à la République, puis au pouvoir de Napoléon Bonaparte."
+        },
+        {
+          speaker: 'Élève 1',
+          time: '~45 sec',
+          text: "Avant 1789, la France traverse une crise profonde. La société est divisée en trois ordres : le Clergé et la Noblesse ont tous les privilèges, tandis que le Tiers État (98 % de la population) paie seul tous les impôts. À cela s’ajoutent le déficit de l’État après la guerre d’Amérique, les mauvaises récoltes de 1788 qui font monter le prix du pain, et les idées des philosophes des Lumières qui critiquent l’absolutisme."
+        },
+        {
+          speaker: 'Élève 1',
+          time: '~45 sec',
+          text: "Pour résoudre la crise financière, Louis XVI convoque les États généraux pour mai 1789. Les Français rédigent les cahiers de doléances pour demander l’abolition des privilèges. Mais à Versailles, le roi et les privilégiés refusent le vote par tête. Le 17 juin, le Tiers État se proclame donc Assemblée nationale et jure, dans la salle du Jeu de paume, de donner une Constitution à la France : c’est la fin de l’absolutisme."
+        },
+        {
+          speaker: 'Élève 1',
+          time: '~50 sec',
+          text: "En juillet 1789, la Révolution devient populaire : le 14 juillet, le peuple de Paris prend la Bastille pour s’armer contre les troupes du roi. Dans les campagnes éclate la Grande Peur contre les seigneurs. Pour calmer le pays, l’Assemblée abolit les privilèges dans la nuit du 4 août et adopte le 26 août la Déclaration des droits de l’Homme et du Citoyen, qui proclame la liberté, l’égalité devant la loi et la souveraineté de la Nation."
+        },
+        {
+          speaker: 'Élève 1 (Document 1)',
+          time: '~1 min 15 sec',
+          text: "Voici notre premier document : « La marche des femmes à Versailles », une gravure en couleurs du XVIIIe siècle conservée au musée Carnavalet. Le 5 octobre 1789, poussées par la faim et le prix du pain à Paris, des milliers de femmes du peuple marchent vers Versailles avec des piques et un canon. Louis XVI refusait encore de signer les décrets d’août et la DDHC. Grâce à cette action, la famille royale est ramenée de force à Paris aux Tuileries et le roi est obligé de signer la Déclaration des droits."
+        },
+        {
+          speaker: 'Élève 1 (Transition)',
+          time: '~45 sec',
+          text: "L’Assemblée réorganise la France avec les 83 départements et célèbre l’unité nationale lors de la Fête de la Fédération, le 14 juillet 1790. Mais très vite, le pays se divise : la Constitution civile du clergé crée des prêtres réfractaires, des clubs politiques s’opposent (les Girondins modérés contre les Jacobins et les sans-culottes radicaux), et la fuite du roi à Varennes en juin 1791 détruit la confiance envers la monarchie. Je passe maintenant la parole à mon camarade."
+        },
+        {
+          speaker: 'Élève 2',
+          time: '~45 sec',
+          text: "Merci. En avril 1792, la France déclare la guerre à l’Autriche et à la Prusse. Face aux menaces étrangères, le peuple se mobilise avec la levée en masse et La Marseillaise. Le 10 août 1792, les sans-culottes prennent les Tuileries et arrêtent le roi. Après la victoire de Valmy, la nouvelle assemblée, la Convention, abolit la monarchie et proclame la Première République le 21 septembre 1792."
+        },
+        {
+          speaker: 'Élève 2',
+          time: '~50 sec',
+          text: "En janvier 1793, Louis XVI est guillotiné pour trahison. La République doit alors affronter une coalition européenne et la guerre civile en Vendée. Les Montagnards et Robespierre prennent le pouvoir avec le Comité de salut public et instaurent la Terreur : la loi des suspects multiplie les exécutions, tandis que la loi du maximum bloque le prix du pain. Une fois les frontières sauvées, Robespierre est renversé et guillotiné le 27 juillet 1794 (9 thermidor)."
+        },
+        {
+          speaker: 'Élève 2',
+          time: '~40 sec',
+          text: "Après la Terreur, les députés modérés instaurent le Directoire en 1795 et rétablissent le suffrage censitaire pour écarter les extrêmes. Mais le régime est très instable : la monnaie (l’assignat) s’effondre et les complots royalistes ou révolutionnaires se multiplient. Le Directoire ne survit que grâce aux victoires de l’armée en Italie et en Égypte."
+        },
+        {
+          speaker: 'Élève 2 (Document 2)',
+          time: '~1 min 15 sec',
+          text: "Notre deuxième document est le tableau « Napoléon victorieux au pont d’Arcole », peint en 1796 par Antoine-Jean Gros. Il représente la bataille du 17 novembre 1796 pendant la campagne d’Italie. Au centre, le jeune général Bonaparte avance dans la fumée avec son épée et le drapeau tricolore pour encourager ses soldats. C’est un portrait idéalisé qui construit sa légende de héros. Devenu indispensable face à la crise du Directoire, Napoléon prend le pouvoir par le coup d’État du 18 Brumaire, le 9 novembre 1799 : c’est la fin de la Révolution."
+        },
+        {
+          speaker: 'Élève 2 (Conclusion)',
+          time: '~35 sec',
+          text: "En conclusion, même si Napoléon met fin à la Révolution en 1799, ces dix années ont transformé la France pour toujours : la monarchie absolue et les privilèges ont disparu, remplacés par la souveraineté de la Nation, l’égalité devant la loi et les droits du citoyen."
+        },
+        {
+          speaker: 'Élève 2 (Fin)',
+          time: '~15 sec',
+          text: "Voici nos sources tirées de notre manuel d’histoire et nos crédits. Merci beaucoup pour votre attention !"
+        }
+      ];
+
+      const stage = document.getElementById('slide-stage');
+      const slideCounter = document.getElementById('slide-counter');
+      const noteSpeakerBadge = document.getElementById('note-speaker-badge');
+      const noteTimingBadge = document.getElementById('note-timing-badge');
+      const speakerNoteText = document.getElementById('speaker-note-text');
+      const slideMenu = document.getElementById('slide-menu');
+      const slideMenuGrid = document.getElementById('slide-menu-grid');
+
+      // Update active slide, scroll position & speaker notes
+      function goToSlide(index) {
+        if (index < 0) index = 0;
+        if (index >= totalSlides) index = totalSlides - 1;
+        currentSlideIndex = index;
+
+        slides.forEach((s, i) => {
+          const isCurrent = i === currentSlideIndex;
+          s.classList.toggle('active', isCurrent);
+          if (isCurrent) {
+            s.scrollTop = 0;
+          }
+        });
+
+        slideCounter.textContent = `${currentSlideIndex + 1} / ${totalSlides}`;
+
+        const note = speakerNotes[currentSlideIndex];
+        if (note) {
+          noteSpeakerBadge.textContent = note.speaker;
+          noteTimingBadge.textContent = `Temps conseillé : ${note.time}`;
+          speakerNoteText.textContent = note.text;
+        }
+
+        // Highlight active item in overview menu
+        document.querySelectorAll('.menu-slide-btn').forEach((btn, i) => {
+          btn.classList.toggle('ring-2', i === currentSlideIndex);
+          btn.classList.toggle('ring-[#C59B27]', i === currentSlideIndex);
+          btn.classList.toggle('bg-[#2B3B5C]', i === currentSlideIndex);
+        });
+      }
+
+      // Build Overview Grid
+      slides.forEach((s, i) => {
+        const title = s.dataset.title || `Diapositive ${i + 1}`;
+        const speaker = s.dataset.speaker || '';
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'menu-slide-btn text-left p-2.5 rounded-xl bg-white/5 hover:bg-white/15 border border-white/10 transition flex flex-col gap-1';
+        btn.innerHTML = `
+          <div class="flex items-center justify-between text-[11px]">
+            <span class="font-bold text-[#F3D27A]">Diapo ${i + 1}</span>
+            <span class="text-slate-400">${speaker}</span>
+          </div>
+          <p class="text-xs text-white font-semibold line-clamp-2">${title}</p>
+        `;
+        btn.addEventListener('click', () => {
+          goToSlide(i);
+          slideMenu.classList.remove('open');
+        });
+        slideMenuGrid.appendChild(btn);
+      });
+
+      // Controls
+      document.getElementById('prev-btn').addEventListener('click', () => goToSlide(currentSlideIndex - 1));
+      document.getElementById('next-btn').addEventListener('click', () => goToSlide(currentSlideIndex + 1));
+
+      document.getElementById('overview-btn').addEventListener('click', () => {
+        slideMenu.classList.toggle('open');
+      });
+
+      document.getElementById('close-menu-btn').addEventListener('click', () => {
+        slideMenu.classList.remove('open');
+      });
+
+      document.getElementById('notes-toggle-btn').addEventListener('click', () => {
+        document.body.classList.toggle('notes-open');
+      });
+
+      document.getElementById('close-notes-btn').addEventListener('click', () => {
+        document.body.classList.remove('notes-open');
+      });
+
+      document.getElementById('print-btn').addEventListener('click', () => {
+        slideMenu.classList.remove('open');
+        window.print();
+      });
+
+      document.getElementById('fullscreen-btn').addEventListener('click', () => {
+        if (!document.fullscreenElement) {
+          document.documentElement.requestFullscreen().catch(() => {});
+        } else {
+          document.exitFullscreen().catch(() => {});
+        }
+      });
+
+      document.addEventListener('fullscreenchange', () => {
+        document.body.classList.toggle('fullscreen-mode', !!document.fullscreenElement);
+      });
+
+      // Keyboard navigation
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'ArrowRight' || e.key === ' ') {
+          e.preventDefault();
+          goToSlide(currentSlideIndex + 1);
+        } else if (e.key === 'ArrowLeft') {
+          e.preventDefault();
+          goToSlide(currentSlideIndex - 1);
+        } else if (e.key === 'Escape') {
+          slideMenu.classList.remove('open');
+        }
+      });
+
+      // Touch Swipe Navigation (Mobile & Tablet)
+      let touchStartX = 0;
+      let touchStartY = 0;
+      stage.addEventListener('touchstart', (e) => {
+        if (e.touches.length === 1) {
+          touchStartX = e.touches[0].clientX;
+          touchStartY = e.touches[0].clientY;
+        }
+      }, { passive: true });
+
+      stage.addEventListener('touchend', (e) => {
+        if (e.changedTouches.length === 1) {
+          const dx = e.changedTouches[0].clientX - touchStartX;
+          const dy = e.changedTouches[0].clientY - touchStartY;
+          if (Math.abs(dx) > 55 && Math.abs(dx) > Math.abs(dy) * 1.4) {
+            if (dx < 0) {
+              goToSlide(currentSlideIndex + 1);
+            } else {
+              goToSlide(currentSlideIndex - 1);
+            }
+          }
+        }
+      }, { passive: true });
+
+      // Interactive Image Upload Slots with localStorage persistence
+      const fileInput = document.getElementById('global-image-input');
+      let activeSlot = null;
+
+      function applyImageToSlot(slot, dataUrl) {
+        let img = slot.querySelector('img.uploaded-img');
+        const placeholder = slot.querySelector('.placeholder-content');
+        if (!img) {
+          img = document.createElement('img');
+          img.className = 'uploaded-img';
+          img.alt = 'Document historique';
+          slot.insertBefore(img, slot.firstChild);
+        }
+        img.src = dataUrl;
+        if (placeholder) placeholder.style.display = 'none';
+        slot.classList.add('has-image');
+      }
+
+      function clearSlotImage(slot) {
+        const slotId = slot.dataset.slotId;
+        const img = slot.querySelector('img.uploaded-img');
+        const placeholder = slot.querySelector('.placeholder-content');
+        if (img) img.remove();
+        if (placeholder) placeholder.style.display = 'flex';
+        slot.classList.remove('has-image');
+        try {
+          localStorage.removeItem(`rev_fr_img_${slotId}`);
+        } catch (err) {}
+      }
+
+      function handleFileForSlot(slot, file) {
+        if (!file || !file.type.startsWith('image/')) return;
+        const reader = new FileReader();
+        reader.onload = (ev) => {
+          const dataUrl = ev.target.result;
+          applyImageToSlot(slot, dataUrl);
+          try {
+            localStorage.setItem(`rev_fr_img_${slot.dataset.slotId}`, dataUrl);
+          } catch (err) {
+            // Quota fallback if image is huge: still displays in current session
+          }
+        };
+        reader.readAsDataURL(file);
+      }
+
+      document.querySelectorAll('.image-slot').forEach((slot) => {
+        // Restore saved image if present
+        try {
+          const saved = localStorage.getItem(`rev_fr_img_${slot.dataset.slotId}`);
+          if (saved) applyImageToSlot(slot, saved);
+        } catch (err) {}
+
+        // Click to upload
+        slot.addEventListener('click', (e) => {
+          if (e.target.closest('.remove-img-btn')) return;
+          activeSlot = slot;
+          fileInput.value = '';
+          fileInput.click();
+        });
+
+        // Drag & drop support
+        slot.addEventListener('dragover', (e) => {
+          e.preventDefault();
+          slot.style.borderColor = '#B8293D';
+        });
+
+        slot.addEventListener('dragleave', () => {
+          slot.style.borderColor = '';
+        });
+
+        slot.addEventListener('drop', (e) => {
+          e.preventDefault();
+          slot.style.borderColor = '';
+          const file = e.dataTransfer.files && e.dataTransfer.files[0];
+          if (file) handleFileForSlot(slot, file);
+        });
+
+        // Remove button
+        const removeBtn = slot.querySelector('.remove-img-btn');
+        if (removeBtn) {
+          removeBtn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            clearSlotImage(slot);
+          });
+        }
+      });
+
+      fileInput.addEventListener('change', (e) => {
+        const file = e.target.files && e.target.files[0];
+        if (file && activeSlot) {
+          handleFileForSlot(activeSlot, file);
+        }
+      });
+
+      // Initial render
+      goToSlide(0);
+    });
+  </script>
+</body>
+</html>
