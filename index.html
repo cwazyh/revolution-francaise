@@ -257,94 +257,128 @@
       }
     }
 
-    /* Interactive Image Upload Frame */
+    /* Document images */
     .image-slot {
       position: relative;
-      border: 2px dashed #B8C1D1;
-      background: linear-gradient(135deg, #F3EFE8 0%, #EAE4D8 100%);
-      border-radius: 14px;
-      cursor: pointer;
-      overflow: hidden;
-      min-height: clamp(120px, 24cqh, 260px);
-      transition: all 0.2s ease;
       display: flex;
-      flex-direction: column;
       align-items: center;
       justify-content: center;
-      text-align: center;
+      min-height: 0;
+      padding: 0;
+      border: 0;
+      background: none;
+      border-radius: 0;
+      overflow: visible;
     }
 
-    .image-slot:hover {
-      border-color: var(--crimson);
-      background: linear-gradient(135deg, #F9F3F4 0%, #F2E7E9 100%);
-    }
-
-    .image-slot.has-image {
-      border-style: solid;
-      border-color: #D5CFC2;
-      background: #161B26;
-    }
-
-    .image-slot.has-image .placeholder-content {
-      display: none;
-    }
-
-    .image-slot img.uploaded-img {
-      width: 100%;
-      height: 100%;
+    .image-slot img.doc-image {
+      display: block;
+      width: auto;
+      height: auto;
+      max-width: 100%;
       max-height: 100%;
       object-fit: contain;
-      display: block;
+      cursor: zoom-in;
+      border-radius: 10px;
+      border: 1px solid rgba(27, 42, 74, 0.18);
+      background: #FFFFFF;
+      box-shadow: 0 12px 30px -10px rgba(15, 23, 42, 0.38), 0 2px 8px rgba(15, 23, 42, 0.08);
+      transition: transform 0.35s cubic-bezier(0.22, 0.61, 0.36, 1), box-shadow 0.35s ease;
+      animation: imageReveal 0.55s cubic-bezier(0.22, 0.61, 0.36, 1) both;
+      -webkit-user-drag: none;
     }
 
-    .image-slot .slot-overlay {
-      position: absolute;
+    .image-slot img.doc-image:hover {
+      transform: translateY(-3px) scale(1.012);
+      box-shadow: 0 22px 50px -14px rgba(15, 23, 42, 0.52), 0 4px 14px rgba(15, 23, 42, 0.12);
+    }
+
+    @keyframes imageReveal {
+      from {
+        opacity: 0;
+        transform: translateY(8px) scale(0.985);
+      }
+      to {
+        opacity: 1;
+        transform: none;
+      }
+    }
+
+    /* Fullscreen image viewer */
+    .lightbox {
+      position: fixed;
       inset: 0;
-      background: rgba(27, 42, 74, 0.72);
-      color: #fff;
-      opacity: 0;
+      z-index: 200;
       display: flex;
-      flex-direction: column;
       align-items: center;
       justify-content: center;
-      gap: 6px;
-      transition: opacity 0.2s ease;
-      font-size: 13px;
-      font-weight: 600;
+      padding: clamp(16px, 4vw, 56px);
+      background: rgba(8, 12, 20, 0.74);
+      -webkit-backdrop-filter: blur(16px) saturate(0.85);
+      backdrop-filter: blur(16px) saturate(0.85);
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 0.3s ease, visibility 0.3s ease;
     }
 
-    .image-slot.has-image:hover .slot-overlay {
+    .lightbox.open {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    .lightbox img {
+      max-width: min(94vw, 1800px);
+      max-height: 88vh;
+      width: auto;
+      height: auto;
+      object-fit: contain;
+      border-radius: 12px;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      box-shadow: 0 40px 120px -20px rgba(0, 0, 0, 0.85);
+      transform: scale(0.955) translateY(10px);
+      opacity: 0;
+      transition: transform 0.38s cubic-bezier(0.22, 0.61, 0.36, 1), opacity 0.3s ease;
+    }
+
+    .lightbox.open img {
+      transform: none;
       opacity: 1;
     }
 
-    .remove-img-btn {
+    .lightbox-close {
       position: absolute;
-      top: 8px;
-      right: 8px;
-      z-index: 20;
-      background: rgba(184, 41, 61, 0.92);
-      color: white;
-      border: none;
-      border-radius: 8px;
-      padding: 6px 10px;
-      font-size: 11px;
-      font-weight: 600;
-      cursor: pointer;
-      display: none;
-    }
-
-    .image-slot.has-image:hover .remove-img-btn,
-    .image-slot.has-image:focus-within .remove-img-btn {
-      display: inline-flex;
+      top: clamp(14px, 2.6vh, 28px);
+      right: clamp(14px, 2.6vw, 28px);
+      width: 46px;
+      height: 46px;
+      display: flex;
       align-items: center;
-      gap: 4px;
+      justify-content: center;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      background: rgba(16, 22, 34, 0.65);
+      color: #FFFFFF;
+      font-size: 26px;
+      line-height: 1;
+      cursor: pointer;
+      -webkit-backdrop-filter: blur(6px);
+      backdrop-filter: blur(6px);
+      transition: transform 0.25s ease, background 0.25s ease, border-color 0.25s ease;
     }
 
-    @media (hover: none) {
-      .image-slot.has-image .remove-img-btn {
-        display: inline-flex;
-        align-items: center;
-        gap: 4px;
+    .lightbox-close:hover {
+      transform: rotate(90deg);
+      background: rgba(184, 41, 61, 0.85);
+      border-color: rgba(255, 255, 255, 0.45);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .image-slot img.doc-image,
+      .lightbox,
+      .lightbox img,
+      .lightbox-close {
+        animation: none !important;
+        transition: none !important;
       }
     }
 
@@ -544,9 +578,9 @@
       background-color: #1B2740 !important;
     }
 
-    [data-theme="dark"] .image-slot {
-      background: #131D31 !important;
-      border-color: #3A4761 !important;
+    [data-theme="dark"] .image-slot img.doc-image {
+      border-color: rgba(255, 255, 255, 0.16);
+      box-shadow: 0 16px 40px -10px rgba(0, 0, 0, 0.75), 0 2px 8px rgba(0, 0, 0, 0.4);
     }
 
     [data-theme="dark"] [class*="border-[#E6E0D5]"],
@@ -575,8 +609,7 @@
       #particles,
       #speaker-drawer,
       #slide-menu,
-      .remove-img-btn,
-      .slot-overlay {
+      .lightbox {
         display: none !important;
       }
       .image-slot { overflow: visible !important; }
@@ -611,8 +644,6 @@
 <body>
 
   <!-- Hidden file input used by all interactive image placeholders -->
-  <input type="file" id="global-image-input" accept="image/*" class="hidden" />
-
   <!-- Main Viewport Wrapper -->
   <div id="viewport-wrapper">
     <div id="slide-stage">
@@ -827,24 +858,8 @@
 
             <!-- Right Column: Interactive Image Slot (4 cols) -->
             <div class="lg:col-span-4 flex flex-col gap-2.5">
-              <div class="image-slot has-image flex-1 p-4" data-slot-id="slide2-causes">
-                <button class="remove-img-btn" type="button" title="Supprimer l'image">
-                  <i data-lucide="trash-2" class="w-3 h-3"></i> Retirer
-                </button>
-                <img class="uploaded-img" src="images/doc2-causes.svg" alt="Doc. 2 — Les causes de la Révolution française" />
-                <div class="placeholder-content flex flex-col items-center gap-2 text-[#5A6475]">
-                  <div class="w-10 h-10 rounded-full bg-white shadow-sm flex items-center justify-center text-[#1B2A4A]">
-                    <i data-lucide="image-plus" class="w-5 h-5"></i>
-                  </div>
-                  <p class="text-xs font-bold text-[#1B2A4A]">Ajouter une image (Optionnel)</p>
-                  <p class="text-[11px] leading-snug max-w-[210px]">
-                    Ex. : Doc. 1 (Budget 1788) ou Doc. 2 (Schéma des causes, p. 16–17)
-                  </p>
-                </div>
-                <div class="slot-overlay">
-                  <i data-lucide="refresh-cw" class="w-5 h-5"></i>
-                  <span>Changer l’image</span>
-                </div>
+              <div class="image-slot flex-1" data-slot-id="slide2-causes">
+                <img class="doc-image" src="images/doc2-causes.svg" alt="Doc. 2 — Les causes de la Révolution française" />
               </div>
               <div class="bg-[#1B2A4A] text-white px-3.5 py-2.5 rounded-xl text-xs flex items-center gap-2">
                 <i data-lucide="arrow-right-circle" class="w-4 h-4 text-[#C59B27] shrink-0"></i>
@@ -932,20 +947,8 @@
             </div>
 
             <div class="lg:col-span-5 flex flex-col gap-3">
-              <div class="image-slot has-image flex-1 p-3" data-slot-id="slide3-etats">
-                <button class="remove-img-btn" type="button">
-                  <i data-lucide="trash-2" class="w-3 h-3"></i> Retirer
-                </button>
-                <img class="uploaded-img" src="images/serment-jeu-de-paume.webp" alt="Le Serment du Jeu de Paume — Jacques-Louis David" />
-                <div class="placeholder-content flex flex-col items-center gap-1.5 text-[#5A6475]">
-                  <i data-lucide="image-plus" class="w-6 h-6 text-[#1B2A4A]"></i>
-                  <p class="text-xs font-bold text-[#1B2A4A]">Image : Serment du Jeu de paume</p>
-                  <p class="text-[11px]">Cliquez pour importer une illustration</p>
-                </div>
-                <div class="slot-overlay">
-                  <i data-lucide="refresh-cw" class="w-5 h-5"></i>
-                  <span>Changer l’image</span>
-                </div>
+              <div class="image-slot flex-1" data-slot-id="slide3-etats">
+                <img class="doc-image" src="images/serment-jeu-de-paume.webp" alt="Le Serment du Jeu de Paume — Jacques-Louis David" />
               </div>
               <div class="hist-card p-3.5 bg-[#1B2A4A] text-white">
                 <div class="flex items-center gap-2 text-[#F3D27A] font-bold text-xs uppercase tracking-wide mb-1.5">
@@ -1046,22 +1049,8 @@
 
             <!-- Right 5 Cols: Image Slot + Key Quote -->
             <div class="lg:col-span-5 flex flex-col gap-3">
-              <div class="image-slot has-image flex-1 p-4" data-slot-id="slide4-ete1789">
-                <button class="remove-img-btn" type="button">
-                  <i data-lucide="trash-2" class="w-3 h-3"></i> Retirer
-                </button>
-                <img class="uploaded-img" src="images/prise-bastille.webp" alt="La prise de la Bastille, 14 juillet 1789" />
-                <div class="placeholder-content flex flex-col items-center gap-2 text-[#5A6475]">
-                  <div class="w-10 h-10 rounded-full bg-white shadow-sm flex items-center justify-center text-[#B8293D]">
-                    <i data-lucide="image-plus" class="w-5 h-5"></i>
-                  </div>
-                  <p class="text-xs font-bold text-[#1B2A4A]">Ajouter une image (Bastille / DDHC)</p>
-                  <p class="text-[11px] max-w-[220px]">Ex. : Prise de la Bastille, Carte de la Grande Peur (p. 18) ou DDHC</p>
-                </div>
-                <div class="slot-overlay">
-                  <i data-lucide="refresh-cw" class="w-5 h-5"></i>
-                  <span>Changer l’image</span>
-                </div>
+              <div class="image-slot flex-1" data-slot-id="slide4-ete1789">
+                <img class="doc-image" src="images/prise-bastille.webp" alt="La prise de la Bastille, 14 juillet 1789" />
               </div>
 
               <div class="hist-card p-3.5 bg-[#1B2A4A] text-white">
@@ -1100,31 +1089,8 @@
           <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 my-auto items-stretch">
             <!-- LEFT: Prominent Upload Frame for Doc. 5 -->
             <div class="lg:col-span-6 flex flex-col gap-2">
-              <div class="image-slot has-image flex-1 min-h-[220px] lg:min-h-[380px] p-4 sm:p-5 border-2 border-[#B8293D]/50" data-slot-id="doc5-marche-femmes">
-                <button class="remove-img-btn" type="button">
-                  <i data-lucide="trash-2" class="w-3 h-3"></i> Retirer
-                </button>
-                <img class="uploaded-img" src="images/doc5-marche-femmes.jpg" alt="La marche des femmes à Versailles, 5 octobre 1789 — gravure en couleurs" />
-                <div class="placeholder-content flex flex-col items-center gap-2.5 text-[#5A6475]">
-                  <div class="w-12 h-12 rounded-2xl bg-[#B8293D]/10 text-[#B8293D] flex items-center justify-center">
-                    <i data-lucide="upload-cloud" class="w-6 h-6"></i>
-                  </div>
-                  <div class="space-y-1">
-                    <span class="inline-block px-2.5 py-0.5 rounded bg-[#B8293D] text-white text-[11px] font-bold">
-                      INSÉRER ICI : DOC. 5 DU LIVRE
-                    </span>
-                    <p class="text-sm font-bold text-[#1B2A4A] pt-1">
-                      La marche des femmes à Versailles (5 octobre 1789)
-                    </p>
-                    <p class="text-xs text-[#5A6475] max-w-xs mx-auto">
-                      Cliquez ou glissez-déposez la photo de la gravure (sauvegardée automatiquement).
-                    </p>
-                  </div>
-                </div>
-                <div class="slot-overlay">
-                  <i data-lucide="refresh-cw" class="w-6 h-6"></i>
-                  <span>Remplacer la photo du Doc. 5</span>
-                </div>
+              <div class="image-slot flex-1" data-slot-id="doc5-marche-femmes">
+                <img class="doc-image" src="images/doc5-marche-femmes.jpg" alt="La marche des femmes à Versailles, 5 octobre 1789 — gravure en couleurs" />
               </div>
               <div class="text-[11px] text-[#5A6475] flex flex-wrap items-center justify-between gap-2 px-1">
                 <span><strong>Nature :</strong> Gravure populaire anonyme en couleurs</span>
@@ -1250,19 +1216,8 @@
 
             <!-- Right Column: Image Slot -->
             <div class="md:col-span-2 lg:col-span-4 flex flex-col gap-3">
-              <div class="image-slot flex-1 p-4" data-slot-id="slide6-federation">
-                <button class="remove-img-btn" type="button">
-                  <i data-lucide="trash-2" class="w-3 h-3"></i> Retirer
-                </button>
-                <div class="placeholder-content flex flex-col items-center gap-2 text-[#5A6475]">
-                  <i data-lucide="image-plus" class="w-6 h-6 text-[#1B2A4A]"></i>
-                  <p class="text-xs font-bold text-[#1B2A4A]">Image : Fête de la Fédération / Sans-culotte</p>
-                  <p class="text-[11px] max-w-[200px]">Ex. : Doc. 6 (Fête du 14 juillet 1790, p. 20) ou Doc. 8 (Sans-culotte, p. 21)</p>
-                </div>
-                <div class="slot-overlay">
-                  <i data-lucide="refresh-cw" class="w-5 h-5"></i>
-                  <span>Changer l’image</span>
-                </div>
+              <div class="image-slot flex-1" data-slot-id="slide6-federation">
+                <img class="doc-image" src="images/fete-federation.jpg" alt="La Fête de la Fédération, 14 juillet 1790" />
               </div>
             </div>
           </div>
@@ -1355,19 +1310,8 @@
 
             <!-- Right 5 Cols: Image Slot -->
             <div class="lg:col-span-5 flex flex-col gap-3">
-              <div class="image-slot flex-1 p-4" data-slot-id="slide7-republique">
-                <button class="remove-img-btn" type="button">
-                  <i data-lucide="trash-2" class="w-3 h-3"></i> Retirer
-                </button>
-                <div class="placeholder-content flex flex-col items-center gap-2 text-[#5A6475]">
-                  <i data-lucide="image-plus" class="w-6 h-6 text-[#1B2A4A]"></i>
-                  <p class="text-xs font-bold text-[#1B2A4A]">Image : Proclamation de la République</p>
-                  <p class="text-[11px] max-w-[210px]">Ex. : Doc. 11 (Affiche « Unité et indivisibilité de la République », p. 23)</p>
-                </div>
-                <div class="slot-overlay">
-                  <i data-lucide="refresh-cw" class="w-5 h-5"></i>
-                  <span>Changer l’image</span>
-                </div>
+              <div class="image-slot flex-1" data-slot-id="slide7-republique">
+                <img class="doc-image" src="images/proclamation-republique.webp" alt="Unité et indivisibilité de la République — affiche révolutionnaire" />
               </div>
               <div class="hist-card p-3 text-center bg-[#FDF2F4] border-[#B8293D]/20">
                 <span class="text-xs font-extrabold tracking-wide text-[#B8293D] uppercase">
@@ -1445,19 +1389,8 @@
 
             <!-- Right 4 Cols: Image Slot -->
             <div class="lg:col-span-4 flex flex-col gap-3">
-              <div class="image-slot flex-1 p-4" data-slot-id="slide8-terreur">
-                <button class="remove-img-btn" type="button">
-                  <i data-lucide="trash-2" class="w-3 h-3"></i> Retirer
-                </button>
-                <div class="placeholder-content flex flex-col items-center gap-2 text-[#5A6475]">
-                  <i data-lucide="image-plus" class="w-6 h-6 text-[#B8293D]"></i>
-                  <p class="text-xs font-bold text-[#1B2A4A]">Image : La Convention / France en 1793</p>
-                  <p class="text-[11px] max-w-[200px]">Ex. : Doc. 12 (Hémicycle) ou Doc. 13 (Carte des périls intérieurs et extérieurs, p. 24–25)</p>
-                </div>
-                <div class="slot-overlay">
-                  <i data-lucide="refresh-cw" class="w-5 h-5"></i>
-                  <span>Changer l’image</span>
-                </div>
+              <div class="image-slot flex-1" data-slot-id="slide8-terreur">
+                <img class="doc-image" src="images/convention-montagnarde.webp" alt="Le Triomphe de la Montagne — gravure révolutionnaire" />
               </div>
             </div>
           </div>
@@ -1523,19 +1456,8 @@
 
             <!-- Right Image Slot (4 Cols) -->
             <div class="lg:col-span-4 flex flex-col gap-3">
-              <div class="image-slot flex-1 p-4" data-slot-id="slide9-directoire">
-                <button class="remove-img-btn" type="button">
-                  <i data-lucide="trash-2" class="w-3 h-3"></i> Retirer
-                </button>
-                <div class="placeholder-content flex flex-col items-center gap-2 text-[#5A6475]">
-                  <i data-lucide="image-plus" class="w-6 h-6 text-[#1B2A4A]"></i>
-                  <p class="text-xs font-bold text-[#1B2A4A]">Image : Crise du Directoire</p>
-                  <p class="text-[11px] max-w-[200px]">Ex. : Doc. 17 (Chute de l’assignat, p. 27) ou Doc. 18 (La soupe populaire, p. 28)</p>
-                </div>
-                <div class="slot-overlay">
-                  <i data-lucide="refresh-cw" class="w-5 h-5"></i>
-                  <span>Changer l’image</span>
-                </div>
+              <div class="image-slot flex-1" data-slot-id="slide9-directoire">
+                <img class="doc-image" src="images/crise-thermidorienne.jpg" alt="La crise thermidorienne — l’exécution de Robespierre" />
               </div>
             </div>
           </div>
@@ -1567,30 +1489,8 @@
           <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 my-auto items-stretch">
             <!-- LEFT: Prominent Upload Frame for Doc. 19 -->
             <div class="lg:col-span-5 flex flex-col gap-2">
-              <div class="image-slot flex-1 min-h-[220px] lg:min-h-[380px] p-4 sm:p-5 border-2 border-[#1B2A4A]/50" data-slot-id="doc19-napoleon-arcole">
-                <button class="remove-img-btn" type="button">
-                  <i data-lucide="trash-2" class="w-3 h-3"></i> Retirer
-                </button>
-                <div class="placeholder-content flex flex-col items-center gap-2.5 text-[#5A6475]">
-                  <div class="w-12 h-12 rounded-2xl bg-[#1B2A4A]/10 text-[#1B2A4A] flex items-center justify-center">
-                    <i data-lucide="upload-cloud" class="w-6 h-6"></i>
-                  </div>
-                  <div class="space-y-1">
-                    <span class="inline-block px-2.5 py-0.5 rounded bg-[#1B2A4A] text-white text-[11px] font-bold">
-                      INSÉRER ICI : DOC. 19 DU LIVRE
-                    </span>
-                    <p class="text-sm font-bold text-[#1B2A4A] pt-1">
-                      Napoléon victorieux au pont d’Arcole (1796)
-                    </p>
-                    <p class="text-xs text-[#5A6475] max-w-[230px] mx-auto">
-                      Cliquez ou glissez-déposez la photo du tableau d’Antoine-Jean Gros.
-                    </p>
-                  </div>
-                </div>
-                <div class="slot-overlay">
-                  <i data-lucide="refresh-cw" class="w-6 h-6"></i>
-                  <span>Remplacer la photo du Doc. 19</span>
-                </div>
+              <div class="image-slot flex-1" data-slot-id="doc19-napoleon-arcole">
+                <img class="doc-image" src="images/napoleon-arcole.jpg" alt="Napoléon victorieux au pont d’Arcole — Antoine-Jean Gros, 1796" />
               </div>
               <div class="text-[11px] text-[#5A6475] flex flex-wrap items-center justify-between gap-2 px-1">
                 <span><strong>Peintre :</strong> Antoine-Jean Gros (1796)</span>
@@ -2156,6 +2056,13 @@
 
       // Keyboard navigation
       document.addEventListener('keydown', (e) => {
+        if (lightbox.classList.contains('open')) {
+          if (e.key === 'Escape') {
+            e.preventDefault();
+            closeLightbox();
+          }
+          return;
+        }
         if (e.key === 'ArrowRight' || e.key === ' ') {
           e.preventDefault();
           goToSlide(currentSlideIndex + 1);
@@ -2191,98 +2098,31 @@
         }
       }, { passive: true });
 
-      // Interactive Image Upload Slots with localStorage persistence
-      const fileInput = document.getElementById('global-image-input');
-      let activeSlot = null;
+      // Fullscreen document image viewer
+      const lightbox = document.getElementById('lightbox');
+      const lightboxImg = document.getElementById('lightbox-img');
+      const lightboxClose = document.getElementById('lightbox-close');
 
-      function applyImageToSlot(slot, dataUrl) {
-        let img = slot.querySelector('img.uploaded-img');
-        const placeholder = slot.querySelector('.placeholder-content');
-        if (!img) {
-          img = document.createElement('img');
-          img.className = 'uploaded-img';
-          img.alt = 'Document historique';
-          slot.insertBefore(img, slot.firstChild);
-        }
-        img.src = dataUrl;
-        if (placeholder) placeholder.style.display = 'none';
-        slot.classList.add('has-image');
+      function openLightbox(source) {
+        lightboxImg.src = source.src;
+        lightboxImg.alt = source.alt || '';
+        lightbox.classList.add('open');
+        lightbox.setAttribute('aria-hidden', 'false');
+        lightboxClose.focus();
       }
 
-      function clearSlotImage(slot) {
-        const slotId = slot.dataset.slotId;
-        const img = slot.querySelector('img.uploaded-img');
-        const placeholder = slot.querySelector('.placeholder-content');
-        if (img) img.remove();
-        if (placeholder) placeholder.style.display = 'flex';
-        slot.classList.remove('has-image');
-        try {
-          localStorage.removeItem(`rev_fr_img_${slotId}`);
-        } catch (err) {}
+      function closeLightbox() {
+        lightbox.classList.remove('open');
+        lightbox.setAttribute('aria-hidden', 'true');
       }
 
-      function handleFileForSlot(slot, file) {
-        if (!file || !file.type.startsWith('image/')) return;
-        const reader = new FileReader();
-        reader.onload = (ev) => {
-          const dataUrl = ev.target.result;
-          applyImageToSlot(slot, dataUrl);
-          try {
-            localStorage.setItem(`rev_fr_img_${slot.dataset.slotId}`, dataUrl);
-          } catch (err) {
-            // Quota fallback if image is huge: still displays in current session
-          }
-        };
-        reader.readAsDataURL(file);
-      }
-
-      document.querySelectorAll('.image-slot').forEach((slot) => {
-        // Restore saved image if present
-        try {
-          const saved = localStorage.getItem(`rev_fr_img_${slot.dataset.slotId}`);
-          if (saved) applyImageToSlot(slot, saved);
-        } catch (err) {}
-
-        // Click to upload
-        slot.addEventListener('click', (e) => {
-          if (e.target.closest('.remove-img-btn')) return;
-          activeSlot = slot;
-          fileInput.value = '';
-          fileInput.click();
-        });
-
-        // Drag & drop support
-        slot.addEventListener('dragover', (e) => {
-          e.preventDefault();
-          slot.style.borderColor = '#B8293D';
-        });
-
-        slot.addEventListener('dragleave', () => {
-          slot.style.borderColor = '';
-        });
-
-        slot.addEventListener('drop', (e) => {
-          e.preventDefault();
-          slot.style.borderColor = '';
-          const file = e.dataTransfer.files && e.dataTransfer.files[0];
-          if (file) handleFileForSlot(slot, file);
-        });
-
-        // Remove button
-        const removeBtn = slot.querySelector('.remove-img-btn');
-        if (removeBtn) {
-          removeBtn.addEventListener('click', (e) => {
-            e.stopPropagation();
-            clearSlotImage(slot);
-          });
-        }
+      document.querySelectorAll('.image-slot img.doc-image').forEach((img) => {
+        img.addEventListener('click', () => openLightbox(img));
       });
 
-      fileInput.addEventListener('change', (e) => {
-        const file = e.target.files && e.target.files[0];
-        if (file && activeSlot) {
-          handleFileForSlot(activeSlot, file);
-        }
+      lightboxClose.addEventListener('click', closeLightbox);
+      lightbox.addEventListener('click', (event) => {
+        if (event.target === lightbox) closeLightbox();
       });
 
       // Slow, discreet drifting particles behind the slide content
@@ -2343,5 +2183,11 @@
       goToSlide(0);
     });
   </script>
+  <!-- Fullscreen document image viewer -->
+  <div id="lightbox" class="lightbox" role="dialog" aria-modal="true" aria-label="Image agrandie" aria-hidden="true">
+    <button id="lightbox-close" class="lightbox-close" type="button" aria-label="Fermer l’image agrandie">&times;</button>
+    <img id="lightbox-img" alt="" />
+  </div>
+
 </body>
 </html>
