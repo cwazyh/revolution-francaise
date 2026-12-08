@@ -2009,7 +2009,7 @@
       slides.forEach((slide, index) => {
         const eyebrow = slide.querySelector('.slide-body [class*="uppercase"][class*="tracking-wider"]');
         if (eyebrow) {
-          slide.dataset.section = eyebrow.textContent.trim().replace(/^\s*[IVX]+\.\s*/, '');
+          slide.dataset.section = eyebrow.textContent.trim();
           eyebrow.classList.add('section-eyebrow');
         } else if (index === 0) {
           slide.dataset.section = 'Histoire • EsaBac';
