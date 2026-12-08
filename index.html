@@ -137,7 +137,7 @@
     .slide-body {
       flex: 1 1 auto;
       min-height: 0;
-      padding: clamp(18px, 4cqh, 46px) clamp(24px, 4.2cqw, 72px);
+      padding: clamp(28px, 6cqh, 72px) clamp(24px, 4.2cqw, 72px);
       display: flex;
       flex-direction: column;
       justify-content: flex-start;
@@ -161,6 +161,21 @@
     }
 
     .section-eyebrow { display: none !important; }
+
+    .compare-card { display: flex; flex-direction: column; }
+    .compare-card .compare-list {
+      flex: 1 1 auto;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-around;
+      gap: clamp(8px, 1.4cqh, 18px);
+    }
+
+    .doc-caption {
+      font-size: clamp(9px, 0.6cqw + 0.4cqh, 12px);
+      line-height: 1.35;
+      color: var(--muted);
+    }
 
     .slide-title-fluid {
       font-size: clamp(1.2rem, 1.8cqw + 1.3cqh, 2.5rem);
@@ -329,7 +344,7 @@
     /* Bottom toolbar: controls and section subtitle on one line */
     #control-bar {
       height: var(--bar-h);
-      padding: 6px clamp(10px, 2vw, 24px) calc(6px + env(safe-area-inset-bottom, 0px));
+      padding: 6px clamp(24px, 4.2vw, 72px) calc(6px + env(safe-area-inset-bottom, 0px));
       background: #182032;
       border-top: 1px solid rgba(255, 255, 255, 0.1);
       color: #F8FAFC;
@@ -351,8 +366,8 @@
       gap: clamp(8px, 1.4vw, 24px);
     }
 
-    #toolbar-row > div:nth-child(1) { justify-self: start; }
-    #toolbar-row > div:nth-child(2) { justify-self: end; }
+    #toolbar-row .toolbar-nav { justify-self: start; }
+    #toolbar-row .toolbar-actions { justify-self: end; }
 
     #control-bar button {
       min-height: 38px;
@@ -548,6 +563,13 @@
       .remove-img-btn,
       .slot-overlay {
         display: none !important;
+      }
+      .image-slot { overflow: visible !important; }
+      .doc-caption {
+        display: block !important;
+        color: #1B2A4A !important;
+        font-size: 11px !important;
+        margin-top: 6px !important;
       }
       #viewport-wrapper {
         display: block !important;
@@ -844,79 +866,85 @@
             </div>
           </div>
 
-          <!-- Responsive Timeline Bar -->
-          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 my-1">
-            <div class="hist-card p-3.5 border-t-4 border-t-[#1B2A4A]">
-              <span class="inline-block px-2 py-0.5 rounded bg-[#1B2A4A]/10 text-[#1B2A4A] text-[11px] font-bold mb-1.5">8 août 1788</span>
-              <h3 class="font-bold text-sm text-[#1B2A4A] flex items-center gap-1.5">
-                <i data-lucide="megaphone" class="w-4 h-4 text-[#B8293D] shrink-0"></i> Convocation
-              </h3>
-              <p class="text-xs text-[#475569] mt-1 leading-relaxed">
-                Face à la faillite, Louis XVI convoque les <strong>États généraux</strong> (réunis pour la 1re fois depuis 1614).
-              </p>
-            </div>
-
-            <div class="hist-card p-3.5 border-t-4 border-t-[#C59B27]">
-              <span class="inline-block px-2 py-0.5 rounded bg-[#C59B27]/15 text-[#9A7512] text-[11px] font-bold mb-1.5">Hiver 1788–1789</span>
-              <h3 class="font-bold text-sm text-[#1B2A4A] flex items-center gap-1.5">
-                <i data-lucide="scroll-text" class="w-4 h-4 text-[#C59B27] shrink-0"></i> Cahiers de doléances
-              </h3>
-              <p class="text-xs text-[#475569] mt-1 leading-relaxed">
-                Les Français écrivent leurs plaintes : <strong>abolition des privilèges</strong>, égalité fiscale et libertés.
-              </p>
-            </div>
-
-            <div class="hist-card p-3.5 border-t-4 border-t-[#B8293D]">
-              <span class="inline-block px-2 py-0.5 rounded bg-[#B8293D]/10 text-[#B8293D] text-[11px] font-bold mb-1.5">5 mai 1789</span>
-              <h3 class="font-bold text-sm text-[#1B2A4A] flex items-center gap-1.5">
-                <i data-lucide="vote" class="w-4 h-4 text-[#B8293D] shrink-0"></i> Conflit sur le vote
-              </h3>
-              <p class="text-xs text-[#475569] mt-1 leading-relaxed">
-                À Versailles, le Tiers État exige le <strong>vote par tête</strong> contre le vote par ordre (2 voix contre 1).
-              </p>
-            </div>
-
-            <div class="hist-card p-3.5 border-t-4 border-t-[#1B2A4A]">
-              <span class="inline-block px-2 py-0.5 rounded bg-[#1B2A4A] text-white text-[11px] font-bold mb-1.5">17 juin – 9 juillet</span>
-              <h3 class="font-bold text-sm text-[#1B2A4A] flex items-center gap-1.5">
-                <i data-lucide="hand" class="w-4 h-4 text-[#1B2A4A] shrink-0"></i> Serment du Jeu de paume
-              </h3>
-              <p class="text-xs text-[#475569] mt-1 leading-relaxed">
-                Proclamation de l’<strong>Assemblée nationale</strong> (17 juin), serment d’écrire une <strong>Constitution</strong> (20 juin).
-              </p>
-            </div>
-          </div>
-
-          <!-- Bottom Highlight + Image Slot -->
-          <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-stretch lg:min-h-[215px]">
-            <div class="lg:col-span-7 hist-card p-4 sm:p-5 flex flex-col justify-center bg-gradient-to-r from-white to-[#FBF9F5]">
-              <div class="flex items-center gap-2 text-[#B8293D] font-bold text-xs uppercase tracking-wide mb-1.5">
-                <i data-lucide="check-circle-2" class="w-4 h-4 shrink-0"></i> Tournant décisif : 9 juillet 1789
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 my-auto items-stretch">
+            <div class="lg:col-span-7 flex flex-col justify-between gap-2.5 sm:gap-3">
+              <div class="hist-card flex-1 flex items-center gap-3 p-3 sm:p-3.5 border-l-4 border-l-[#1B2A4A]">
+                <div class="w-10 h-10 rounded-xl bg-[#1B2A4A] text-[#F3D27A] flex items-center justify-center text-xs font-extrabold shrink-0">01</div>
+                <div>
+                  <div class="flex flex-wrap items-center gap-2">
+                    <span class="text-[11px] font-bold text-[#B8293D]">8 août 1788</span>
+                    <h3 class="font-bold text-sm text-[#1B2A4A]">Convocation des États généraux</h3>
+                  </div>
+                  <p class="text-xs text-[#475569] mt-0.5 leading-relaxed">
+                    Face à la faillite, Louis XVI convoque les <strong>États généraux</strong>, réunis pour la première fois depuis 1614.
+                  </p>
+                </div>
               </div>
-              <h4 class="font-serif-title text-lg sm:text-xl font-bold text-[#1B2A4A] mb-2">
-                La fin de la monarchie absolue
-              </h4>
-              <p class="text-xs sm:text-sm text-[#334155] leading-relaxed mb-3">
-                Le roi demande au clergé et à la noblesse de rejoindre le Tiers État : l’Assemblée devient <strong>Assemblée nationale constituante</strong> pour instaurer une <strong>monarchie parlementaire</strong>.
-              </p>
-              <div class="flex gap-2 flex-wrap">
-                <span class="px-2.5 py-1 rounded-md bg-[#1B2A4A]/10 text-[#1B2A4A] text-xs font-semibold">Souveraineté nationale</span>
-                <span class="px-2.5 py-1 rounded-md bg-[#B8293D]/10 text-[#B8293D] text-xs font-semibold">Projet de Constitution</span>
+
+              <div class="hist-card flex-1 flex items-center gap-3 p-3 sm:p-3.5 border-l-4 border-l-[#C59B27]">
+                <div class="w-10 h-10 rounded-xl bg-[#C59B27]/20 text-[#9A7512] flex items-center justify-center text-xs font-extrabold shrink-0">02</div>
+                <div>
+                  <div class="flex flex-wrap items-center gap-2">
+                    <span class="text-[11px] font-bold text-[#9A7512]">Hiver 1788–1789</span>
+                    <h3 class="font-bold text-sm text-[#1B2A4A]">Cahiers de doléances</h3>
+                  </div>
+                  <p class="text-xs text-[#475569] mt-0.5 leading-relaxed">
+                    Les Français écrivent leurs plaintes : <strong>abolition des privilèges</strong>, égalité fiscale et libertés.
+                  </p>
+                </div>
+              </div>
+
+              <div class="hist-card flex-1 flex items-center gap-3 p-3 sm:p-3.5 border-l-4 border-l-[#B8293D]">
+                <div class="w-10 h-10 rounded-xl bg-[#B8293D]/10 text-[#B8293D] flex items-center justify-center text-xs font-extrabold shrink-0">03</div>
+                <div>
+                  <div class="flex flex-wrap items-center gap-2">
+                    <span class="text-[11px] font-bold text-[#B8293D]">5 mai 1789</span>
+                    <h3 class="font-bold text-sm text-[#1B2A4A]">Conflit sur le vote</h3>
+                  </div>
+                  <p class="text-xs text-[#475569] mt-0.5 leading-relaxed">
+                    À Versailles, le Tiers État exige le <strong>vote par tête</strong> contre le vote par ordre (deux voix contre une).
+                  </p>
+                </div>
+              </div>
+
+              <div class="hist-card flex-1 flex items-center gap-3 p-3 sm:p-3.5 border-l-4 border-l-[#1B2A4A]">
+                <div class="w-10 h-10 rounded-xl bg-[#1B2A4A] text-white flex items-center justify-center text-xs font-extrabold shrink-0">04</div>
+                <div>
+                  <div class="flex flex-wrap items-center gap-2">
+                    <span class="text-[11px] font-bold text-[#B8293D]">17 juin – 9 juillet</span>
+                    <h3 class="font-bold text-sm text-[#1B2A4A]">Serment du Jeu de paume</h3>
+                  </div>
+                  <p class="text-xs text-[#475569] mt-0.5 leading-relaxed">
+                    Proclamation de l’<strong>Assemblée nationale</strong> (17 juin), serment d’écrire une <strong>Constitution</strong> (20 juin).
+                  </p>
+                </div>
               </div>
             </div>
 
-            <div class="lg:col-span-5 image-slot p-3" data-slot-id="slide3-etats">
-              <button class="remove-img-btn" type="button">
-                <i data-lucide="trash-2" class="w-3 h-3"></i> Retirer
-              </button>
-              <div class="placeholder-content flex flex-col items-center gap-1.5 text-[#5A6475]">
-                <i data-lucide="image-plus" class="w-6 h-6 text-[#1B2A4A]"></i>
-                <p class="text-xs font-bold text-[#1B2A4A]">Image : Serment du Jeu de paume</p>
-                <p class="text-[11px]">Cliquez pour importer une illustration</p>
+            <div class="lg:col-span-5 flex flex-col gap-3">
+              <div class="image-slot flex-1 p-3 has-image" data-slot-id="slide3-etats" data-default-src="https://thumb.wikimedia.org/wikipedia/commons/thumb/8/87/Serment_du_Jeu_de_Paume_-_Jacques-Louis_David.jpg/1280px-Serment_du_Jeu_de_Paume_-_Jacques-Louis_David.jpg" data-default-caption="Jacques-Louis David, Serment du Jeu de paume (1791, esquisse) · Wikimedia Commons, domaine public">
+                <button class="remove-img-btn" type="button">
+                  <i data-lucide="trash-2" class="w-3 h-3"></i> Retirer
+                </button>
+                <div class="placeholder-content flex flex-col items-center gap-1.5 text-[#5A6475]" style="display: none;">
+                  <i data-lucide="image-plus" class="w-6 h-6 text-[#1B2A4A]"></i>
+                  <p class="text-xs font-bold text-[#1B2A4A]">Image : Serment du Jeu de paume</p>
+                  <p class="text-[11px]">Cliquez pour importer une illustration</p>
+                </div>
+                <img class="uploaded-img" alt="Serment du Jeu de paume, Jacques-Louis David" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/8/87/Serment_du_Jeu_de_Paume_-_Jacques-Louis_David.jpg/1280px-Serment_du_Jeu_de_Paume_-_Jacques-Louis_David.jpg">
+                <div class="slot-overlay">
+                  <i data-lucide="refresh-cw" class="w-5 h-5"></i>
+                  <span>Changer l’image</span>
+                </div>
               </div>
-              <div class="slot-overlay">
-                <i data-lucide="refresh-cw" class="w-5 h-5"></i>
-                <span>Changer l’image</span>
+              <p class="doc-caption">Jacques-Louis David, <em>Serment du Jeu de paume</em> (1791, esquisse) · Wikimedia Commons, domaine public</p>
+              <div class="hist-card p-3.5 bg-[#1B2A4A] text-white">
+                <div class="flex items-center gap-2 text-[#F3D27A] font-bold text-xs uppercase tracking-wide mb-1.5">
+                  <i data-lucide="check-circle-2" class="w-4 h-4 shrink-0"></i> Tournant décisif : 9 juillet 1789
+                </div>
+                <p class="text-xs sm:text-sm leading-relaxed">
+                  Le roi demande au clergé et à la noblesse de rejoindre le Tiers État : l’Assemblée devient <strong>Assemblée nationale constituante</strong> pour instaurer une <strong>monarchie parlementaire</strong>.
+                </p>
               </div>
             </div>
           </div>
@@ -945,9 +973,9 @@
 
           <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 my-auto">
             <!-- Left 7 Cols: 4 Chronological Events -->
-            <div class="lg:col-span-7 flex flex-col gap-2.5 sm:gap-3">
+            <div class="lg:col-span-7 flex flex-col justify-between gap-2.5 sm:gap-3">
               <!-- Event 1 -->
-              <div class="hist-card p-3 sm:p-3.5 flex flex-col sm:flex-row items-start gap-2.5 sm:gap-3.5">
+              <div class="hist-card flex-1 justify-center p-3 sm:p-3.5 flex flex-col sm:flex-row items-start gap-2.5 sm:gap-3.5">
                 <div class="px-2.5 py-1 rounded-lg bg-[#B8293D] text-white text-xs font-bold shrink-0 text-center sm:w-28">
                   14 juillet 1789
                 </div>
@@ -962,7 +990,7 @@
               </div>
 
               <!-- Event 2 -->
-              <div class="hist-card p-3 sm:p-3.5 flex flex-col sm:flex-row items-start gap-2.5 sm:gap-3.5">
+              <div class="hist-card flex-1 justify-center p-3 sm:p-3.5 flex flex-col sm:flex-row items-start gap-2.5 sm:gap-3.5">
                 <div class="px-2.5 py-1 rounded-lg bg-[#C59B27] text-[#1B2A4A] text-xs font-bold shrink-0 text-center sm:w-28">
                   Fin juillet 1789
                 </div>
@@ -977,7 +1005,7 @@
               </div>
 
               <!-- Event 3 -->
-              <div class="hist-card p-3 sm:p-3.5 flex flex-col sm:flex-row items-start gap-2.5 sm:gap-3.5">
+              <div class="hist-card flex-1 justify-center p-3 sm:p-3.5 flex flex-col sm:flex-row items-start gap-2.5 sm:gap-3.5">
                 <div class="px-2.5 py-1 rounded-lg bg-[#1B2A4A] text-white text-xs font-bold shrink-0 text-center sm:w-28">
                   Nuit du 4 août
                 </div>
@@ -992,7 +1020,7 @@
               </div>
 
               <!-- Event 4 -->
-              <div class="hist-card p-3 sm:p-3.5 flex flex-col sm:flex-row items-start gap-2.5 sm:gap-3.5 border-2 border-[#1B2A4A]/20 bg-[#F8FAFC]">
+              <div class="hist-card flex-1 justify-center p-3 sm:p-3.5 flex flex-col sm:flex-row items-start gap-2.5 sm:gap-3.5 border-2 border-[#1B2A4A]/20 bg-[#F8FAFC]">
                 <div class="px-2.5 py-1 rounded-lg bg-[#1B2A4A] text-[#F3D27A] text-xs font-bold shrink-0 text-center sm:w-28">
                   26 août 1789
                 </div>
@@ -1009,22 +1037,24 @@
 
             <!-- Right 5 Cols: Image Slot + Key Quote -->
             <div class="lg:col-span-5 flex flex-col gap-3">
-              <div class="image-slot flex-1 p-4" data-slot-id="slide4-ete1789">
+              <div class="image-slot flex-1 p-4 has-image" data-slot-id="slide4-ete1789" data-default-src="https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b0/Prise_de_la_Bastille_clean.jpg/1280px-Prise_de_la_Bastille_clean.jpg" data-default-caption="Prise de la Bastille, 14 juillet 1789 · gravure anonyme, Wikimedia Commons, domaine public">
                 <button class="remove-img-btn" type="button">
                   <i data-lucide="trash-2" class="w-3 h-3"></i> Retirer
                 </button>
-                <div class="placeholder-content flex flex-col items-center gap-2 text-[#5A6475]">
+                <div class="placeholder-content flex flex-col items-center gap-2 text-[#5A6475]" style="display: none;">
                   <div class="w-10 h-10 rounded-full bg-white shadow-sm flex items-center justify-center text-[#B8293D]">
                     <i data-lucide="image-plus" class="w-5 h-5"></i>
                   </div>
                   <p class="text-xs font-bold text-[#1B2A4A]">Ajouter une image (Bastille / DDHC)</p>
                   <p class="text-[11px] max-w-[220px]">Ex. : Prise de la Bastille, Carte de la Grande Peur (p. 18) ou DDHC</p>
                 </div>
+                <img class="uploaded-img" alt="Prise de la Bastille, 14 juillet 1789" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b0/Prise_de_la_Bastille_clean.jpg/1280px-Prise_de_la_Bastille_clean.jpg">
                 <div class="slot-overlay">
                   <i data-lucide="refresh-cw" class="w-5 h-5"></i>
                   <span>Changer l’image</span>
                 </div>
               </div>
+              <p class="doc-caption">Prise de la Bastille, 14 juillet 1789 · gravure anonyme, Wikimedia Commons, domaine public</p>
 
               <div class="hist-card p-3.5 bg-[#1B2A4A] text-white">
                 <p class="font-serif-title italic text-sm text-[#F3D27A]">
@@ -1062,11 +1092,11 @@
           <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 my-auto items-stretch">
             <!-- LEFT: Prominent Upload Frame for Doc. 5 -->
             <div class="lg:col-span-6 flex flex-col gap-2">
-              <div class="image-slot flex-1 min-h-[220px] lg:min-h-[380px] p-4 sm:p-5 border-2 border-[#B8293D]/50" data-slot-id="doc5-marche-femmes">
+              <div class="image-slot flex-1 min-h-[220px] lg:min-h-[380px] p-4 sm:p-5 border-2 border-[#B8293D]/50 has-image" data-slot-id="doc5-marche-femmes" data-default-src="https://thumb.wikimedia.org/wikipedia/commons/thumb/2/27/Marche_des_femmes_sur_Versailles_5_et_6_oct_1789.jpg/1280px-Marche_des_femmes_sur_Versailles_5_et_6_oct_1789.jpg" data-default-caption="Gravure anonyme en couleurs, XVIIIe siècle, Musée Carnavalet · Wikimedia Commons, domaine public">
                 <button class="remove-img-btn" type="button">
                   <i data-lucide="trash-2" class="w-3 h-3"></i> Retirer
                 </button>
-                <div class="placeholder-content flex flex-col items-center gap-2.5 text-[#5A6475]">
+                <div class="placeholder-content flex flex-col items-center gap-2.5 text-[#5A6475]"> style="display: none;"
                   <div class="w-12 h-12 rounded-2xl bg-[#B8293D]/10 text-[#B8293D] flex items-center justify-center">
                     <i data-lucide="upload-cloud" class="w-6 h-6"></i>
                   </div>
@@ -1082,15 +1112,14 @@
                     </p>
                   </div>
                 </div>
+                
+                <img class="uploaded-img" alt="La marche des femmes à Versailles, 5 octobre 1789" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/2/27/Marche_des_femmes_sur_Versailles_5_et_6_oct_1789.jpg/1280px-Marche_des_femmes_sur_Versailles_5_et_6_oct_1789.jpg">
                 <div class="slot-overlay">
                   <i data-lucide="refresh-cw" class="w-6 h-6"></i>
                   <span>Remplacer la photo du Doc. 5</span>
                 </div>
               </div>
-              <div class="text-[11px] text-[#5A6475] flex flex-wrap items-center justify-between gap-2 px-1">
-                <span><strong>Nature :</strong> Gravure populaire anonyme en couleurs</span>
-                <span><strong>Lieu :</strong> De Paris vers Versailles</span>
-              </div>
+              <p class="doc-caption">Gravure anonyme en couleurs, XVIIIe siècle, Musée Carnavalet · Wikimedia Commons, domaine public</p>
             </div>
 
             <!-- RIGHT: Structured Analysis -->
@@ -1528,11 +1557,11 @@
           <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 my-auto items-stretch">
             <!-- LEFT: Prominent Upload Frame for Doc. 19 -->
             <div class="lg:col-span-5 flex flex-col gap-2">
-              <div class="image-slot flex-1 min-h-[220px] lg:min-h-[380px] p-4 sm:p-5 border-2 border-[#1B2A4A]/50" data-slot-id="doc19-napoleon-arcole">
+              <div class="image-slot flex-1 min-h-[220px] lg:min-h-[380px] p-4 sm:p-5 border-2 border-[#1B2A4A]/50 has-image" data-slot-id="doc19-napoleon-arcole" data-default-src="https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9d/Antoine-Jean_Gros_-_Bonaparte_au_pont_d%27Arcole%281796%29.jpg/1280px-Antoine-Jean_Gros_-_Bonaparte_au_pont_d%27Arcole%281796%29.jpg" data-default-caption="Antoine-Jean Gros, Bonaparte au pont d’Arcole, 1796 · Wikimedia Commons, domaine public">
                 <button class="remove-img-btn" type="button">
                   <i data-lucide="trash-2" class="w-3 h-3"></i> Retirer
                 </button>
-                <div class="placeholder-content flex flex-col items-center gap-2.5 text-[#5A6475]">
+                <div class="placeholder-content flex flex-col items-center gap-2.5 text-[#5A6475]"> style="display: none;"
                   <div class="w-12 h-12 rounded-2xl bg-[#1B2A4A]/10 text-[#1B2A4A] flex items-center justify-center">
                     <i data-lucide="upload-cloud" class="w-6 h-6"></i>
                   </div>
@@ -1548,15 +1577,14 @@
                     </p>
                   </div>
                 </div>
+                
+                <img class="uploaded-img" alt="Bonaparte au pont d’Arcole par Antoine-Jean Gros, 1796" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9d/Antoine-Jean_Gros_-_Bonaparte_au_pont_d%27Arcole%281796%29.jpg/1280px-Antoine-Jean_Gros_-_Bonaparte_au_pont_d%27Arcole%281796%29.jpg">
                 <div class="slot-overlay">
                   <i data-lucide="refresh-cw" class="w-6 h-6"></i>
                   <span>Remplacer la photo du Doc. 19</span>
                 </div>
               </div>
-              <div class="text-[11px] text-[#5A6475] flex flex-wrap items-center justify-between gap-2 px-1">
-                <span><strong>Peintre :</strong> Antoine-Jean Gros (1796)</span>
-                <span><strong>Contexte :</strong> Campagne d’Italie</span>
-              </div>
+              <p class="doc-caption">Antoine-Jean Gros, <em>Bonaparte au pont d’Arcole</em>, 1796 · Wikimedia Commons, domaine public</p>
             </div>
 
             <!-- RIGHT: Complete Analysis -->
@@ -1624,14 +1652,14 @@
           <!-- Before vs After Table -->
           <div class="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-5 my-auto">
             <!-- Avant 1789 -->
-            <div class="hist-card p-4 sm:p-5 border-t-4 border-t-slate-500 bg-slate-50/70">
+            <div class="compare-card hist-card p-4 sm:p-5 border-t-4 border-t-slate-500 bg-slate-50/70">
               <div class="flex items-center justify-between gap-2 mb-3">
                 <span class="px-3 py-1 rounded-full bg-slate-200 text-slate-800 text-[11px] sm:text-xs font-bold uppercase">
                   Avant 1789 • Ancien Régime
                 </span>
                 <i data-lucide="lock" class="w-5 h-5 text-slate-500 shrink-0"></i>
               </div>
-              <ul class="space-y-2.5 text-xs sm:text-sm text-[#334155]">
+              <ul class="compare-list space-y-2.5 text-xs sm:text-sm text-[#334155]">
                 <li class="flex items-start gap-2.5">
                   <i data-lucide="x-circle" class="w-4 h-4 text-[#B8293D] shrink-0 mt-0.5"></i>
                   <span><strong>Monarchie absolue de droit divin :</strong> le roi concentre tous les pouvoirs ; les Français sont des <em>sujets</em>.</span>
@@ -1648,14 +1676,14 @@
             </div>
 
             <!-- Après 1789 -->
-            <div class="hist-card p-4 sm:p-5 border-t-4 border-t-[#1B2A4A] bg-white">
+            <div class="compare-card hist-card p-4 sm:p-5 border-t-4 border-t-[#1B2A4A] bg-white">
               <div class="flex items-center justify-between gap-2 mb-3">
                 <span class="px-3 py-1 rounded-full bg-[#1B2A4A] text-[#F3D27A] text-[11px] sm:text-xs font-bold uppercase">
                   Héritage de 1789 • France moderne
                 </span>
                 <i data-lucide="unlock" class="w-5 h-5 text-[#1B2A4A] shrink-0"></i>
               </div>
-              <ul class="space-y-2.5 text-xs sm:text-sm text-[#1E2430]">
+              <ul class="compare-list space-y-2.5 text-xs sm:text-sm text-[#1E2430]">
                 <li class="flex items-start gap-2.5">
                   <i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-600 shrink-0 mt-0.5"></i>
                   <span><strong>Souveraineté de la Nation :</strong> séparation des pouvoirs, Constitution et naissance des <strong>citoyens</strong>.</span>
@@ -1759,12 +1787,12 @@
                 </h3>
                 <div class="space-y-2 text-xs text-[#334155]">
                   <div class="p-2.5 rounded-xl bg-[#FAF8F5] border border-[#E6E0D5] flex flex-wrap items-center justify-between gap-1">
-                    <span class="font-bold text-[#1B2A4A]">Deliu Leonardo — Partie I (1789–1791)</span>
-                    <span class="text-[#5A6475]">Diapos 1 à 6 + Doc. 5</span>
+                    <span class="font-bold text-[#1B2A4A]">Deliu Leonardo</span>
+                    <span class="text-[#5A6475]">Doc. 5 — La marche des femmes à Versailles</span>
                   </div>
                   <div class="p-2.5 rounded-xl bg-[#FAF8F5] border border-[#E6E0D5] flex flex-wrap items-center justify-between gap-1">
-                    <span class="font-bold text-[#1B2A4A]">Oroseanu Kevin — Partie II (1792–1799)</span>
-                    <span class="text-[#5A6475]">Diapos 7 à 12 + Doc. 19</span>
+                    <span class="font-bold text-[#1B2A4A]">Oroseanu Kevin</span>
+                    <span class="text-[#5A6475]">Doc. 19 — Napoléon au pont d’Arcole</span>
                   </div>
                 </div>
               </div>
@@ -1862,7 +1890,7 @@
   <nav id="control-bar" aria-label="Contrôles de la présentation">
     <div id="progress-track"><div id="progress-fill"></div></div>
     <div id="toolbar-row">
-      <div class="flex items-center gap-1.5 sm:gap-2">
+      <div class="toolbar-nav flex items-center gap-1.5 sm:gap-2">
         <button id="prev-btn" type="button" class="px-2.5 sm:px-3 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-white text-xs font-semibold flex items-center gap-1.5 transition" aria-label="Diapositive précédente">
           <i data-lucide="chevron-left" class="w-4 h-4 shrink-0"></i>
           <span class="hidden sm:inline">Précédent</span>
@@ -1879,7 +1907,9 @@
         </button>
       </div>
 
-      <div class="flex items-center gap-1.5 sm:gap-2">
+      <div id="slide-subtitle" aria-live="polite"></div>
+
+      <div class="toolbar-actions flex items-center gap-1.5 sm:gap-2">
         <button id="notes-toggle-btn" type="button" class="px-2.5 sm:px-3.5 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-white text-xs font-semibold flex items-center gap-1.5 transition" aria-label="Notes orales">
           <i data-lucide="mic" class="w-4 h-4 text-[#F3D27A] shrink-0"></i>
           <span>Notes</span>
@@ -1896,7 +1926,6 @@
         </button>
       </div>
 
-      <div id="slide-subtitle" aria-live="polite"></div>
     </div>
   </nav>
 
@@ -2155,7 +2184,11 @@
       const fileInput = document.getElementById('global-image-input');
       let activeSlot = null;
 
-      function applyImageToSlot(slot, dataUrl) {
+      function slotCaption(slot) {
+        return slot.parentElement ? slot.parentElement.querySelector('.doc-caption') : null;
+      }
+
+      function applyImageToSlot(slot, dataUrl, custom = true) {
         let img = slot.querySelector('img.uploaded-img');
         const placeholder = slot.querySelector('.placeholder-content');
         if (!img) {
@@ -2167,15 +2200,25 @@
         img.src = dataUrl;
         if (placeholder) placeholder.style.display = 'none';
         slot.classList.add('has-image');
+        const caption = slotCaption(slot);
+        if (custom && caption && slot.dataset.defaultCaption) {
+          caption.textContent = 'Photo personnelle importée par l’élève.';
+        }
       }
 
       function clearSlotImage(slot) {
         const slotId = slot.dataset.slotId;
         const img = slot.querySelector('img.uploaded-img');
         const placeholder = slot.querySelector('.placeholder-content');
-        if (img) img.remove();
-        if (placeholder) placeholder.style.display = 'flex';
-        slot.classList.remove('has-image');
+        if (slot.dataset.defaultSrc) {
+          if (img) img.src = slot.dataset.defaultSrc;
+          const caption = slotCaption(slot);
+          if (caption && slot.dataset.defaultCaption) caption.textContent = slot.dataset.defaultCaption;
+        } else {
+          if (img) img.remove();
+          if (placeholder) placeholder.style.display = 'flex';
+          slot.classList.remove('has-image');
+        }
         try {
           localStorage.removeItem(`rev_fr_img_${slotId}`);
         } catch (err) {}
