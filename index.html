@@ -285,6 +285,10 @@
       background: #161B26;
     }
 
+    .image-slot.has-image .placeholder-content {
+      display: none;
+    }
+
     .image-slot img.uploaded-img {
       width: 100%;
       height: 100%;
@@ -823,10 +827,11 @@
 
             <!-- Right Column: Interactive Image Slot (4 cols) -->
             <div class="lg:col-span-4 flex flex-col gap-2.5">
-              <div class="image-slot flex-1 p-4" data-slot-id="slide2-causes">
+              <div class="image-slot has-image flex-1 p-4" data-slot-id="slide2-causes">
                 <button class="remove-img-btn" type="button" title="Supprimer l'image">
                   <i data-lucide="trash-2" class="w-3 h-3"></i> Retirer
                 </button>
+                <img class="uploaded-img" src="images/doc2-causes.svg" alt="Doc. 2 — Les causes de la Révolution française" />
                 <div class="placeholder-content flex flex-col items-center gap-2 text-[#5A6475]">
                   <div class="w-10 h-10 rounded-full bg-white shadow-sm flex items-center justify-center text-[#1B2A4A]">
                     <i data-lucide="image-plus" class="w-5 h-5"></i>
@@ -927,10 +932,11 @@
             </div>
 
             <div class="lg:col-span-5 flex flex-col gap-3">
-              <div class="image-slot flex-1 p-3" data-slot-id="slide3-etats">
+              <div class="image-slot has-image flex-1 p-3" data-slot-id="slide3-etats">
                 <button class="remove-img-btn" type="button">
                   <i data-lucide="trash-2" class="w-3 h-3"></i> Retirer
                 </button>
+                <img class="uploaded-img" src="images/serment-jeu-de-paume.webp" alt="Le Serment du Jeu de Paume — Jacques-Louis David" />
                 <div class="placeholder-content flex flex-col items-center gap-1.5 text-[#5A6475]">
                   <i data-lucide="image-plus" class="w-6 h-6 text-[#1B2A4A]"></i>
                   <p class="text-xs font-bold text-[#1B2A4A]">Image : Serment du Jeu de paume</p>
@@ -1040,10 +1046,11 @@
 
             <!-- Right 5 Cols: Image Slot + Key Quote -->
             <div class="lg:col-span-5 flex flex-col gap-3">
-              <div class="image-slot flex-1 p-4" data-slot-id="slide4-ete1789">
+              <div class="image-slot has-image flex-1 p-4" data-slot-id="slide4-ete1789">
                 <button class="remove-img-btn" type="button">
                   <i data-lucide="trash-2" class="w-3 h-3"></i> Retirer
                 </button>
+                <img class="uploaded-img" src="images/prise-bastille.webp" alt="La prise de la Bastille, 14 juillet 1789" />
                 <div class="placeholder-content flex flex-col items-center gap-2 text-[#5A6475]">
                   <div class="w-10 h-10 rounded-full bg-white shadow-sm flex items-center justify-center text-[#B8293D]">
                     <i data-lucide="image-plus" class="w-5 h-5"></i>
@@ -1093,10 +1100,11 @@
           <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 my-auto items-stretch">
             <!-- LEFT: Prominent Upload Frame for Doc. 5 -->
             <div class="lg:col-span-6 flex flex-col gap-2">
-              <div class="image-slot flex-1 min-h-[220px] lg:min-h-[380px] p-4 sm:p-5 border-2 border-[#B8293D]/50" data-slot-id="doc5-marche-femmes">
+              <div class="image-slot has-image flex-1 min-h-[220px] lg:min-h-[380px] p-4 sm:p-5 border-2 border-[#B8293D]/50" data-slot-id="doc5-marche-femmes">
                 <button class="remove-img-btn" type="button">
                   <i data-lucide="trash-2" class="w-3 h-3"></i> Retirer
                 </button>
+                <img class="uploaded-img" src="images/doc5-marche-femmes.jpg" alt="La marche des femmes à Versailles, 5 octobre 1789 — gravure en couleurs" />
                 <div class="placeholder-content flex flex-col items-center gap-2.5 text-[#5A6475]">
                   <div class="w-12 h-12 rounded-2xl bg-[#B8293D]/10 text-[#B8293D] flex items-center justify-center">
                     <i data-lucide="upload-cloud" class="w-6 h-6"></i>
