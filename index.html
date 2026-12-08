@@ -24,7 +24,7 @@
       --gold-soft: #FBF7EC;
       --ink: #1E2430;
       --muted: #5A6475;
-      --bar-h: 60px;
+      --bar-h: 84px;
       --notes-h: clamp(136px, 26dvh, 185px);
     }
 
@@ -64,10 +64,6 @@
       height: calc(100dvh - var(--bar-h) - var(--notes-h));
     }
 
-    body.fullscreen-mode #viewport-wrapper {
-      height: 100dvh;
-    }
-
     #slide-stage {
       width: 100%;
       height: 100%;
@@ -83,13 +79,39 @@
       flex-direction: column;
     }
 
-    /* Subtle paper grain & tricolor top ribbon */
+    #particles {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 0;
+      opacity: 0.7;
+    }
+
+    /* Tricolor ribbon with a very slow light sweep */
     .tricolor-bar {
       height: 5px;
       min-height: 5px;
       width: 100%;
       flex-shrink: 0;
+      position: relative;
+      overflow: hidden;
       background: linear-gradient(90deg, #1B2A4A 0%, #1B2A4A 33.33%, #FFFFFF 33.33%, #FFFFFF 66.66%, #B8293D 66.66%, #B8293D 100%);
+    }
+
+    .tricolor-bar::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(90deg, transparent 0%, rgba(255, 255, 255, 0.55) 50%, transparent 100%);
+      transform: translateX(-100%);
+      animation: ribbonSweep 9s ease-in-out infinite;
+    }
+
+    @keyframes ribbonSweep {
+      0%, 55% { transform: translateX(-100%); }
+      100% { transform: translateX(100%); }
     }
 
     .slide {
@@ -97,8 +119,9 @@
       width: 100%;
       height: 100%;
       flex-direction: column;
-      justify-content: space-between;
+      justify-content: flex-start;
       position: relative;
+      z-index: 1;
       overflow-y: auto;
       overflow-x: hidden;
       -webkit-overflow-scrolling: touch;
@@ -111,38 +134,63 @@
 
     .slide-body {
       flex: 1 1 auto;
-      padding: clamp(10px, 2.6cqh, 30px) clamp(14px, 3.2cqw, 52px);
+      min-height: 0;
+      padding: clamp(12px, 3cqh, 36px) clamp(16px, 3.6cqw, 60px);
       display: flex;
       flex-direction: column;
-      justify-content: space-between;
-      gap: clamp(8px, 1.6cqh, 18px);
+      justify-content: flex-start;
+      gap: clamp(10px, 2cqh, 24px);
     }
 
-    .slide > footer {
-      padding: clamp(8px, 1.4cqh, 14px) clamp(14px, 3.2cqw, 48px);
+    .slide-body > [class*="my-auto"] {
+      flex: 1 1 auto;
+      min-height: 0;
+      margin: 0;
     }
+
+    .slide-body > [class*="my-auto"]:not(.grid) {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .slide-body > [class*="my-auto"] > .grid {
+      flex: 1 1 auto;
+      min-height: 0;
+    }
+
+    .section-eyebrow { display: none !important; }
 
     .slide-title-fluid {
-      font-size: clamp(1.1rem, 1.5cqw + 1.1cqh, 2.1rem);
+      font-size: clamp(1.2rem, 1.8cqw + 1.3cqh, 2.5rem);
       line-height: 1.18;
     }
 
     .cover-title-fluid {
-      font-size: clamp(1.8rem, 3.2cqw + 2.2cqh, 4rem);
+      font-size: clamp(1.9rem, 3.6cqw + 2.6cqh, 4.6rem);
       line-height: 1.08;
     }
 
     /* Fluid inner typography and spacing, driven by the stage itself */
-    .slide-body [class*="text-[10px]"] { font-size: clamp(9px, 0.54cqw + 0.36cqh, 13px); }
-    .slide-body [class*="text-[11px]"] { font-size: clamp(9px, 0.58cqw + 0.4cqh, 15px); }
-    .slide-body [class*="text-xs"] { font-size: clamp(10px, 0.62cqw + 0.42cqh, 16px); }
-    .slide-body [class*="text-sm"] { font-size: clamp(12px, 0.72cqw + 0.5cqh, 20px); }
-    .slide-body [class*="text-base"] { font-size: clamp(14px, 0.82cqw + 0.58cqh, 22px); }
-    .slide-body [class*="text-lg"] { font-size: clamp(16px, 0.95cqw + 0.68cqh, 26px); }
-    .slide-body [class*="text-xl"] { font-size: clamp(18px, 1.1cqw + 0.8cqh, 30px); }
+    .slide-body [class*="text-[10px]"] { font-size: clamp(10px, 0.66cqw + 0.46cqh, 17px); }
+    .slide-body [class*="text-[11px]"] { font-size: clamp(10px, 0.7cqw + 0.5cqh, 18px); }
+    .slide-body [class*="text-xs"] { font-size: clamp(11px, 0.75cqw + 0.55cqh, 20px); }
+    .slide-body [class*="text-sm"] { font-size: clamp(13px, 0.85cqw + 0.62cqh, 24px); }
+    .slide-body [class*="text-base"] { font-size: clamp(15px, 1cqw + 0.7cqh, 26px); }
+    .slide-body [class*="text-lg"] { font-size: clamp(17px, 1.1cqw + 0.8cqh, 30px); }
+    .slide-body [class*="text-xl"] { font-size: clamp(19px, 1.25cqw + 0.9cqh, 34px); }
 
-    .slide-body .hist-card { padding: clamp(10px, 0.6cqw + 1cqh, 22px); }
-    .slide-body .grid { gap: clamp(8px, 0.4cqw + 0.8cqh, 20px); }
+    .slide-body .hist-card {
+      padding: clamp(12px, 0.8cqw + 1.2cqh, 28px);
+      transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+    }
+
+    .slide-body .hist-card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 14px 34px rgba(27, 42, 74, 0.12);
+      border-color: #D8CDBA;
+    }
+
+    .slide-body .grid { gap: clamp(10px, 0.5cqw + 0.9cqh, 24px); }
 
     @media (max-height: 680px) and (min-width: 900px) {
       .slide-body { gap: 6px; }
@@ -256,17 +304,18 @@
       box-shadow: 0 4px 14px rgba(27, 42, 74, 0.04);
     }
 
-    /* Bottom Toolbar (Responsive & Safe-Area Ready) */
+    /* Bottom toolbar: controls row + centered section subtitle */
     #control-bar {
-      min-height: 60px;
-      padding: 8px clamp(10px, 2vw, 24px) calc(8px + env(safe-area-inset-bottom, 0px));
+      height: var(--bar-h);
+      padding: 6px clamp(10px, 2vw, 24px) calc(6px + env(safe-area-inset-bottom, 0px));
       background: #182032;
       border-top: 1px solid rgba(255, 255, 255, 0.1);
       color: #F8FAFC;
       display: flex;
+      flex-direction: column;
       align-items: center;
-      justify-content: space-between;
-      gap: 8px;
+      justify-content: center;
+      gap: 3px;
       position: fixed;
       bottom: 0;
       left: 0;
@@ -274,20 +323,52 @@
       z-index: 50;
     }
 
+    #toolbar-row {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
     #control-bar button {
-      min-height: 40px;
+      min-height: 38px;
       touch-action: manipulation;
     }
 
-    body.fullscreen-mode #control-bar,
-    body.fullscreen-mode #speaker-drawer {
-      display: none !important;
+    #slide-subtitle {
+      width: 100%;
+      text-align: center;
+      font-size: clamp(10px, 0.75vw, 13px);
+      font-weight: 600;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      color: #C9D4E8;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    #progress-track {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 2px;
+      background: rgba(255, 255, 255, 0.08);
+    }
+
+    #progress-fill {
+      height: 100%;
+      width: 8.333%;
+      background: var(--gold);
+      transition: width 0.3s ease;
     }
 
     /* Speaker Notes Drawer (Responsive Bottom Sheet) */
     #speaker-drawer {
       position: fixed;
-      bottom: 60px;
+      bottom: var(--bar-h);
       left: 0;
       right: 0;
       height: clamp(136px, 26dvh, 185px);
@@ -311,7 +392,7 @@
     /* Slide Jump Modal */
     #slide-menu {
       position: fixed;
-      bottom: 68px;
+      bottom: calc(var(--bar-h) + 8px);
       left: 50%;
       transform: translateX(-50%);
       width: 680px;
@@ -412,6 +493,14 @@
     [data-theme="dark"] [class*="border-[#E6E0D5]"],
     [data-theme="dark"] [class*="border-[#B8293D]/30"] { border-color: #33415C !important; }
 
+    @media (prefers-reduced-motion: reduce) {
+      #particles,
+      .tricolor-bar::after { display: none !important; }
+      .slide,
+      .hist-card,
+      #progress-fill { animation: none !important; transition: none !important; }
+    }
+
     /* Print / Export PDF Mode */
     @media print {
       @page {
@@ -424,6 +513,7 @@
         overflow: visible !important;
       }
       #control-bar,
+      #particles,
       #speaker-drawer,
       #slide-menu,
       .remove-img-btn,
@@ -466,11 +556,12 @@
   <!-- Main Viewport Wrapper -->
   <div id="viewport-wrapper">
     <div id="slide-stage">
+      <canvas id="particles" aria-hidden="true"></canvas>
 
       <!-- =========================================================
            SLIDE 1 : TITRE (EXTRA 1)
       ========================================================== -->
-      <section class="slide active" data-slide="1" data-speaker="Orateur 1" data-title="Titre : La Révolution française">
+      <section class="slide active" data-slide="1" data-speaker="Deliu Leonardo" data-title="Titre : La Révolution française">
         <div class="tricolor-bar"></div>
         <div class="slide-body grid grid-cols-1 lg:grid-cols-12 gap-5 lg:gap-8 items-center">
           <!-- Left Title Content -->
@@ -517,16 +608,19 @@
               </div>
             </div>
 
-            <!-- Speaker Split Info -->
-            <div class="flex flex-wrap items-center gap-2.5 pt-1 text-[11px] sm:text-xs font-semibold text-[#5A6475]">
-              <span class="inline-flex items-center gap-1.5 bg-white px-3 py-1.5 rounded-lg border border-[#E6E0D5]">
-                <i data-lucide="mic" class="w-3.5 h-3.5 text-[#1B2A4A] shrink-0"></i>
-                Élève 1 : Diapos 1 à 6 (~4 min 30)
-              </span>
-              <span class="inline-flex items-center gap-1.5 bg-white px-3 py-1.5 rounded-lg border border-[#E6E0D5]">
-                <i data-lucide="mic" class="w-3.5 h-3.5 text-[#B8293D] shrink-0"></i>
-                Élève 2 : Diapos 7 à 12 (~4 min 30)
-              </span>
+            <!-- Speaker names -->
+            <div class="pt-1">
+              <div class="flex flex-wrap items-center gap-2.5 text-[11px] sm:text-xs font-semibold text-[#5A6475]">
+                <span class="inline-flex items-center gap-1.5 bg-white px-3 py-1.5 rounded-lg border border-[#E6E0D5]">
+                  <i data-lucide="mic" class="w-3.5 h-3.5 text-[#1B2A4A] shrink-0"></i>
+                  Deliu Leonardo
+                </span>
+                <span class="inline-flex items-center gap-1.5 bg-white px-3 py-1.5 rounded-lg border border-[#E6E0D5]">
+                  <i data-lucide="mic" class="w-3.5 h-3.5 text-[#B8293D] shrink-0"></i>
+                  Oroseanu Kevin
+                </span>
+              </div>
+              <p class="mt-1.5 text-[11px] sm:text-xs font-medium italic text-[#5A6475]">Une slide chacun</p>
             </div>
           </div>
 
@@ -587,16 +681,12 @@
             </div>
           </div>
         </div>
-        <footer class="px-4 sm:px-12 py-2.5 border-t border-[#E6E0D5] flex items-center justify-between gap-2 text-[11px] sm:text-xs text-[#5A6475] bg-white/70 shrink-0">
-          <span class="truncate">La Révolution française (1789–1799)</span>
-          <span class="font-bold text-[#1B2A4A] shrink-0">Diapositive 1 / 12</span>
-        </footer>
       </section>
 
       <!-- =========================================================
            SLIDE 2 : LES RACINES DE LA CRISE (AVANT 1789)
       ========================================================== -->
-      <section class="slide" data-slide="2" data-speaker="Orateur 1" data-title="Les racines de la crise (Avant 1789)">
+      <section class="slide" data-slide="2" data-speaker="Deliu Leonardo" data-title="Les racines de la crise (Avant 1789)">
         <div class="tricolor-bar"></div>
         <div class="slide-body">
           <!-- Header -->
@@ -702,16 +792,12 @@
             </div>
           </div>
         </div>
-        <footer class="px-4 sm:px-12 py-2.5 border-t border-[#E6E0D5] flex items-center justify-between gap-2 text-[11px] sm:text-xs text-[#5A6475] bg-white/70 shrink-0">
-          <span class="truncate">I. Les racines de la crise (Avant 1789)</span>
-          <span class="font-bold text-[#1B2A4A] shrink-0">Diapositive 2 / 12</span>
-        </footer>
       </section>
 
       <!-- =========================================================
            SLIDE 3 : DES ÉTATS GÉNÉRAUX À L'ASSEMBLÉE NATIONALE (1788-1789)
       ========================================================== -->
-      <section class="slide" data-slide="3" data-speaker="Orateur 1" data-title="États généraux et Assemblée nationale (1788–1789)">
+      <section class="slide" data-slide="3" data-speaker="Deliu Leonardo" data-title="États généraux et Assemblée nationale (1788–1789)">
         <div class="tricolor-bar"></div>
         <div class="slide-body">
           <!-- Header -->
@@ -806,16 +892,12 @@
             </div>
           </div>
         </div>
-        <footer class="px-4 sm:px-12 py-2.5 border-t border-[#E6E0D5] flex items-center justify-between gap-2 text-[11px] sm:text-xs text-[#5A6475] bg-white/70 shrink-0">
-          <span class="truncate">II. Des États généraux à l’Assemblée nationale (1788–1789)</span>
-          <span class="font-bold text-[#1B2A4A] shrink-0">Diapositive 3 / 12</span>
-        </footer>
       </section>
 
       <!-- =========================================================
            SLIDE 4 : L'ÉTÉ 1789 : RÉVOLUTION POPULAIRE ET FIN DE L'ANCIEN RÉGIME
       ========================================================== -->
-      <section class="slide" data-slide="4" data-speaker="Orateur 1" data-title="L'été 1789 : Bastille, Grande Peur et DDHC">
+      <section class="slide" data-slide="4" data-speaker="Deliu Leonardo" data-title="L'été 1789 : Bastille, Grande Peur et DDHC">
         <div class="tricolor-bar"></div>
         <div class="slide-body">
           <div class="flex flex-wrap items-center justify-between gap-2">
@@ -924,16 +1006,12 @@
             </div>
           </div>
         </div>
-        <footer class="px-4 sm:px-12 py-2.5 border-t border-[#E6E0D5] flex items-center justify-between gap-2 text-[11px] sm:text-xs text-[#5A6475] bg-white/70 shrink-0">
-          <span class="truncate">III. L’été 1789 : Révolution populaire et fin de l’Ancien Régime</span>
-          <span class="font-bold text-[#1B2A4A] shrink-0">Diapositive 4 / 12</span>
-        </footer>
       </section>
 
       <!-- =========================================================
            SLIDE 5 : DOCUMENT 1 (DOC. 5) — LA MARCHE DES FEMMES À VERSAILLES
       ========================================================== -->
-      <section class="slide" data-slide="5" data-speaker="Orateur 1" data-title="Document 1 : La marche des femmes à Versailles (Doc. 5)">
+      <section class="slide" data-slide="5" data-speaker="Deliu Leonardo" data-title="Document 1 : La marche des femmes à Versailles (Doc. 5)">
         <div class="tricolor-bar"></div>
         <div class="slide-body">
           <!-- Header -->
@@ -1026,16 +1104,12 @@
             </div>
           </div>
         </div>
-        <footer class="px-4 sm:px-12 py-2.5 border-t border-[#E6E0D5] flex items-center justify-between gap-2 text-[11px] sm:text-xs text-[#5A6475] bg-white/70 shrink-0">
-          <span class="truncate">Analyse de Document 1 • Doc. 5 : La marche des femmes à Versailles</span>
-          <span class="font-bold text-[#1B2A4A] shrink-0">Diapositive 5 / 12</span>
-        </footer>
       </section>
 
       <!-- =========================================================
            SLIDE 6 : UNE NOUVELLE FRANCE ET LES PREMIÈRES FRACTURES (1789-1791)
       ========================================================== -->
-      <section class="slide" data-slide="6" data-speaker="Orateur 1" data-title="Une nouvelle France et les premières fractures (1789–1791)">
+      <section class="slide" data-slide="6" data-speaker="Deliu Leonardo" data-title="Une nouvelle France et les premières fractures (1789–1791)">
         <div class="tricolor-bar"></div>
         <div class="slide-body">
           <div class="flex flex-wrap items-center justify-between gap-2">
@@ -1125,16 +1199,12 @@
             </div>
           </div>
         </div>
-        <footer class="px-4 sm:px-12 py-2.5 border-t border-[#E6E0D5] flex items-center justify-between gap-2 text-[11px] sm:text-xs text-[#5A6475] bg-white/70 shrink-0">
-          <span class="truncate">IV. Une nouvelle France et les premières fractures (1789–1791)</span>
-          <span class="font-bold text-[#1B2A4A] shrink-0">Diapositive 6 / 12</span>
-        </footer>
       </section>
 
       <!-- =========================================================
            SLIDE 7 : DE LA GUERRE À LA PROCLAMATION DE LA IRe RÉPUBLIQUE (1792)
       ========================================================== -->
-      <section class="slide" data-slide="7" data-speaker="Orateur 2" data-title="De la guerre à la Première République (1792)">
+      <section class="slide" data-slide="7" data-speaker="Oroseanu Kevin" data-title="De la guerre à la Première République (1792)">
         <div class="tricolor-bar"></div>
         <div class="slide-body">
           <div class="flex flex-wrap items-center justify-between gap-2">
@@ -1239,16 +1309,12 @@
             </div>
           </div>
         </div>
-        <footer class="px-4 sm:px-12 py-2.5 border-t border-[#E6E0D5] flex items-center justify-between gap-2 text-[11px] sm:text-xs text-[#5A6475] bg-white/70 shrink-0">
-          <span class="truncate">V. De la guerre à la proclamation de la Première République (1792)</span>
-          <span class="font-bold text-[#1B2A4A] shrink-0">Diapositive 7 / 12</span>
-        </footer>
       </section>
 
       <!-- =========================================================
            SLIDE 8 : LA CONVENTION MONTAGNARDE ET LA TERREUR (1793-1794)
       ========================================================== -->
-      <section class="slide" data-slide="8" data-speaker="Orateur 2" data-title="La Convention montagnarde et la Terreur (1793–1794)">
+      <section class="slide" data-slide="8" data-speaker="Oroseanu Kevin" data-title="La Convention montagnarde et la Terreur (1793–1794)">
         <div class="tricolor-bar"></div>
         <div class="slide-body">
           <div class="flex flex-wrap items-center justify-between gap-2">
@@ -1328,16 +1394,12 @@
             </div>
           </div>
         </div>
-        <footer class="px-4 sm:px-12 py-2.5 border-t border-[#E6E0D5] flex items-center justify-between gap-2 text-[11px] sm:text-xs text-[#5A6475] bg-white/70 shrink-0">
-          <span class="truncate">VI. La Convention montagnarde et la Terreur (1793–1794)</span>
-          <span class="font-bold text-[#1B2A4A] shrink-0">Diapositive 8 / 12</span>
-        </footer>
       </section>
 
       <!-- =========================================================
            SLIDE 9 : LA RÉPUBLIQUE CONSERVATRICE ET LE DIRECTOIRE (1795-1799)
       ========================================================== -->
-      <section class="slide" data-slide="9" data-speaker="Orateur 2" data-title="La République conservatrice et le Directoire (1795–1799)">
+      <section class="slide" data-slide="9" data-speaker="Oroseanu Kevin" data-title="La République conservatrice et le Directoire (1795–1799)">
         <div class="tricolor-bar"></div>
         <div class="slide-body">
           <div class="flex flex-wrap items-center justify-between gap-2">
@@ -1410,16 +1472,12 @@
             </div>
           </div>
         </div>
-        <footer class="px-4 sm:px-12 py-2.5 border-t border-[#E6E0D5] flex items-center justify-between gap-2 text-[11px] sm:text-xs text-[#5A6475] bg-white/70 shrink-0">
-          <span class="truncate">VII. La République conservatrice et le Directoire (1795–1799)</span>
-          <span class="font-bold text-[#1B2A4A] shrink-0">Diapositive 9 / 12</span>
-        </footer>
       </section>
 
       <!-- =========================================================
            SLIDE 10 : DOCUMENT 2 (DOC. 19) — NAPOLÉON AU PONT D'ARCOLE
       ========================================================== -->
-      <section class="slide" data-slide="10" data-speaker="Orateur 2" data-title="Document 2 : Napoléon au pont d'Arcole (Doc. 19)">
+      <section class="slide" data-slide="10" data-speaker="Oroseanu Kevin" data-title="Document 2 : Napoléon au pont d'Arcole (Doc. 19)">
         <div class="tricolor-bar"></div>
         <div class="slide-body">
           <!-- Header -->
@@ -1512,16 +1570,12 @@
             </div>
           </div>
         </div>
-        <footer class="px-4 sm:px-12 py-2.5 border-t border-[#E6E0D5] flex items-center justify-between gap-2 text-[11px] sm:text-xs text-[#5A6475] bg-white/70 shrink-0">
-          <span class="truncate">Analyse de Document 2 • Doc. 19 : Napoléon au pont d’Arcole &amp; 18 Brumaire</span>
-          <span class="font-bold text-[#1B2A4A] shrink-0">Diapositive 10 / 12</span>
-        </footer>
       </section>
 
       <!-- =========================================================
            SLIDE 11 : BILAN — RUPTURES ET HÉRITAGE DE LA RÉVOLUTION
       ========================================================== -->
-      <section class="slide" data-slide="11" data-speaker="Orateur 2" data-title="Bilan : Ruptures et héritage de la Révolution">
+      <section class="slide" data-slide="11" data-speaker="Oroseanu Kevin" data-title="Bilan : Ruptures et héritage de la Révolution">
         <div class="tricolor-bar"></div>
         <div class="slide-body">
           <div class="flex flex-wrap items-center justify-between gap-2">
@@ -1604,16 +1658,12 @@
             </div>
           </div>
         </div>
-        <footer class="px-4 sm:px-12 py-2.5 border-t border-[#E6E0D5] flex items-center justify-between gap-2 text-[11px] sm:text-xs text-[#5A6475] bg-white/70 shrink-0">
-          <span class="truncate">Conclusion : Ruptures et héritage de la Révolution française</span>
-          <span class="font-bold text-[#1B2A4A] shrink-0">Diapositive 11 / 12</span>
-        </footer>
       </section>
 
       <!-- =========================================================
            SLIDE 12 : SOURCES & CRÉDITS (EXTRA 2)
       ========================================================== -->
-      <section class="slide" data-slide="12" data-speaker="Orateur 2" data-title="Sources et Crédits">
+      <section class="slide" data-slide="12" data-speaker="Oroseanu Kevin" data-title="Sources et Crédits">
         <div class="tricolor-bar"></div>
         <div class="slide-body">
           <div class="flex flex-wrap items-center justify-between gap-2">
@@ -1680,11 +1730,11 @@
                 </h3>
                 <div class="space-y-2 text-xs text-[#334155]">
                   <div class="p-2.5 rounded-xl bg-[#FAF8F5] border border-[#E6E0D5] flex flex-wrap items-center justify-between gap-1">
-                    <span class="font-bold text-[#1B2A4A]">Élève 1 — Partie I (1789–1791)</span>
+                    <span class="font-bold text-[#1B2A4A]">Deliu Leonardo — Partie I (1789–1791)</span>
                     <span class="text-[#5A6475]">Diapos 1 à 6 + Doc. 5</span>
                   </div>
                   <div class="p-2.5 rounded-xl bg-[#FAF8F5] border border-[#E6E0D5] flex flex-wrap items-center justify-between gap-1">
-                    <span class="font-bold text-[#1B2A4A]">Élève 2 — Partie II (1792–1799)</span>
+                    <span class="font-bold text-[#1B2A4A]">Oroseanu Kevin — Partie II (1792–1799)</span>
                     <span class="text-[#5A6475]">Diapos 7 à 12 + Doc. 19</span>
                   </div>
                 </div>
@@ -1749,10 +1799,6 @@
             </div>
           </div>
         </div>
-        <footer class="px-4 sm:px-12 py-2.5 border-t border-[#E6E0D5] flex items-center justify-between gap-2 text-[11px] sm:text-xs text-[#5A6475] bg-white/70 shrink-0">
-          <span class="truncate">Sources &amp; Crédits • La Révolution française</span>
-          <span class="font-bold text-[#1B2A4A] shrink-0">Diapositive 12 / 12</span>
-        </footer>
       </section>
 
     </div>
@@ -1766,7 +1812,7 @@
       <div class="flex items-center justify-between">
         <div class="flex items-center gap-2.5">
           <span id="note-speaker-badge" class="px-2.5 py-0.5 rounded-full bg-[#C59B27] text-[#1B2A4A] text-xs font-extrabold">
-            Élève 1
+            Deliu Leonardo
           </span>
           <span id="note-timing-badge" class="text-xs text-slate-300 font-semibold">
             Temps conseillé : ~40 sec
@@ -1803,50 +1849,43 @@
        BOTTOM CONTROL TOOLBAR
   ========================================================== -->
   <nav id="control-bar" aria-label="Contrôles de la présentation">
-    <div class="flex items-center gap-1.5 sm:gap-2">
-      <button id="prev-btn" type="button" class="px-2.5 sm:px-3 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-white text-xs font-semibold flex items-center gap-1.5 transition" aria-label="Diapositive précédente">
-        <i data-lucide="chevron-left" class="w-4 h-4 shrink-0"></i>
-        <span class="hidden sm:inline">Précédent</span>
-      </button>
+    <div id="progress-track"><div id="progress-fill"></div></div>
+    <div id="toolbar-row">
+      <div class="flex items-center gap-1.5 sm:gap-2">
+        <button id="prev-btn" type="button" class="px-2.5 sm:px-3 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-white text-xs font-semibold flex items-center gap-1.5 transition" aria-label="Diapositive précédente">
+          <i data-lucide="chevron-left" class="w-4 h-4 shrink-0"></i>
+          <span class="hidden sm:inline">Précédent</span>
+        </button>
 
-      <button id="overview-btn" type="button" class="px-3 sm:px-3.5 py-2 rounded-xl bg-[#27344F] hover:bg-[#334466] text-white text-xs font-bold flex items-center gap-1.5 sm:gap-2 border border-white/10 transition" aria-label="Plan des diapositives">
-        <i data-lucide="layout-grid" class="w-4 h-4 text-[#C59B27] shrink-0"></i>
-        <span id="slide-counter">1 / 12</span>
-      </button>
+        <button id="overview-btn" type="button" class="px-3 sm:px-3.5 py-2 rounded-xl bg-[#27344F] hover:bg-[#334466] text-white text-xs font-bold flex items-center gap-1.5 sm:gap-2 border border-white/10 transition" aria-label="Plan des diapositives">
+          <i data-lucide="layout-grid" class="w-4 h-4 text-[#C59B27] shrink-0"></i>
+          <span id="slide-counter">1 / 12</span>
+        </button>
 
-      <button id="next-btn" type="button" class="px-2.5 sm:px-3 py-2 rounded-xl bg-[#B8293D] hover:bg-[#9E2133] text-white text-xs font-semibold flex items-center gap-1.5 transition" aria-label="Diapositive suivante">
-        <span class="hidden sm:inline">Suivant</span>
-        <i data-lucide="chevron-right" class="w-4 h-4 shrink-0"></i>
-      </button>
+        <button id="next-btn" type="button" class="px-2.5 sm:px-3 py-2 rounded-xl bg-[#B8293D] hover:bg-[#9E2133] text-white text-xs font-semibold flex items-center gap-1.5 transition" aria-label="Diapositive suivante">
+          <span class="hidden sm:inline">Suivant</span>
+          <i data-lucide="chevron-right" class="w-4 h-4 shrink-0"></i>
+        </button>
+      </div>
+
+      <div class="flex items-center gap-1.5 sm:gap-2">
+        <button id="notes-toggle-btn" type="button" class="px-2.5 sm:px-3.5 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-white text-xs font-semibold flex items-center gap-1.5 transition" aria-label="Notes orales">
+          <i data-lucide="mic" class="w-4 h-4 text-[#F3D27A] shrink-0"></i>
+          <span>Notes</span>
+        </button>
+
+        <button id="theme-btn" type="button" class="px-2.5 sm:px-3 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-white text-xs font-semibold flex items-center gap-1.5 transition" title="Changer de thème (clair / sombre)" aria-label="Changer de thème">
+          <span id="theme-icon" class="shrink-0"><i data-lucide="sun" class="w-4 h-4"></i></span>
+          <span>Thème</span>
+        </button>
+
+        <button id="fullscreen-btn" type="button" class="px-2.5 sm:px-3 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-white text-xs font-semibold flex items-center gap-1.5 transition" title="Plein écran" aria-label="Plein écran">
+          <i data-lucide="maximize-2" class="w-4 h-4 shrink-0"></i>
+          <span>Plein écran</span>
+        </button>
+      </div>
     </div>
-
-    <div class="flex items-center gap-1.5 sm:gap-2">
-      <button id="notes-toggle-btn" type="button" class="px-2.5 sm:px-3.5 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-white text-xs font-semibold flex items-center gap-1.5 transition" aria-label="Notes orales">
-        <i data-lucide="mic" class="w-4 h-4 text-[#F3D27A] shrink-0"></i>
-        <span class="hidden xs:inline sm:inline">Notes</span>
-        <span class="hidden md:inline">orales (2 élèves)</span>
-      </button>
-
-      <button id="theme-btn" type="button" class="px-2.5 sm:px-3 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-white text-xs font-semibold flex items-center gap-1.5 transition" title="Changer de thème (clair / sombre)" aria-label="Changer de thème">
-        <span id="theme-icon" class="shrink-0"><i data-lucide="sun" class="w-4 h-4"></i></span>
-        <span class="hidden md:inline">Thème</span>
-      </button>
-
-      <a href="devices/" class="px-2.5 sm:px-3 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-white text-xs font-semibold flex items-center gap-1.5 transition" title="Tester la présentation sur différents appareils" aria-label="Tester les appareils">
-        <i data-lucide="monitor-smartphone" class="w-4 h-4 shrink-0"></i>
-        <span class="hidden md:inline">Appareils</span>
-      </a>
-
-      <button id="print-btn" type="button" class="px-2.5 sm:px-3 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-white text-xs font-semibold flex items-center gap-1.5 transition" title="Exporter en PDF / Imprimer" aria-label="Exporter en PDF">
-        <i data-lucide="printer" class="w-4 h-4 shrink-0"></i>
-        <span class="hidden md:inline">PDF</span>
-      </button>
-
-      <button id="fullscreen-btn" type="button" class="px-2.5 sm:px-3 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-white text-xs font-semibold flex items-center gap-1.5 transition" title="Plein écran" aria-label="Plein écran">
-        <i data-lucide="maximize-2" class="w-4 h-4 shrink-0"></i>
-        <span class="hidden md:inline">Plein écran</span>
-      </button>
-    </div>
+    <div id="slide-subtitle" aria-live="polite"></div>
   </nav>
 
   <script>
@@ -1894,62 +1933,62 @@
       // Oral script calibrated for 2 students (~4m30 each = ~9-10 min total)
       const speakerNotes = [
         {
-          speaker: 'Élève 1 (Intro)',
+          speaker: 'Deliu Leonardo (Intro)',
           time: '~25 sec',
           text: "Bonjour à tous. Aujourd’hui, nous allons présenter la Révolution française, de 1789 à 1799 : comment la France est passée de la monarchie absolue à la République, puis au pouvoir de Napoléon Bonaparte."
         },
         {
-          speaker: 'Élève 1',
+          speaker: 'Deliu Leonardo',
           time: '~45 sec',
           text: "Avant 1789, la France traverse une crise profonde. La société est divisée en trois ordres : le Clergé et la Noblesse ont tous les privilèges, tandis que le Tiers État (98 % de la population) paie seul tous les impôts. À cela s’ajoutent le déficit de l’État après la guerre d’Amérique, les mauvaises récoltes de 1788 qui font monter le prix du pain, et les idées des philosophes des Lumières qui critiquent l’absolutisme."
         },
         {
-          speaker: 'Élève 1',
+          speaker: 'Deliu Leonardo',
           time: '~45 sec',
           text: "Pour résoudre la crise financière, Louis XVI convoque les États généraux pour mai 1789. Les Français rédigent les cahiers de doléances pour demander l’abolition des privilèges. Mais à Versailles, le roi et les privilégiés refusent le vote par tête. Le 17 juin, le Tiers État se proclame donc Assemblée nationale et jure, dans la salle du Jeu de paume, de donner une Constitution à la France : c’est la fin de l’absolutisme."
         },
         {
-          speaker: 'Élève 1',
+          speaker: 'Deliu Leonardo',
           time: '~50 sec',
           text: "En juillet 1789, la Révolution devient populaire : le 14 juillet, le peuple de Paris prend la Bastille pour s’armer contre les troupes du roi. Dans les campagnes éclate la Grande Peur contre les seigneurs. Pour calmer le pays, l’Assemblée abolit les privilèges dans la nuit du 4 août et adopte le 26 août la Déclaration des droits de l’Homme et du Citoyen, qui proclame la liberté, l’égalité devant la loi et la souveraineté de la Nation."
         },
         {
-          speaker: 'Élève 1 (Document 1)',
+          speaker: 'Deliu Leonardo (Document 1)',
           time: '~1 min 15 sec',
           text: "Voici notre premier document : « La marche des femmes à Versailles », une gravure en couleurs du XVIIIe siècle conservée au musée Carnavalet. Le 5 octobre 1789, poussées par la faim et le prix du pain à Paris, des milliers de femmes du peuple marchent vers Versailles avec des piques et un canon. Louis XVI refusait encore de signer les décrets d’août et la DDHC. Grâce à cette action, la famille royale est ramenée de force à Paris aux Tuileries et le roi est obligé de signer la Déclaration des droits."
         },
         {
-          speaker: 'Élève 1 (Transition)',
+          speaker: 'Deliu Leonardo (Transition)',
           time: '~45 sec',
           text: "L’Assemblée réorganise la France avec les 83 départements et célèbre l’unité nationale lors de la Fête de la Fédération, le 14 juillet 1790. Mais très vite, le pays se divise : la Constitution civile du clergé crée des prêtres réfractaires, des clubs politiques s’opposent (les Girondins modérés contre les Jacobins et les sans-culottes radicaux), et la fuite du roi à Varennes en juin 1791 détruit la confiance envers la monarchie. Je passe maintenant la parole à mon camarade."
         },
         {
-          speaker: 'Élève 2',
+          speaker: 'Oroseanu Kevin',
           time: '~45 sec',
           text: "Merci. En avril 1792, la France déclare la guerre à l’Autriche et à la Prusse. Face aux menaces étrangères, le peuple se mobilise avec la levée en masse et La Marseillaise. Le 10 août 1792, les sans-culottes prennent les Tuileries et arrêtent le roi. Après la victoire de Valmy, la nouvelle assemblée, la Convention, abolit la monarchie et proclame la Première République le 21 septembre 1792."
         },
         {
-          speaker: 'Élève 2',
+          speaker: 'Oroseanu Kevin',
           time: '~50 sec',
           text: "En janvier 1793, Louis XVI est guillotiné pour trahison. La République doit alors affronter une coalition européenne et la guerre civile en Vendée. Les Montagnards et Robespierre prennent le pouvoir avec le Comité de salut public et instaurent la Terreur : la loi des suspects multiplie les exécutions, tandis que la loi du maximum bloque le prix du pain. Une fois les frontières sauvées, Robespierre est renversé et guillotiné le 27 juillet 1794 (9 thermidor)."
         },
         {
-          speaker: 'Élève 2',
+          speaker: 'Oroseanu Kevin',
           time: '~40 sec',
           text: "Après la Terreur, les députés modérés instaurent le Directoire en 1795 et rétablissent le suffrage censitaire pour écarter les extrêmes. Mais le régime est très instable : la monnaie (l’assignat) s’effondre et les complots royalistes ou révolutionnaires se multiplient. Le Directoire ne survit que grâce aux victoires de l’armée en Italie et en Égypte."
         },
         {
-          speaker: 'Élève 2 (Document 2)',
+          speaker: 'Oroseanu Kevin (Document 2)',
           time: '~1 min 15 sec',
           text: "Notre deuxième document est le tableau « Napoléon victorieux au pont d’Arcole », peint en 1796 par Antoine-Jean Gros. Il représente la bataille du 17 novembre 1796 pendant la campagne d’Italie. Au centre, le jeune général Bonaparte avance dans la fumée avec son épée et le drapeau tricolore pour encourager ses soldats. C’est un portrait idéalisé qui construit sa légende de héros. Devenu indispensable face à la crise du Directoire, Napoléon prend le pouvoir par le coup d’État du 18 Brumaire, le 9 novembre 1799 : c’est la fin de la Révolution."
         },
         {
-          speaker: 'Élève 2 (Conclusion)',
+          speaker: 'Oroseanu Kevin (Conclusion)',
           time: '~35 sec',
           text: "En conclusion, même si Napoléon met fin à la Révolution en 1799, ces dix années ont transformé la France pour toujours : la monarchie absolue et les privilèges ont disparu, remplacés par la souveraineté de la Nation, l’égalité devant la loi et les droits du citoyen."
         },
         {
-          speaker: 'Élève 2 (Fin)',
+          speaker: 'Oroseanu Kevin (Fin)',
           time: '~15 sec',
           text: "Voici nos sources tirées de notre manuel d’histoire et nos crédits. Merci beaucoup pour votre attention !"
         }
@@ -1962,6 +2001,20 @@
       const speakerNoteText = document.getElementById('speaker-note-text');
       const slideMenu = document.getElementById('slide-menu');
       const slideMenuGrid = document.getElementById('slide-menu-grid');
+      const slideSubtitle = document.getElementById('slide-subtitle');
+      const progressFill = document.getElementById('progress-fill');
+      const particlesCanvas = document.getElementById('particles');
+
+      // Each slide's section label lives in the toolbar instead of the slide header
+      slides.forEach((slide, index) => {
+        const eyebrow = slide.querySelector('.slide-body [class*="uppercase"][class*="tracking-wider"]');
+        if (eyebrow) {
+          slide.dataset.section = eyebrow.textContent.trim().replace(/^\s*[IVX]+\.\s*/, '');
+          eyebrow.classList.add('section-eyebrow');
+        } else if (index === 0) {
+          slide.dataset.section = 'Histoire • EsaBac';
+        }
+      });
 
       // Update active slide, scroll position & speaker notes
       function goToSlide(index) {
@@ -1978,6 +2031,8 @@
         });
 
         slideCounter.textContent = `${currentSlideIndex + 1} / ${totalSlides}`;
+        slideSubtitle.textContent = slides[currentSlideIndex].dataset.section || '';
+        progressFill.style.width = `${((currentSlideIndex + 1) / totalSlides) * 100}%`;
 
         const note = speakerNotes[currentSlideIndex];
         if (note) {
@@ -2033,11 +2088,6 @@
 
       document.getElementById('close-notes-btn').addEventListener('click', () => {
         document.body.classList.remove('notes-open');
-      });
-
-      document.getElementById('print-btn').addEventListener('click', () => {
-        slideMenu.classList.remove('open');
-        window.print();
       });
 
       document.getElementById('fullscreen-btn').addEventListener('click', () => {
@@ -2182,6 +2232,60 @@
           handleFileForSlot(activeSlot, file);
         }
       });
+
+      // Slow, discreet drifting particles behind the slide content
+      function initParticles() {
+        if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+        const ctx = particlesCanvas.getContext('2d');
+        if (!ctx) return;
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        let width = 0;
+        let height = 0;
+        let dots = [];
+
+        function resize() {
+          width = stage.clientWidth;
+          height = stage.clientHeight;
+          particlesCanvas.width = Math.max(1, Math.round(width * dpr));
+          particlesCanvas.height = Math.max(1, Math.round(height * dpr));
+          ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+          const count = Math.max(18, Math.min(72, Math.round((width * height) / 26000)));
+          dots = Array.from({ length: count }, () => ({
+            x: Math.random() * width,
+            y: Math.random() * height,
+            r: 0.8 + Math.random() * 1.5,
+            speed: 0.08 + Math.random() * 0.16,
+            alpha: 0.05 + Math.random() * 0.09,
+            phase: Math.random() * Math.PI * 2
+          }));
+        }
+
+        function tick() {
+          ctx.clearRect(0, 0, width, height);
+          const dark = document.documentElement.dataset.theme === 'dark';
+          dots.forEach((dot) => {
+            dot.y -= dot.speed;
+            dot.x += Math.sin((dot.phase += 0.006)) * 0.12;
+            if (dot.y < -6) {
+              dot.y = height + 6;
+              dot.x = Math.random() * width;
+            }
+            ctx.beginPath();
+            ctx.arc(dot.x, dot.y, dot.r, 0, Math.PI * 2);
+            ctx.fillStyle = dark
+              ? `rgba(244, 206, 106, ${dot.alpha})`
+              : `rgba(27, 42, 74, ${dot.alpha})`;
+            ctx.fill();
+          });
+          requestAnimationFrame(tick);
+        }
+
+        new ResizeObserver(resize).observe(stage);
+        resize();
+        tick();
+      }
+
+      initParticles();
 
       // Initial render
       goToSlide(0);
