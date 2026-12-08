@@ -193,6 +193,7 @@
 
     .slide-body .hist-card {
       padding: clamp(12px, 0.8cqw + 1.2cqh, 28px);
+      overflow-wrap: break-word;
       transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
     }
 
@@ -222,6 +223,21 @@
 
     .slide-body .timeline-list p + p {
       margin-top: clamp(3px, 0.6cqh, 8px);
+    }
+
+    /* Cover emblem labels stay compact so long words never spill out of their card */
+    .cover-emblem-grid > .hist-card {
+      min-width: 0;
+      padding: clamp(8px, 1.4cqh, 18px) clamp(6px, 0.9cqw, 14px);
+    }
+
+    .cover-emblem-grid > .hist-card > span {
+      max-width: 100%;
+      font-size: clamp(9px, 0.5cqw + 0.42cqh, 13px);
+      line-height: 1.15;
+      text-wrap: balance;
+      overflow-wrap: break-word;
+      hyphens: auto;
     }
 
     @media (max-height: 680px) and (min-width: 900px) {
@@ -621,7 +637,7 @@
             </p>
 
             <!-- Emblematic Key Icons Row -->
-            <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 sm:gap-3 pt-1 max-w-xl">
+            <div class="cover-emblem-grid grid grid-cols-2 sm:grid-cols-4 gap-2.5 sm:gap-3 pt-1 max-w-xl">
               <div class="hist-card p-2.5 sm:p-3 flex flex-col items-center text-center gap-1.5">
                 <div class="w-8 h-8 sm:w-9 sm:h-9 rounded-lg bg-[#1B2A4A]/10 text-[#1B2A4A] flex items-center justify-center">
                   <i data-lucide="crown" class="w-4 h-4 sm:w-5 sm:h-5"></i>
