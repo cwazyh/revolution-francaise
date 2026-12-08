@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Test des appareils — La Révolution française</title>
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #EEF1F7;
+      --panel: #FFFFFF;
+      --text: #1B2438;
+      --muted: #5F6B80;
+      --border: #DBE1EC;
+      --brand: #1B2A4A;
+      --brand-soft: #27344F;
+      --gold: #C59B27;
+      --btn-bg: #1B2A4A;
+      --btn-text: #FFFFFF;
+      --shadow: 0 8px 24px rgba(27, 42, 74, 0.08);
+    }
+
+    [data-theme="dark"] {
+      --bg: #0B1220;
+      --panel: #152036;
+      --text: #E8EDF6;
+      --muted: #9AA8BF;
+      --border: #2B3A55;
+      --brand: #E8EDF6;
+      --brand-soft: #1E2C46;
+      --gold: #F3D27A;
+      --btn-bg: #E8EDF6;
+      --btn-text: #101827;
+      --shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+      color-scheme: dark;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      -webkit-text-size-adjust: 100%;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      background: var(--panel);
+      border-bottom: 1px solid var(--border);
+      padding: 14px clamp(16px, 4vw, 48px);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    header h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.1rem, 2.4vw, 1.6rem);
+      margin: 0;
+      color: var(--brand);
+    }
+
+    header p {
+      margin: 3px 0 0;
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .header-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      min-height: 38px;
+      padding: 0 13px;
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      background: var(--panel);
+      color: var(--text);
+      font: 600 12px 'Plus Jakarta Sans', sans-serif;
+      cursor: pointer;
+      text-decoration: none;
+      transition: transform 0.15s ease, background 0.15s ease;
+    }
+
+    .btn:hover { background: var(--brand-soft); color: var(--btn-text); }
+    .btn.primary { background: var(--btn-bg); color: var(--btn-text); border-color: transparent; }
+    .btn.primary:hover { filter: brightness(1.12); }
+
+    main { max-width: 1320px; margin: 0 auto; padding: 28px clamp(16px, 4vw, 48px) 60px; }
+
+    .intro {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 20px 24px;
+      box-shadow: var(--shadow);
+      margin-bottom: 28px;
+    }
+
+    .intro h2 { margin: 0 0 8px; font-size: 16px; color: var(--brand); }
+    .intro p { margin: 0; font-size: 13px; line-height: 1.7; color: var(--muted); }
+    .intro strong { color: var(--text); }
+
+    .section-title {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin: 0 0 14px;
+    }
+
+    .section-title h2 { margin: 0; font-family: 'Playfair Display', serif; font-size: 20px; color: var(--brand); }
+    .section-title span { font-size: 12px; color: var(--muted); }
+
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(310px, 1fr)); gap: 18px; }
+
+    .card {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 14px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .card-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; }
+    .card-head h3 { margin: 0; font-size: 14px; color: var(--brand); }
+    .card-head p { margin: 3px 0 0; font-size: 11px; color: var(--muted); }
+    .dim {
+      flex-shrink: 0;
+      font-size: 10px;
+      font-weight: 700;
+      padding: 4px 7px;
+      border-radius: 7px;
+      background: var(--brand-soft);
+      color: var(--btn-text);
+    }
+
+    .preview {
+      position: relative;
+      width: 100%;
+      height: 230px;
+      background: #000000;
+      border-radius: 10px;
+      overflow: hidden;
+    }
+
+    .preview iframe {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      border: 0;
+      background: #000000;
+      transform-origin: center center;
+    }
+
+    .card-foot { display: flex; justify-content: flex-end; }
+
+    .custom { margin-top: 34px; }
+    .custom-panel {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 18px;
+      box-shadow: var(--shadow);
+    }
+    .custom-controls { display: flex; align-items: flex-end; gap: 12px; flex-wrap: wrap; margin-bottom: 16px; }
+    .field { display: flex; flex-direction: column; gap: 5px; }
+    .field label { font-size: 11px; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: 0.05em; }
+    .field input {
+      width: 110px;
+      min-height: 38px;
+      padding: 0 10px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: var(--bg);
+      color: var(--text);
+      font: 600 13px 'Plus Jakarta Sans', sans-serif;
+    }
+    .quick { display: flex; gap: 7px; flex-wrap: wrap; margin-left: auto; }
+    .quick button { font-size: 11px; padding: 0 10px; min-height: 34px; }
+    .custom-preview-wrap { max-width: 100%; }
+    .custom-preview-wrap .preview { height: min(56vw, 420px); }
+
+    footer { text-align: center; font-size: 11px; color: var(--muted); padding: 0 16px 30px; }
+
+    @media (max-width: 600px) {
+      .quick { margin-left: 0; }
+      .preview { height: 190px; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div>
+      <h1>Test des appareils</h1>
+      <p>La Révolution française (1789 – 1799) — aperçu sur chaque format d’écran</p>
+    </div>
+    <div class="header-actions">
+      <a class="btn" href="../">
+        <i data-lucide="arrow-left" class="w-4 h-4"></i> Présentation
+      </a>
+      <button id="theme-btn" class="btn" type="button" aria-label="Changer de thème">
+        <span id="theme-icon"><i data-lucide="sun" class="w-4 h-4"></i></span> Thème
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <div class="intro">
+      <h2>Comment lire ces aperçus</h2>
+      <p>Chaque fenêtre affiche la vraie présentation à la résolution de l’appareil indiqué. Le diaporama reste au format <strong>16:9</strong> et occupe tout l’espace disponible : <strong>les bandes noires correspondent aux parties d’écran qui n’existeraient pas</strong> sur cet appareil (écran plus large ou plus haut que le contenu). Cliquez sur <strong>Ouvrir en grand</strong> pour lancer une fenêtre réellement dimensionnée comme l’appareil choisi.</p>
+    </div>
+
+    <div class="section-title">
+      <h2>Formats courants</h2>
+      <span>Tableau de classe, ordinateur, tablette, téléphone</span>
+    </div>
+    <div id="preset-grid" class="grid"></div>
+
+    <section class="custom">
+      <div class="section-title">
+        <h2>Taille personnalisée</h2>
+        <span>Entrez une résolution pour simuler un écran précis</span>
+      </div>
+      <div class="custom-panel">
+        <div class="custom-controls">
+          <div class="field">
+            <label for="custom-w">Largeur (px)</label>
+            <input id="custom-w" type="number" min="320" max="4096" step="1" value="1280" />
+          </div>
+          <div class="field">
+            <label for="custom-h">Hauteur (px)</label>
+            <input id="custom-h" type="number" min="240" max="4096" step="1" value="720" />
+          </div>
+          <button id="apply-custom" class="btn primary" type="button">
+            <i data-lucide="refresh-cw" class="w-4 h-4"></i> Appliquer
+          </button>
+          <div class="quick">
+            <button class="btn" type="button" data-w="1920" data-h="1080">1920×1080</button>
+            <button class="btn" type="button" data-w="1024" data-h="768">1024×768</button>
+            <button class="btn" type="button" data-w="390" data-h="844">390×844</button>
+          </div>
+        </div>
+        <div class="custom-preview-wrap">
+          <div id="custom-preview" class="preview" data-w="1280" data-h="720">
+            <iframe id="custom-frame" src="../index.html" title="Aperçu personnalisé" loading="lazy"></iframe>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>Les aperçus sont des iframes de la présentation réelle — la navigation fonctionne normalement dans chaque fenêtre.</footer>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      if (window.lucide) lucide.createIcons();
+
+      const themeBtn = document.getElementById('theme-btn');
+      const themeIcon = document.getElementById('theme-icon');
+      const themeMedia = window.matchMedia('(prefers-color-scheme: dark)');
+      let storedTheme = null;
+      try { storedTheme = localStorage.getItem('rev_fr_theme'); } catch (err) {}
+      let userOverride = storedTheme === 'light' || storedTheme === 'dark';
+      let activeTheme = userOverride ? storedTheme : (themeMedia.matches ? 'dark' : 'light');
+
+      function applyTheme(value) {
+        document.documentElement.setAttribute('data-theme', value);
+        themeIcon.innerHTML = `<i data-lucide="${value === 'dark' ? 'sun' : 'moon'}" class="w-4 h-4"></i>`;
+        if (window.lucide) lucide.createIcons();
+      }
+
+      applyTheme(activeTheme);
+
+      themeBtn.addEventListener('click', () => {
+        activeTheme = activeTheme === 'dark' ? 'light' : 'dark';
+        userOverride = true;
+        try { localStorage.setItem('rev_fr_theme', activeTheme); } catch (err) {}
+        applyTheme(activeTheme);
+      });
+
+      if (themeMedia.addEventListener) {
+        themeMedia.addEventListener('change', (e) => {
+          if (userOverride) return;
+          activeTheme = e.matches ? 'dark' : 'light';
+          applyTheme(activeTheme);
+        });
+      }
+
+      const presets = [
+        { name: 'Tableau interactif 4K', detail: 'Écran géant de salle • 16:9', w: 3840, h: 2160, icon: 'presentation' },
+        { name: 'Ordinateur de bureau', detail: 'Grand écran • 16:9', w: 1920, h: 1080, icon: 'monitor' },
+        { name: 'Ordinateur portable', detail: 'Portable de classe • ~16:9', w: 1366, h: 768, icon: 'laptop' },
+        { name: 'Tablette paysage', detail: 'iPad • 4:3', w: 1024, h: 768, icon: 'tablet' },
+        { name: 'Tablette portrait', detail: 'iPad • 3:4', w: 768, h: 1024, icon: 'tablet' },
+        { name: 'Téléphone paysage', detail: 'Mobile • format large', w: 844, h: 390, icon: 'smartphone' },
+        { name: 'Téléphone portrait', detail: 'Mobile • format haut', w: 390, h: 844, icon: 'smartphone' }
+      ];
+
+      const grid = document.getElementById('preset-grid');
+
+      presets.forEach((p) => {
+        const card = document.createElement('article');
+        card.className = 'card';
+        card.innerHTML = `
+          <div class="card-head">
+            <div>
+              <h3><i data-lucide="${p.icon}" class="w-4 h-4"></i> ${p.name}</h3>
+              <p>${p.detail}</p>
+            </div>
+            <span class="dim">${p.w} × ${p.h}</span>
+          </div>
+          <div class="preview" data-w="${p.w}" data-h="${p.h}">
+            <iframe src="../index.html" title="${p.name}" loading="lazy"></iframe>
+          </div>
+          <div class="card-foot">
+            <button class="btn" type="button" data-open="1">Ouvrir en grand <i data-lucide="external-link" class="w-3.5 h-3.5"></i></button>
+          </div>
+        `;
+        card.querySelector('[data-open]').addEventListener('click', () => {
+          window.open('../index.html', '_blank', `width=${p.w},height=${p.h}`);
+        });
+        grid.appendChild(card);
+      });
+
+      if (window.lucide) lucide.createIcons();
+
+      function fitPreview(area) {
+        const w = Number(area.dataset.w);
+        const h = Number(area.dataset.h);
+        const frame = area.querySelector('iframe');
+        if (!w || !h || !frame) return;
+        const rect = area.getBoundingClientRect();
+        if (!rect.width || !rect.height) return;
+        const scale = Math.min(rect.width / w, rect.height / h);
+        frame.style.width = w + 'px';
+        frame.style.height = h + 'px';
+        frame.style.transform = `translate(-50%, -50%) scale(${scale})`;
+      }
+
+      const previews = () => document.querySelectorAll('.preview');
+
+      function fitAll() { previews().forEach(fitPreview); }
+
+      window.addEventListener('resize', fitAll);
+      if (window.ResizeObserver) {
+        const observer = new ResizeObserver(fitAll);
+        previews().forEach((area) => observer.observe(area));
+      }
+      fitAll();
+
+      const wInput = document.getElementById('custom-w');
+      const hInput = document.getElementById('custom-h');
+      const customPreview = document.getElementById('custom-preview');
+      const customFrame = document.getElementById('custom-frame');
+
+      function applyCustom(w, h) {
+        const width = Math.max(320, Math.min(4096, Math.round(w)));
+        const height = Math.max(240, Math.min(4096, Math.round(h)));
+        wInput.value = width;
+        hInput.value = height;
+        customPreview.dataset.w = width;
+        customPreview.dataset.h = height;
+        customFrame.style.width = width + 'px';
+        customFrame.style.height = height + 'px';
+        fitPreview(customPreview);
+      }
+
+      document.getElementById('apply-custom').addEventListener('click', () => {
+        applyCustom(Number(wInput.value) || 1280, Number(hInput.value) || 720);
+      });
+
+      document.querySelectorAll('.quick button').forEach((button) => {
+        button.addEventListener('click', () => {
+          applyCustom(Number(button.dataset.w), Number(button.dataset.h));
+        });
+      });
+
+      applyCustom(1280, 720);
+    });
+  </script>
+</body>
+</html>
