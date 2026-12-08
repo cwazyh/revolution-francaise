@@ -24,6 +24,8 @@
       --gold-soft: #FBF7EC;
       --ink: #1E2430;
       --muted: #5A6475;
+      --bar-h: 60px;
+      --notes-h: clamp(136px, 26dvh, 185px);
     }
 
     * {
@@ -36,7 +38,7 @@
       padding: 0;
       width: 100%;
       height: 100%;
-      background-color: #111622;
+      background-color: #000000;
       color: var(--ink);
       font-family: 'Plus Jakarta Sans', sans-serif;
       overflow: hidden;
@@ -47,58 +49,51 @@
       font-family: 'Playfair Display', serif;
     }
 
-    /* Fluid Typography & Adaptive Stage System */
+    /* Full-screen stage: 16:9 content centered, pitch-black beyond the edges */
     #viewport-wrapper {
-      width: 100%;
-      height: calc(100dvh - 60px);
+      width: 100vw;
+      height: calc(100dvh - var(--bar-h));
       display: flex;
       align-items: center;
       justify-content: center;
       position: relative;
       overflow: hidden;
-      padding: clamp(6px, 1.5vw, 16px);
-      transition: height 0.25s ease, padding 0.25s ease;
+      padding: 0;
+      background: #000000;
+      transition: height 0.25s ease;
     }
 
     body.notes-open #viewport-wrapper {
-      height: calc(100dvh - clamp(190px, 34dvh, 240px));
+      height: calc(100dvh - var(--bar-h) - var(--notes-h));
     }
 
     body.fullscreen-mode #viewport-wrapper {
       height: 100dvh;
-      padding: 0;
     }
 
-    /* Slide Stage: Fluid 16:9 on Desktop/Large Screens, Full-Flow Scrollable Card on Mobile/Small Iframes */
     #slide-stage {
-      width: 100%;
-      height: 100%;
-      max-width: 1440px;
-      max-height: 810px;
+      width: min(100vw, calc((100dvh - var(--bar-h)) * 16 / 9));
+      max-width: none;
+      max-height: calc(100dvh - var(--bar-h));
+      aspect-ratio: 16 / 9;
+      height: auto;
       background-color: var(--bg-canvas);
       position: relative;
       overflow: hidden;
-      border-radius: clamp(10px, 1.4vw, 18px);
-      box-shadow: 0 25px 60px -15px rgba(0, 0, 0, 0.55);
+      border-radius: 0;
+      box-shadow: none;
       display: flex;
       flex-direction: column;
     }
 
-    /* Enforce true 16:9 aspect ratio on roomy desktop viewports */
-    @media (min-width: 1024px) and (min-height: 620px) {
-      #slide-stage {
-        aspect-ratio: 16 / 9;
-        width: auto;
-        height: 100%;
-        max-width: calc((100dvh - 84px) * (16 / 9));
-      }
-      body.notes-open #slide-stage {
-        max-width: calc((100dvh - 235px) * (16 / 9));
-      }
-      body.fullscreen-mode #slide-stage {
-        max-width: calc(100dvh * (16 / 9));
-        border-radius: 0;
-      }
+    body.notes-open #slide-stage {
+      width: min(100vw, calc((100dvh - var(--bar-h) - var(--notes-h)) * 16 / 9));
+      max-height: calc(100dvh - var(--bar-h) - var(--notes-h));
+    }
+
+    body.fullscreen-mode #slide-stage {
+      width: min(100vw, calc(100dvh * 16 / 9));
+      max-height: 100dvh;
     }
 
     /* Subtle paper grain & tricolor top ribbon */
@@ -333,6 +328,80 @@
       background: rgba(27, 42, 74, 0.22);
       border-radius: 99px;
     }
+
+    /* Theme: device preference by default, toggleable from the toolbar */
+    [data-theme="dark"] {
+      --bg-canvas: #0F172A;
+      --ink: #E5E7EB;
+      --muted: #94A3B8;
+      --crimson: #FF7A8A;
+      --gold: #F4CE6A;
+      color-scheme: dark;
+    }
+
+    [data-theme="dark"] html,
+    [data-theme="dark"] body {
+      background: #000000 !important;
+      color: var(--ink);
+    }
+
+    [data-theme="dark"] #slide-stage,
+    [data-theme="dark"] .slide {
+      background-color: var(--bg-canvas) !important;
+    }
+
+    [data-theme="dark"] .hist-card {
+      background: #16213A !important;
+      border-color: #2B3A55 !important;
+    }
+
+    [data-theme="dark"] .slide footer {
+      background: #16213A !important;
+      border-color: #2B3A55 !important;
+    }
+
+    [data-theme="dark"] [class*="text-[#1B2A4A]"],
+    [data-theme="dark"] [class*="text-[#1E2430]"] { color: #F1F5F9 !important; }
+
+    [data-theme="dark"] [class*="text-[#334155]"],
+    [data-theme="dark"] [class*="text-[#475569]"],
+    [data-theme="dark"] [class*="text-[#4A5568]"],
+    [data-theme="dark"] [class*="text-[#5A6475]"] { color: #B8C2D4 !important; }
+
+    [data-theme="dark"] [class*="text-[#B8293D]"] { color: #FF7A8A !important; }
+    [data-theme="dark"] [class*="text-[#9A7512]"],
+    [data-theme="dark"] [class*="text-[#C59B27]"] { color: #F4CE6A !important; }
+
+    [data-theme="dark"] [class*="text-emerald-700"],
+    [data-theme="dark"] [class*="text-emerald-900"] { color: #6EE7B7 !important; }
+    [data-theme="dark"] [class*="text-blue-700"] { color: #93C5FD !important; }
+    [data-theme="dark"] [class*="text-slate-500"],
+    [data-theme="dark"] [class*="text-slate-700"],
+    [data-theme="dark"] [class*="text-slate-800"] { color: #CBD5E1 !important; }
+
+    [data-theme="dark"] [class*="bg-white"] { background-color: #16213A !important; }
+    [data-theme="dark"] [class*="bg-[#FAF8F5]"],
+    [data-theme="dark"] [class*="bg-[#FDF2F4]"],
+    [data-theme="dark"] [class*="bg-[#F8FAFC]"],
+    [data-theme="dark"] [class*="bg-[#FBF9F5]"],
+    [data-theme="dark"] [class*="bg-slate-50"],
+    [data-theme="dark"] [class*="bg-emerald-50"],
+    [data-theme="dark"] [class*="bg-blue-50"],
+    [data-theme="dark"] [class*="bg-slate-100"],
+    [data-theme="dark"] [class*="bg-slate-200"] { background-color: #1B2740 !important; }
+
+    [data-theme="dark"] [class*="bg-gradient-to-r from-white"] {
+      background-image: none !important;
+      background-color: #1B2740 !important;
+    }
+
+    [data-theme="dark"] .image-slot {
+      background: #131D31 !important;
+      border-color: #3A4761 !important;
+    }
+
+    [data-theme="dark"] [class*="border-[#E6E0D5]"],
+    [data-theme="dark"] [class*="border-[#B8293D]/30"] { border-color: #33415C !important; }
 
     /* Print / Export PDF Mode */
     @media print {
@@ -1723,6 +1792,16 @@
         <span class="hidden md:inline">orales (2 élèves)</span>
       </button>
 
+      <button id="theme-btn" type="button" class="px-2.5 sm:px-3 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-white text-xs font-semibold flex items-center gap-1.5 transition" title="Changer de thème (clair / sombre)" aria-label="Changer de thème">
+        <span id="theme-icon" class="shrink-0"><i data-lucide="sun" class="w-4 h-4"></i></span>
+        <span class="hidden md:inline">Thème</span>
+      </button>
+
+      <a href="devices/" class="px-2.5 sm:px-3 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-white text-xs font-semibold flex items-center gap-1.5 transition" title="Tester la présentation sur différents appareils" aria-label="Tester les appareils">
+        <i data-lucide="monitor-smartphone" class="w-4 h-4 shrink-0"></i>
+        <span class="hidden md:inline">Appareils</span>
+      </a>
+
       <button id="print-btn" type="button" class="px-2.5 sm:px-3 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-white text-xs font-semibold flex items-center gap-1.5 transition" title="Exporter en PDF / Imprimer" aria-label="Exporter en PDF">
         <i data-lucide="printer" class="w-4 h-4 shrink-0"></i>
         <span class="hidden md:inline">PDF</span>
@@ -1740,6 +1819,37 @@
       // Initialize Lucide icons
       if (window.lucide) {
         lucide.createIcons();
+      }
+
+      const themeBtn = document.getElementById('theme-btn');
+      const themeIcon = document.getElementById('theme-icon');
+      const themeMedia = window.matchMedia('(prefers-color-scheme: dark)');
+      let storedTheme = null;
+      try { storedTheme = localStorage.getItem('rev_fr_theme'); } catch (err) {}
+      let userOverride = storedTheme === 'light' || storedTheme === 'dark';
+      let activeTheme = userOverride ? storedTheme : (themeMedia.matches ? 'dark' : 'light');
+
+      function applyTheme(value) {
+        document.documentElement.setAttribute('data-theme', value);
+        themeIcon.innerHTML = `<i data-lucide="${value === 'dark' ? 'sun' : 'moon'}" class="w-4 h-4"></i>`;
+        if (window.lucide) lucide.createIcons();
+      }
+
+      applyTheme(activeTheme);
+
+      themeBtn.addEventListener('click', () => {
+        activeTheme = activeTheme === 'dark' ? 'light' : 'dark';
+        userOverride = true;
+        try { localStorage.setItem('rev_fr_theme', activeTheme); } catch (err) {}
+        applyTheme(activeTheme);
+      });
+
+      if (themeMedia.addEventListener) {
+        themeMedia.addEventListener('change', (e) => {
+          if (userOverride) return;
+          activeTheme = e.matches ? 'dark' : 'light';
+          applyTheme(activeTheme);
+        });
       }
 
       const slides = Array.from(document.querySelectorAll('.slide'));
