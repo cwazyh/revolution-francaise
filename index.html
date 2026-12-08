@@ -293,6 +293,12 @@
       box-shadow: 0 22px 50px -14px rgba(15, 23, 42, 0.52), 0 4px 14px rgba(15, 23, 42, 0.12);
     }
 
+    /* Tall document scans stay inside the slide so desktop layouts never scroll */
+    .image-slot.doc-slot-compact img.doc-image {
+      max-width: min(100%, 88%);
+      max-height: 58cqh;
+    }
+
     @keyframes imageReveal {
       from {
         opacity: 0;
@@ -1090,7 +1096,7 @@
             <!-- LEFT: Prominent Upload Frame for Doc. 5 -->
             <div class="lg:col-span-6 flex flex-col gap-2">
               <div class="image-slot flex-1" data-slot-id="doc5-marche-femmes">
-                <img class="doc-image" src="images/doc5-marche-femmes.jpg" alt="La marche des femmes à Versailles, 5 octobre 1789 — gravure en couleurs" />
+                <img class="doc-image" src="images/doc5-marche-femmes.png" alt="La marche des femmes à Versailles, 5 octobre 1789 — Doc. 5" />
               </div>
               <div class="text-[11px] text-[#5A6475] flex flex-wrap items-center justify-between gap-2 px-1">
                 <span><strong>Nature :</strong> Gravure populaire anonyme en couleurs</span>
@@ -1310,7 +1316,7 @@
 
             <!-- Right 5 Cols: Image Slot -->
             <div class="lg:col-span-5 flex flex-col gap-3">
-              <div class="image-slot flex-1" data-slot-id="slide7-republique">
+              <div class="image-slot doc-slot-compact flex-1" data-slot-id="slide7-republique">
                 <img class="doc-image" src="images/proclamation-republique.webp" alt="Unité et indivisibilité de la République — affiche révolutionnaire" />
               </div>
               <div class="hist-card p-3 text-center bg-[#FDF2F4] border-[#B8293D]/20">
@@ -1489,7 +1495,7 @@
           <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 my-auto items-stretch">
             <!-- LEFT: Prominent Upload Frame for Doc. 19 -->
             <div class="lg:col-span-5 flex flex-col gap-2">
-              <div class="image-slot flex-1" data-slot-id="doc19-napoleon-arcole">
+              <div class="image-slot doc-slot-compact flex-1" data-slot-id="doc19-napoleon-arcole">
                 <img class="doc-image" src="images/napoleon-arcole.jpg" alt="Napoléon victorieux au pont d’Arcole — Antoine-Jean Gros, 1796" />
               </div>
               <div class="text-[11px] text-[#5A6475] flex flex-wrap items-center justify-between gap-2 px-1">
@@ -2185,7 +2191,9 @@
   </script>
   <!-- Fullscreen document image viewer -->
   <div id="lightbox" class="lightbox" role="dialog" aria-modal="true" aria-label="Image agrandie" aria-hidden="true">
-    <button id="lightbox-close" class="lightbox-close" type="button" aria-label="Fermer l’image agrandie">&times;</button>
+    <button id="lightbox-close" class="lightbox-close" type="button" aria-label="Fermer l’image agrandie">
+      <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+    </button>
     <img id="lightbox-img" alt="" />
   </div>
 
