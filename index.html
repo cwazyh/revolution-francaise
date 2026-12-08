@@ -339,7 +339,7 @@
     /* Bottom toolbar: controls and section subtitle on one line */
     #control-bar {
       height: var(--bar-h);
-      padding: 6px clamp(24px, 4.2vw, 72px) calc(6px + env(safe-area-inset-bottom, 0px));
+      padding: 6px clamp(20px, 3.6vw, 64px) calc(6px + env(safe-area-inset-bottom, 0px));
       background: #182032;
       border-top: 1px solid rgba(255, 255, 255, 0.1);
       color: #F8FAFC;
@@ -1878,17 +1878,17 @@
     <div id="progress-track"><div id="progress-fill"></div></div>
     <div id="toolbar-row">
       <div class="toolbar-nav flex items-center gap-1.5 sm:gap-2">
-        <button id="prev-btn" type="button" class="px-2.5 sm:px-3 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-white text-xs font-semibold flex items-center gap-1.5 transition" aria-label="Diapositive précédente">
+        <button id="prev-btn" type="button" class="px-3 sm:px-4 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-white text-xs font-semibold flex items-center justify-center gap-1.5 transition" aria-label="Diapositive précédente">
           <i data-lucide="chevron-left" class="w-4 h-4 shrink-0"></i>
           <span class="hidden sm:inline">Précédent</span>
         </button>
 
-        <button id="overview-btn" type="button" class="px-3 sm:px-3.5 py-2 rounded-xl bg-[#27344F] hover:bg-[#334466] text-white text-xs font-bold flex items-center gap-1.5 sm:gap-2 border border-white/10 transition" aria-label="Plan des diapositives">
+        <button id="overview-btn" type="button" class="px-3.5 sm:px-4 py-2 rounded-xl bg-[#27344F] hover:bg-[#334466] text-white text-xs font-bold flex items-center justify-center gap-1.5 sm:gap-2 border border-white/10 transition" aria-label="Plan des diapositives">
           <i data-lucide="layout-grid" class="w-4 h-4 text-[#C59B27] shrink-0"></i>
           <span id="slide-counter">1 / 12</span>
         </button>
 
-        <button id="next-btn" type="button" class="px-2.5 sm:px-3 py-2 rounded-xl bg-[#B8293D] hover:bg-[#9E2133] text-white text-xs font-semibold flex items-center gap-1.5 transition" aria-label="Diapositive suivante">
+        <button id="next-btn" type="button" class="px-3 sm:px-4 py-2 rounded-xl bg-[#B8293D] hover:bg-[#9E2133] text-white text-xs font-semibold flex items-center justify-center gap-1.5 transition" aria-label="Diapositive suivante">
           <span class="hidden sm:inline">Suivant</span>
           <i data-lucide="chevron-right" class="w-4 h-4 shrink-0"></i>
         </button>
@@ -1897,17 +1897,17 @@
       <div id="slide-subtitle" aria-live="polite"></div>
 
       <div class="toolbar-actions flex items-center gap-1.5 sm:gap-2">
-        <button id="notes-toggle-btn" type="button" class="px-2.5 sm:px-3.5 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-white text-xs font-semibold flex items-center gap-1.5 transition" aria-label="Notes orales">
+        <button id="notes-toggle-btn" type="button" class="px-3 sm:px-4 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-white text-xs font-semibold flex items-center justify-center gap-1.5 transition" aria-label="Notes orales">
           <i data-lucide="mic" class="w-4 h-4 text-[#F3D27A] shrink-0"></i>
           <span>Notes</span>
         </button>
 
-        <button id="theme-btn" type="button" class="px-2.5 sm:px-3 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-white text-xs font-semibold flex items-center gap-1.5 transition" title="Changer de thème (clair / sombre)" aria-label="Changer de thème">
+        <button id="theme-btn" type="button" class="px-3 sm:px-4 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-white text-xs font-semibold flex items-center justify-center gap-1.5 transition" title="Changer de thème (clair / sombre)" aria-label="Changer de thème">
           <span id="theme-icon" class="shrink-0"><i data-lucide="sun" class="w-4 h-4"></i></span>
           <span>Thème</span>
         </button>
 
-        <button id="fullscreen-btn" type="button" class="px-2.5 sm:px-3 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-white text-xs font-semibold flex items-center gap-1.5 transition" title="Plein écran" aria-label="Plein écran">
+        <button id="fullscreen-btn" type="button" class="px-3 sm:px-4 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-white text-xs font-semibold flex items-center justify-center gap-1.5 transition" title="Plein écran" aria-label="Plein écran">
           <i data-lucide="maximize-2" class="w-4 h-4 shrink-0"></i>
           <span>Plein écran</span>
         </button>
