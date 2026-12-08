@@ -1,8 +1,10 @@
 <!DOCTYPE html>
-<html lang="fr">
+<html lang="fr" translate="no" class="notranslate">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta http-equiv="Content-Language" content="fr" />
+  <meta name="google" content="notranslate" />
   <title>La Révolution française (1789 – 1799) — Présentation Histoire</title>
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
@@ -24,7 +26,7 @@
       --gold-soft: #FBF7EC;
       --ink: #1E2430;
       --muted: #5A6475;
-      --bar-h: 84px;
+      --bar-h: 68px;
       --notes-h: clamp(136px, 26dvh, 185px);
     }
 
@@ -135,11 +137,11 @@
     .slide-body {
       flex: 1 1 auto;
       min-height: 0;
-      padding: clamp(12px, 3cqh, 36px) clamp(16px, 3.6cqw, 60px);
+      padding: clamp(18px, 4cqh, 46px) clamp(24px, 4.2cqw, 72px);
       display: flex;
       flex-direction: column;
       justify-content: flex-start;
-      gap: clamp(10px, 2cqh, 24px);
+      gap: clamp(12px, 2.4cqh, 28px);
     }
 
     .slide-body > [class*="my-auto"] {
@@ -184,6 +186,16 @@
       transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
     }
 
+    .slide-body .hist-card.justify-between {
+      justify-content: center;
+      gap: clamp(10px, 1.6cqh, 22px);
+    }
+
+    .slide-body .hist-card.justify-between > ul + .mt-3,
+    .slide-body .hist-card.justify-between > .mt-3 {
+      margin-top: 0;
+    }
+
     .slide-body .hist-card:hover {
       transform: translateY(-3px);
       box-shadow: 0 14px 34px rgba(27, 42, 74, 0.12);
@@ -191,6 +203,16 @@
     }
 
     .slide-body .grid { gap: clamp(10px, 0.5cqw + 0.9cqh, 24px); }
+
+    .slide-body .timeline-list {
+      display: flex;
+      flex-direction: column;
+      gap: clamp(12px, 2.2cqh, 28px);
+    }
+
+    .slide-body .timeline-list p + p {
+      margin-top: clamp(3px, 0.6cqh, 8px);
+    }
 
     @media (max-height: 680px) and (min-width: 900px) {
       .slide-body { gap: 6px; }
@@ -304,7 +326,7 @@
       box-shadow: 0 4px 14px rgba(27, 42, 74, 0.04);
     }
 
-    /* Bottom toolbar: controls row + centered section subtitle */
+    /* Bottom toolbar: controls and section subtitle on one line */
     #control-bar {
       height: var(--bar-h);
       padding: 6px clamp(10px, 2vw, 24px) calc(6px + env(safe-area-inset-bottom, 0px));
@@ -312,10 +334,8 @@
       border-top: 1px solid rgba(255, 255, 255, 0.1);
       color: #F8FAFC;
       display: flex;
-      flex-direction: column;
       align-items: center;
       justify-content: center;
-      gap: 3px;
       position: fixed;
       bottom: 0;
       left: 0;
@@ -325,11 +345,14 @@
 
     #toolbar-row {
       width: 100%;
-      display: flex;
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
       align-items: center;
-      justify-content: space-between;
-      gap: 8px;
+      gap: clamp(8px, 1.4vw, 24px);
     }
+
+    #toolbar-row > div:nth-child(1) { justify-self: start; }
+    #toolbar-row > div:nth-child(2) { justify-self: end; }
 
     #control-bar button {
       min-height: 38px;
@@ -337,9 +360,11 @@
     }
 
     #slide-subtitle {
-      width: 100%;
+      justify-self: center;
+      min-width: 0;
+      max-width: min(46vw, 680px);
       text-align: center;
-      font-size: clamp(10px, 0.75vw, 13px);
+      font-size: clamp(9px, 0.72vw, 12px);
       font-weight: 600;
       letter-spacing: 0.09em;
       text-transform: uppercase;
@@ -347,6 +372,10 @@
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
+    }
+
+    @media (max-width: 720px) {
+      #slide-subtitle { font-size: 9px; letter-spacing: 0.04em; }
     }
 
     #progress-track {
@@ -581,7 +610,7 @@
             </p>
 
             <!-- Emblematic Key Icons Row -->
-            <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 sm:gap-3 pt-1 max-w-xl">
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 sm:gap-3 pt-1 max-w-xl mx-auto">
               <div class="hist-card p-2.5 sm:p-3 flex flex-col items-center text-center gap-1.5">
                 <div class="w-8 h-8 sm:w-9 sm:h-9 rounded-lg bg-[#1B2A4A]/10 text-[#1B2A4A] flex items-center justify-center">
                   <i data-lucide="crown" class="w-4 h-4 sm:w-5 sm:h-5"></i>
@@ -643,7 +672,7 @@
                 </div>
               </div>
 
-              <div class="space-y-3 my-auto">
+              <div class="timeline-list my-auto">
                 <div class="flex items-start gap-3">
                   <div class="px-2.5 py-1 rounded bg-[#B8293D] text-xs font-bold shrink-0 mt-0.5">1789</div>
                   <div>
@@ -1866,8 +1895,9 @@
           <span>Plein écran</span>
         </button>
       </div>
+
+      <div id="slide-subtitle" aria-live="polite"></div>
     </div>
-    <div id="slide-subtitle" aria-live="polite"></div>
   </nav>
 
   <script>
