@@ -171,11 +171,6 @@
       gap: clamp(8px, 1.4cqh, 18px);
     }
 
-    .doc-caption {
-      font-size: clamp(9px, 0.6cqw + 0.4cqh, 12px);
-      line-height: 1.35;
-      color: var(--muted);
-    }
 
     .slide-title-fluid {
       font-size: clamp(1.2rem, 1.8cqw + 1.3cqh, 2.5rem);
@@ -565,12 +560,6 @@
         display: none !important;
       }
       .image-slot { overflow: visible !important; }
-      .doc-caption {
-        display: block !important;
-        color: #1B2A4A !important;
-        font-size: 11px !important;
-        margin-top: 6px !important;
-      }
       #viewport-wrapper {
         display: block !important;
         height: auto !important;
@@ -922,22 +911,20 @@
             </div>
 
             <div class="lg:col-span-5 flex flex-col gap-3">
-              <div class="image-slot flex-1 p-3 has-image" data-slot-id="slide3-etats" data-default-src="https://thumb.wikimedia.org/wikipedia/commons/thumb/8/87/Serment_du_Jeu_de_Paume_-_Jacques-Louis_David.jpg/1280px-Serment_du_Jeu_de_Paume_-_Jacques-Louis_David.jpg" data-default-caption="Jacques-Louis David, Serment du Jeu de paume (1791, esquisse) · Wikimedia Commons, domaine public">
+              <div class="image-slot flex-1 p-3" data-slot-id="slide3-etats">
                 <button class="remove-img-btn" type="button">
                   <i data-lucide="trash-2" class="w-3 h-3"></i> Retirer
                 </button>
-                <div class="placeholder-content flex flex-col items-center gap-1.5 text-[#5A6475]" style="display: none;">
+                <div class="placeholder-content flex flex-col items-center gap-1.5 text-[#5A6475]">
                   <i data-lucide="image-plus" class="w-6 h-6 text-[#1B2A4A]"></i>
                   <p class="text-xs font-bold text-[#1B2A4A]">Image : Serment du Jeu de paume</p>
                   <p class="text-[11px]">Cliquez pour importer une illustration</p>
                 </div>
-                <img class="uploaded-img" alt="Serment du Jeu de paume, Jacques-Louis David" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/8/87/Serment_du_Jeu_de_Paume_-_Jacques-Louis_David.jpg/1280px-Serment_du_Jeu_de_Paume_-_Jacques-Louis_David.jpg">
                 <div class="slot-overlay">
                   <i data-lucide="refresh-cw" class="w-5 h-5"></i>
                   <span>Changer l’image</span>
                 </div>
               </div>
-              <p class="doc-caption">Jacques-Louis David, <em>Serment du Jeu de paume</em> (1791, esquisse) · Wikimedia Commons, domaine public</p>
               <div class="hist-card p-3.5 bg-[#1B2A4A] text-white">
                 <div class="flex items-center gap-2 text-[#F3D27A] font-bold text-xs uppercase tracking-wide mb-1.5">
                   <i data-lucide="check-circle-2" class="w-4 h-4 shrink-0"></i> Tournant décisif : 9 juillet 1789
@@ -1037,24 +1024,22 @@
 
             <!-- Right 5 Cols: Image Slot + Key Quote -->
             <div class="lg:col-span-5 flex flex-col gap-3">
-              <div class="image-slot flex-1 p-4 has-image" data-slot-id="slide4-ete1789" data-default-src="https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b0/Prise_de_la_Bastille_clean.jpg/1280px-Prise_de_la_Bastille_clean.jpg" data-default-caption="Prise de la Bastille, 14 juillet 1789 · gravure anonyme, Wikimedia Commons, domaine public">
+              <div class="image-slot flex-1 p-4" data-slot-id="slide4-ete1789">
                 <button class="remove-img-btn" type="button">
                   <i data-lucide="trash-2" class="w-3 h-3"></i> Retirer
                 </button>
-                <div class="placeholder-content flex flex-col items-center gap-2 text-[#5A6475]" style="display: none;">
+                <div class="placeholder-content flex flex-col items-center gap-2 text-[#5A6475]">
                   <div class="w-10 h-10 rounded-full bg-white shadow-sm flex items-center justify-center text-[#B8293D]">
                     <i data-lucide="image-plus" class="w-5 h-5"></i>
                   </div>
                   <p class="text-xs font-bold text-[#1B2A4A]">Ajouter une image (Bastille / DDHC)</p>
                   <p class="text-[11px] max-w-[220px]">Ex. : Prise de la Bastille, Carte de la Grande Peur (p. 18) ou DDHC</p>
                 </div>
-                <img class="uploaded-img" alt="Prise de la Bastille, 14 juillet 1789" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b0/Prise_de_la_Bastille_clean.jpg/1280px-Prise_de_la_Bastille_clean.jpg">
                 <div class="slot-overlay">
                   <i data-lucide="refresh-cw" class="w-5 h-5"></i>
                   <span>Changer l’image</span>
                 </div>
               </div>
-              <p class="doc-caption">Prise de la Bastille, 14 juillet 1789 · gravure anonyme, Wikimedia Commons, domaine public</p>
 
               <div class="hist-card p-3.5 bg-[#1B2A4A] text-white">
                 <p class="font-serif-title italic text-sm text-[#F3D27A]">
@@ -1092,11 +1077,11 @@
           <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 my-auto items-stretch">
             <!-- LEFT: Prominent Upload Frame for Doc. 5 -->
             <div class="lg:col-span-6 flex flex-col gap-2">
-              <div class="image-slot flex-1 min-h-[220px] lg:min-h-[380px] p-4 sm:p-5 border-2 border-[#B8293D]/50 has-image" data-slot-id="doc5-marche-femmes" data-default-src="https://thumb.wikimedia.org/wikipedia/commons/thumb/2/27/Marche_des_femmes_sur_Versailles_5_et_6_oct_1789.jpg/1280px-Marche_des_femmes_sur_Versailles_5_et_6_oct_1789.jpg" data-default-caption="Gravure anonyme en couleurs, XVIIIe siècle, Musée Carnavalet · Wikimedia Commons, domaine public">
+              <div class="image-slot flex-1 min-h-[220px] lg:min-h-[380px] p-4 sm:p-5 border-2 border-[#B8293D]/50" data-slot-id="doc5-marche-femmes">
                 <button class="remove-img-btn" type="button">
                   <i data-lucide="trash-2" class="w-3 h-3"></i> Retirer
                 </button>
-                <div class="placeholder-content flex flex-col items-center gap-2.5 text-[#5A6475]"> style="display: none;"
+                <div class="placeholder-content flex flex-col items-center gap-2.5 text-[#5A6475]">
                   <div class="w-12 h-12 rounded-2xl bg-[#B8293D]/10 text-[#B8293D] flex items-center justify-center">
                     <i data-lucide="upload-cloud" class="w-6 h-6"></i>
                   </div>
@@ -1112,14 +1097,15 @@
                     </p>
                   </div>
                 </div>
-                
-                <img class="uploaded-img" alt="La marche des femmes à Versailles, 5 octobre 1789" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/2/27/Marche_des_femmes_sur_Versailles_5_et_6_oct_1789.jpg/1280px-Marche_des_femmes_sur_Versailles_5_et_6_oct_1789.jpg">
                 <div class="slot-overlay">
                   <i data-lucide="refresh-cw" class="w-6 h-6"></i>
                   <span>Remplacer la photo du Doc. 5</span>
                 </div>
               </div>
-              <p class="doc-caption">Gravure anonyme en couleurs, XVIIIe siècle, Musée Carnavalet · Wikimedia Commons, domaine public</p>
+              <div class="text-[11px] text-[#5A6475] flex flex-wrap items-center justify-between gap-2 px-1">
+                <span><strong>Nature :</strong> Gravure populaire anonyme en couleurs</span>
+                <span><strong>Lieu :</strong> De Paris vers Versailles</span>
+              </div>
             </div>
 
             <!-- RIGHT: Structured Analysis -->
@@ -1557,11 +1543,11 @@
           <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 my-auto items-stretch">
             <!-- LEFT: Prominent Upload Frame for Doc. 19 -->
             <div class="lg:col-span-5 flex flex-col gap-2">
-              <div class="image-slot flex-1 min-h-[220px] lg:min-h-[380px] p-4 sm:p-5 border-2 border-[#1B2A4A]/50 has-image" data-slot-id="doc19-napoleon-arcole" data-default-src="https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9d/Antoine-Jean_Gros_-_Bonaparte_au_pont_d%27Arcole%281796%29.jpg/1280px-Antoine-Jean_Gros_-_Bonaparte_au_pont_d%27Arcole%281796%29.jpg" data-default-caption="Antoine-Jean Gros, Bonaparte au pont d’Arcole, 1796 · Wikimedia Commons, domaine public">
+              <div class="image-slot flex-1 min-h-[220px] lg:min-h-[380px] p-4 sm:p-5 border-2 border-[#1B2A4A]/50" data-slot-id="doc19-napoleon-arcole">
                 <button class="remove-img-btn" type="button">
                   <i data-lucide="trash-2" class="w-3 h-3"></i> Retirer
                 </button>
-                <div class="placeholder-content flex flex-col items-center gap-2.5 text-[#5A6475]"> style="display: none;"
+                <div class="placeholder-content flex flex-col items-center gap-2.5 text-[#5A6475]">
                   <div class="w-12 h-12 rounded-2xl bg-[#1B2A4A]/10 text-[#1B2A4A] flex items-center justify-center">
                     <i data-lucide="upload-cloud" class="w-6 h-6"></i>
                   </div>
@@ -1577,14 +1563,15 @@
                     </p>
                   </div>
                 </div>
-                
-                <img class="uploaded-img" alt="Bonaparte au pont d’Arcole par Antoine-Jean Gros, 1796" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9d/Antoine-Jean_Gros_-_Bonaparte_au_pont_d%27Arcole%281796%29.jpg/1280px-Antoine-Jean_Gros_-_Bonaparte_au_pont_d%27Arcole%281796%29.jpg">
                 <div class="slot-overlay">
                   <i data-lucide="refresh-cw" class="w-6 h-6"></i>
                   <span>Remplacer la photo du Doc. 19</span>
                 </div>
               </div>
-              <p class="doc-caption">Antoine-Jean Gros, <em>Bonaparte au pont d’Arcole</em>, 1796 · Wikimedia Commons, domaine public</p>
+              <div class="text-[11px] text-[#5A6475] flex flex-wrap items-center justify-between gap-2 px-1">
+                <span><strong>Peintre :</strong> Antoine-Jean Gros (1796)</span>
+                <span><strong>Contexte :</strong> Campagne d’Italie</span>
+              </div>
             </div>
 
             <!-- RIGHT: Complete Analysis -->
@@ -2184,11 +2171,7 @@
       const fileInput = document.getElementById('global-image-input');
       let activeSlot = null;
 
-      function slotCaption(slot) {
-        return slot.parentElement ? slot.parentElement.querySelector('.doc-caption') : null;
-      }
-
-      function applyImageToSlot(slot, dataUrl, custom = true) {
+      function applyImageToSlot(slot, dataUrl) {
         let img = slot.querySelector('img.uploaded-img');
         const placeholder = slot.querySelector('.placeholder-content');
         if (!img) {
@@ -2200,25 +2183,15 @@
         img.src = dataUrl;
         if (placeholder) placeholder.style.display = 'none';
         slot.classList.add('has-image');
-        const caption = slotCaption(slot);
-        if (custom && caption && slot.dataset.defaultCaption) {
-          caption.textContent = 'Photo personnelle importée par l’élève.';
-        }
       }
 
       function clearSlotImage(slot) {
         const slotId = slot.dataset.slotId;
         const img = slot.querySelector('img.uploaded-img');
         const placeholder = slot.querySelector('.placeholder-content');
-        if (slot.dataset.defaultSrc) {
-          if (img) img.src = slot.dataset.defaultSrc;
-          const caption = slotCaption(slot);
-          if (caption && slot.dataset.defaultCaption) caption.textContent = slot.dataset.defaultCaption;
-        } else {
-          if (img) img.remove();
-          if (placeholder) placeholder.style.display = 'flex';
-          slot.classList.remove('has-image');
-        }
+        if (img) img.remove();
+        if (placeholder) placeholder.style.display = 'flex';
+        slot.classList.remove('has-image');
         try {
           localStorage.removeItem(`rev_fr_img_${slotId}`);
         } catch (err) {}
