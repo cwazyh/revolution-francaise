@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 720" width="1000" height="720" role="img" aria-label="Doc. 2 — Les causes de la Révolution française">
+  <rect width="1000" height="720" fill="#F2F0D9"/>
+  <rect x="10" y="10" width="980" height="700" fill="none" stroke="#FFFFFF" stroke-width="6"/>
+
+  <path d="M0 46 H128 V150 L96 124 H0 Z" fill="#C13352"/>
+  <text x="64" y="112" font-family="'Trebuchet MS', Verdana, sans-serif" font-size="32" font-weight="700" fill="#FFFFFF" text-anchor="middle">DOC. 2</text>
+
+  <text x="158" y="112" font-family="'Trebuchet MS', Verdana, sans-serif" font-size="36" font-weight="700" fill="#C13352">Les causes de la Révolution française</text>
+
+  <rect x="20" y="150" width="460" height="300" fill="#FFFFFF" stroke="#8E44AD" stroke-width="4"/>
+  <text x="44" y="204" font-family="'Trebuchet MS', Verdana, sans-serif" font-size="26" font-weight="700" fill="#111111">Causes lointaines (XVIII<tspan font-size="16" dy="-7">e</tspan><tspan dy="7"> s.)</tspan></text>
+  <g font-family="'Trebuchet MS', Verdana, sans-serif" font-size="23" fill="#111111">
+    <text x="44" y="270">• Tensions sociales dues à</text>
+    <text x="66" y="302">la société d’ordres</text>
+    <text x="44" y="362">• Déficit budgétaire de l’État</text>
+    <text x="44" y="410">• Réformes bloquées par</text>
+    <text x="66" y="442">les privilégiés</text>
+  </g>
+
+  <rect x="520" y="150" width="460" height="300" fill="#FFFFFF" stroke="#2E86C1" stroke-width="4"/>
+  <text x="544" y="204" font-family="'Trebuchet MS', Verdana, sans-serif" font-size="22" font-weight="700" fill="#111111">Causes immédiates (années 1770-1780)</text>
+  <g font-family="'Trebuchet MS', Verdana, sans-serif" font-size="23" fill="#111111">
+    <text x="544" y="270">• Mauvaises récoltes et émeutes</text>
+    <text x="566" y="302">de la faim</text>
+    <text x="544" y="362">• Révolution américaine</text>
+    <text x="544" y="410">• Faiblesse du roi et crise</text>
+    <text x="566" y="442">politique</text>
+  </g>
+
+  <g fill="none" stroke="#D6246E" stroke-width="6" stroke-dasharray="10 10" stroke-linecap="round">
+    <path d="M250 450 V505 H500"/>
+    <path d="M750 450 V505 H500"/>
+    <path d="M500 505 V600"/>
+  </g>
+  <path d="M470 596 H530 L500 634 Z" fill="#D6246E"/>
+
+  <rect x="20" y="620" width="960" height="86" fill="#FCEFE0" stroke="#E8A33D" stroke-width="3"/>
+  <text x="500" y="676" font-family="'Trebuchet MS', Verdana, sans-serif" font-size="30" font-weight="700" fill="#111111" text-anchor="middle">Convocation des états généraux</text>
+</svg>
