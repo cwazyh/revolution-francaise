@@ -74,6 +74,10 @@
       max-height: none;
       container-type: size;
       background-color: var(--bg-canvas);
+      background-image: linear-gradient(90deg, #1B2A4A 0 33.33%, #FFFFFF 33.33% 66.66%, #B8293D 66.66% 100%);
+      background-size: 100% 5px;
+      background-repeat: no-repeat;
+      background-position: top left;
       position: relative;
       overflow: hidden;
       border-radius: 0;
@@ -117,6 +121,17 @@
       100% { transform: translateX(100%); }
     }
 
+    /* Ribbon lives on the stage so it never moves with the slide content */
+    #stage-ribbon {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 6;
+      pointer-events: none;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.25);
+    }
+
     .slide {
       display: none;
       width: 100%;
@@ -127,6 +142,7 @@
       z-index: 1;
       overflow-y: auto;
       overflow-x: hidden;
+      overscroll-behavior-y: contain;
       -webkit-overflow-scrolling: touch;
       animation: fadeSlide 0.25s ease-out;
     }
@@ -423,7 +439,7 @@
     #toolbar-row {
       width: 100%;
       display: grid;
-      grid-template-columns: 1fr auto 1fr;
+      grid-template-columns: auto minmax(0, 1fr) auto;
       align-items: center;
       gap: clamp(8px, 1.4vw, 24px);
     }
@@ -437,9 +453,10 @@
     }
 
     #slide-subtitle {
-      justify-self: center;
+      justify-self: stretch;
       min-width: 0;
       max-width: min(46vw, 680px);
+      margin: 0 auto;
       text-align: center;
       font-size: clamp(9px, 0.72vw, 12px);
       font-weight: 600;
@@ -632,6 +649,13 @@
         padding: 0 !important;
         overflow: visible !important;
       }
+      #stage-ribbon { display: none !important; }
+      .slide::before {
+        content: '';
+        display: block;
+        flex: 0 0 5px;
+        background: linear-gradient(90deg, #1B2A4A 0 33.33%, #FFFFFF 33.33% 66.66%, #B8293D 66.66% 100%);
+      }
       #slide-stage {
         width: 1280px !important;
         max-width: 1280px !important;
@@ -656,17 +680,16 @@
 </head>
 <body>
 
-  <!-- Hidden file input used by all interactive image placeholders -->
   <!-- Main Viewport Wrapper -->
   <div id="viewport-wrapper">
     <div id="slide-stage">
+      <div class="tricolor-bar" id="stage-ribbon"></div>
       <canvas id="particles" aria-hidden="true"></canvas>
 
       <!-- =========================================================
            SLIDE 1 : TITRE (EXTRA 1)
       ========================================================== -->
       <section class="slide active" data-slide="1" data-speaker="Deliu Leonardo" data-title="Titre : La Révolution française">
-        <div class="tricolor-bar"></div>
         <div class="slide-body grid grid-cols-1 lg:grid-cols-12 gap-5 lg:gap-8 items-center">
           <!-- Left Title Content -->
           <div class="lg:col-span-7 flex flex-col justify-center space-y-4 sm:space-y-5">
@@ -791,7 +814,6 @@
            SLIDE 2 : LES RACINES DE LA CRISE (AVANT 1789)
       ========================================================== -->
       <section class="slide" data-slide="2" data-speaker="Deliu Leonardo" data-title="Les racines de la crise (Avant 1789)">
-        <div class="tricolor-bar"></div>
         <div class="slide-body">
           <!-- Header -->
           <div class="flex flex-wrap items-center justify-between gap-2">
@@ -887,7 +909,6 @@
            SLIDE 3 : DES ÉTATS GÉNÉRAUX À L'ASSEMBLÉE NATIONALE (1788-1789)
       ========================================================== -->
       <section class="slide" data-slide="3" data-speaker="Deliu Leonardo" data-title="États généraux et Assemblée nationale (1788–1789)">
-        <div class="tricolor-bar"></div>
         <div class="slide-body">
           <!-- Header -->
           <div class="flex flex-wrap items-center justify-between gap-2">
@@ -980,7 +1001,6 @@
            SLIDE 4 : L'ÉTÉ 1789 : RÉVOLUTION POPULAIRE ET FIN DE L'ANCIEN RÉGIME
       ========================================================== -->
       <section class="slide" data-slide="4" data-speaker="Deliu Leonardo" data-title="L'été 1789 : Bastille, Grande Peur et DDHC">
-        <div class="tricolor-bar"></div>
         <div class="slide-body">
           <div class="flex flex-wrap items-center justify-between gap-2">
             <div>
@@ -1081,7 +1101,6 @@
            SLIDE 5 : DOCUMENT 1 (DOC. 5) — LA MARCHE DES FEMMES À VERSAILLES
       ========================================================== -->
       <section class="slide" data-slide="5" data-speaker="Deliu Leonardo" data-title="Document 1 : La marche des femmes à Versailles (Doc. 5)">
-        <div class="tricolor-bar"></div>
         <div class="slide-body">
           <!-- Header -->
           <div class="flex flex-wrap items-center justify-between gap-2">
@@ -1157,7 +1176,6 @@
            SLIDE 6 : UNE NOUVELLE FRANCE ET LES PREMIÈRES FRACTURES (1789-1791)
       ========================================================== -->
       <section class="slide" data-slide="6" data-speaker="Deliu Leonardo" data-title="Une nouvelle France et les premières fractures (1789–1791)">
-        <div class="tricolor-bar"></div>
         <div class="slide-body">
           <div class="flex flex-wrap items-center justify-between gap-2">
             <div>
@@ -1241,7 +1259,6 @@
            SLIDE 7 : DE LA GUERRE À LA PROCLAMATION DE LA IRe RÉPUBLIQUE (1792)
       ========================================================== -->
       <section class="slide" data-slide="7" data-speaker="Oroseanu Kevin" data-title="De la guerre à la Première République (1792)">
-        <div class="tricolor-bar"></div>
         <div class="slide-body">
           <div class="flex flex-wrap items-center justify-between gap-2">
             <div>
@@ -1340,7 +1357,6 @@
            SLIDE 8 : LA CONVENTION MONTAGNARDE ET LA TERREUR (1793-1794)
       ========================================================== -->
       <section class="slide" data-slide="8" data-speaker="Oroseanu Kevin" data-title="La Convention montagnarde et la Terreur (1793–1794)">
-        <div class="tricolor-bar"></div>
         <div class="slide-body">
           <div class="flex flex-wrap items-center justify-between gap-2">
             <div>
@@ -1414,7 +1430,6 @@
            SLIDE 9 : LA RÉPUBLIQUE CONSERVATRICE ET LE DIRECTOIRE (1795-1799)
       ========================================================== -->
       <section class="slide" data-slide="9" data-speaker="Oroseanu Kevin" data-title="La République conservatrice et le Directoire (1795–1799)">
-        <div class="tricolor-bar"></div>
         <div class="slide-body">
           <div class="flex flex-wrap items-center justify-between gap-2">
             <div>
@@ -1481,7 +1496,6 @@
            SLIDE 10 : DOCUMENT 2 (DOC. 19) — NAPOLÉON AU PONT D'ARCOLE
       ========================================================== -->
       <section class="slide" data-slide="10" data-speaker="Oroseanu Kevin" data-title="Document 2 : Napoléon au pont d'Arcole (Doc. 19)">
-        <div class="tricolor-bar"></div>
         <div class="slide-body">
           <!-- Header -->
           <div class="flex flex-wrap items-center justify-between gap-2">
@@ -1557,7 +1571,6 @@
            SLIDE 11 : BILAN — RUPTURES ET HÉRITAGE DE LA RÉVOLUTION
       ========================================================== -->
       <section class="slide" data-slide="11" data-speaker="Oroseanu Kevin" data-title="Bilan : Ruptures et héritage de la Révolution">
-        <div class="tricolor-bar"></div>
         <div class="slide-body">
           <div class="flex flex-wrap items-center justify-between gap-2">
             <div>
@@ -1645,7 +1658,6 @@
            SLIDE 12 : SOURCES & CRÉDITS (EXTRA 2)
       ========================================================== -->
       <section class="slide" data-slide="12" data-speaker="Oroseanu Kevin" data-title="Sources et Crédits">
-        <div class="tricolor-bar"></div>
         <div class="slide-body">
           <div class="flex flex-wrap items-center justify-between gap-2">
             <div>
